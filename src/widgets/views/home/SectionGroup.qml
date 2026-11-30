@@ -10,11 +10,11 @@ import QtQuick.Layouts
 
 import org.mauikit.controls as Maui
 
-Maui.SectionGroup
+Rectangle
 {
     id: control
 
-    Maui.Theme.colorSet: Maui.Theme.Window
+    Maui.Theme.colorSet: Maui.Theme.View
     Maui.Theme.inherit: false
 
     property alias browser: _gridView
@@ -22,7 +22,16 @@ Maui.SectionGroup
     property alias currentIndex : _gridView.currentIndex
     property var verticalScrollTarget: null
 
-    padding: Maui.Style.space.medium
+    property alias text1: _header.text1
+    property alias text2: _header.text2
+    readonly property alias template: _header
+
+    Layout.fillWidth: true
+    color: Maui.Theme.alternateBackgroundColor
+    radius: Maui.Style.radiusV
+    border.color: Maui.Theme.backgroundColor
+    border.width: 1
+    implicitHeight: _cardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
     function scrollOverview(delta)
     {
@@ -33,59 +42,68 @@ Maui.SectionGroup
         verticalScrollTarget.contentY = Math.max(0, Math.min(maxContentY, verticalScrollTarget.contentY - delta))
     }
 
-    background: Rectangle
+    ColumnLayout
     {
-        color: Maui.Theme.backgroundColor
-        radius: Maui.Style.radiusV
-    }
+        id: _cardLayout
+        anchors.fill: parent
+        anchors.margins: Maui.Style.contentMargins
+        spacing: Maui.Style.space.small
 
-    Maui.GridBrowser
-    {
-        id: _gridView
-        clip: true
-
-        verticalScrollBarPolicy: ScrollBar.AlwaysOff
-        horizontalScrollBarPolicy:  ScrollBar.AsNeeded
-        currentIndex: -1
-
-        Layout.fillWidth: true
-        Layout.preferredHeight: implicitHeight + topPadding + bottomPadding
-        Layout.fillHeight: true
-
-        // flickable.flow: GridView.FlowTopToBottom
-        Maui.Controls.orientation: Qt.Horizontal
-
-        itemSize: 220
-        itemHeight: 70
-        adaptContent: false
-
-        holder.visible: count === 0
-        holder.title: i18n("Nothing in here yet.")
-        holder.body: i18n("Check back later.")
-
-        model: Maui.BaseModel
+        Maui.SectionHeader
         {
-            id: _baseModel
+            id: _header
+            Layout.fillWidth: true
+            label2.wrapMode: Text.Wrap
         }
 
-        MouseArea
+        Maui.GridBrowser
         {
-            anchors.fill: parent
-            acceptedButtons: Qt.NoButton
-            propagateComposedEvents: true
-            scrollGestureEnabled: false
-            z: 100
+            id: _gridView
+            clip: true
 
-            onWheel: (wheel) =>
+            verticalScrollBarPolicy: ScrollBar.AlwaysOff
+            horizontalScrollBarPolicy:  ScrollBar.AsNeeded
+            currentIndex: -1
+
+            Layout.fillWidth: true
+            Layout.preferredHeight: implicitHeight + topPadding + bottomPadding
+            Layout.fillHeight: true
+
+            // flickable.flow: GridView.FlowTopToBottom
+            Maui.Controls.orientation: Qt.Horizontal
+
+            itemSize: 220
+            itemHeight: 70
+            adaptContent: false
+
+            holder.visible: count === 0
+            holder.title: i18n("Nothing in here yet.")
+            holder.body: i18n("Check back later.")
+
+            model: Maui.BaseModel
             {
-                if (Math.abs(wheel.angleDelta.y) >= Math.abs(wheel.angleDelta.x))
+                id: _baseModel
+            }
+
+            MouseArea
+            {
+                anchors.fill: parent
+                acceptedButtons: Qt.NoButton
+                propagateComposedEvents: true
+                scrollGestureEnabled: false
+                z: 100
+
+                onWheel: (wheel) =>
                 {
-                    control.scrollOverview(wheel.angleDelta.y)
-                    wheel.accepted = true
-                }
-                else
-                {
-                    wheel.accepted = false
+                    if (Math.abs(wheel.angleDelta.y) >= Math.abs(wheel.angleDelta.x))
+                    {
+                        control.scrollOverview(wheel.angleDelta.y)
+                        wheel.accepted = true
+                    }
+                    else
+                    {
+                        wheel.accepted = false
+                    }
                 }
             }
         }

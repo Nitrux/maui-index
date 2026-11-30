@@ -156,6 +156,22 @@ Maui.SplitViewItem
         Maui.InfoDialog
         {
             id: _removeTagDialog
+            padding: 0
+            spacing: Maui.Style.space.small
+            width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+            height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+            Binding
+            {
+                target: _removeTagDialog.contentItem
+                property: "rightPadding"
+                value: Maui.Style.contentMargins + _removeTagDialog.contentItem.effectiveScrollBarWidth
+            }
+            Binding
+            {
+                target: _removeTagDialog.footer
+                property: "padding"
+                value: Maui.Style.contentMargins
+            }
             property string tag
 
             title: i18n("Remove '%1'", tag)
@@ -290,7 +306,7 @@ Maui.SplitViewItem
             }
 
             browser.holder.actions: []
-            browser.holder.visible: control.remoteLoading ? true : control.isNetworkView ? appSettings.networkServers.length === 0 : (browser.currentFMList.status.code === FB.PathStatus.ERROR || (browser.currentFMList.status.code === FB.PathStatus.READY && browser.currentFMList.status.empty) && browser.currentFMList.count <= 0)
+            browser.holder.visible: control.remoteLoading ? true : control.isNetworkView ? false : (browser.currentFMList.status.code === FB.PathStatus.ERROR || (browser.currentFMList.status.code === FB.PathStatus.READY && browser.currentFMList.status.empty) && browser.currentFMList.count <= 0)
             browser.holder.emoji: control.remoteLoading ? "folder-network" : control.isNetworkView ? "folder-network" : browser.currentFMList.status.icon
             browser.holder.title: control.remoteLoading ? i18n("Loading server contents…") : control.isNetworkView ? i18n("No server connected") : browser.currentFMList.status.title
             browser.holder.body: control.remoteLoading ? i18n("Retrieving the server contents.") : control.isNetworkView ? i18n("Use the Connect to a server button to browse a network location.") : browser.currentFMList.status.message

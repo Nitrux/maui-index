@@ -95,8 +95,8 @@ Maui.Page
                 {
                     id: _recentDocs
                     verticalScrollTarget: _overviewScroll.contentItem
-                    title: i18n("Documents")
-                    description: i18n("Your most recent document files")
+                    text1: i18n("Documents")
+                    text2: i18n("Your most recent document files.")
 
                     list.url: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
 
@@ -136,8 +136,8 @@ Maui.Page
                 {
                     id: _recentGrid
                     verticalScrollTarget: _overviewScroll.contentItem
-                    title: i18n("Downloads")
-                    description: i18n("Your most recent downloaded files")
+                    text1: i18n("Downloads")
+                    text2: i18n("Your most recent downloaded files.")
 
                     list.url: StandardPaths.writableLocation(StandardPaths.DownloadLocation)
 
@@ -178,8 +178,8 @@ Maui.Page
                 {
                     id: _recentMusic
                     verticalScrollTarget: _overviewScroll.contentItem
-                    title: i18n("Music")
-                    description: i18n("Your most recent music files")
+                    text1: i18n("Music")
+                    text2: i18n("Your most recent music files.")
 
                     list.url: StandardPaths.writableLocation(StandardPaths.MusicLocation)
                     list.filters: FB.FM.nameFilters(FB.FMList.AUDIO)
@@ -220,8 +220,8 @@ Maui.Page
                 {
                     id: _recentPics
                     verticalScrollTarget: _overviewScroll.contentItem
-                    title: i18n("Images")
-                    description: i18n("Your most recent image files")
+                    text1: i18n("Images")
+                    text2: i18n("Your most recent image files.")
 
                     browser.itemSize: 180
                     browser.itemHeight: 180

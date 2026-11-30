@@ -17,8 +17,8 @@ SectionGroup
     id: control
     property bool expanded: false
 
-    title: i18n("Storage")
-    description: i18n("Mounted drives with their used and free space")
+    text1: i18n("Storage")
+    text2: i18n("Mounted drives with their used and free space.")
 
     browser.itemSize: Math.min(browser.width * 0.45, 320)
     browser.itemHeight: 170

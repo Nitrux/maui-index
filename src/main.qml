@@ -68,6 +68,7 @@ Maui.ApplicationWindow
     FB.FileOperationDialog
     {
         id: _fileOperationDialog
+        parent: _stackView
         anchorItem: _fileOperationIndicator
         replaceConflicts: appSettings.replaceConflicts
         onClosed: root.restoreBrowserFocus()
@@ -80,11 +81,30 @@ Maui.ApplicationWindow
         Maui.InfoDialog
         {
             id: networkDialog
+            padding: 0
+            spacing: Maui.Style.space.small
+            width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+            height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+            Binding
+            {
+                target: networkDialog.contentItem
+                property: "rightPadding"
+                value: Maui.Style.contentMargins + networkDialog.contentItem.effectiveScrollBarWidth
+            }
+            Binding
+            {
+                target: networkDialog.footer
+                property: "padding"
+                value: Maui.Style.contentMargins
+            }
             title: editServer ? i18n("Edit Server") : credentialsOnly ? i18n("Enter Server Credentials") : i18n("Connect to Server")
             standardButtons: Dialog.Ok | Dialog.Cancel
             Component.onCompleted:
             {
-                standardButton(Dialog.Ok).text = editServer ? i18n("Save") : i18n("Connect")
+                const connectButton = standardButton(Dialog.Ok)
+                connectButton.text = editServer ? i18n("Save") : i18n("Connect")
+                connectButton.enabled = Qt.binding(() => addressField.text.trim().length > 0
+                    && protocolCombo.currentIndex >= 0)
                 if (initialProtocol.length)
                     protocolCombo.currentIndex = ["smb", "sftp", "ftp", "dav"].indexOf(initialProtocol)
                 addressField.text = initialAddress
@@ -148,8 +168,12 @@ Maui.ApplicationWindow
 
             Maui.FlexSectionItem
             {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Protocol")
-                label2.text: i18n("Protocol used to connect to the server.")
+                label2.text: i18n("Choose how to access the server.")
                 label2.wrapMode: Text.Wrap
 
                 ComboBox
@@ -162,28 +186,39 @@ Maui.ApplicationWindow
 
             Maui.FlexSectionItem
             {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Server address")
-                label2.text: i18n("Address and optional path of the server.")
+                label2.text: i18n("Include a shared folder or path when needed.")
                 label2.wrapMode: Text.Wrap
 
                 Maui.TextField
                 {
                     id: addressField
+                    Maui.Controls.status: text.trim().length > 0 ? Maui.Controls.Normal : Maui.Controls.Negative
+                    Maui.Controls.subtitle: text.trim().length > 0 ? "" : i18n("Enter a server address.")
                     Layout.fillWidth: true
                     placeholderText: i18n("server.example.com/share")
-                    inputMethodHints: Qt.ImhUrlCharactersOnly
+                    inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
                 }
             }
 
             Maui.FlexSectionItem
             {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Username")
-                label2.text: i18n("Username used to authenticate with the server.")
+                label2.text: i18n("Leave blank if the server allows anonymous access.")
                 label2.wrapMode: Text.Wrap
 
                 Maui.TextField
                 {
                     id: usernameField
+                    inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhSensitiveData
                     Layout.fillWidth: true
                     placeholderText: i18n("Username")
                 }
@@ -191,13 +226,18 @@ Maui.ApplicationWindow
 
             Maui.FlexSectionItem
             {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Password")
-                label2.text: i18n("Password used to authenticate with the server.")
+                label2.text: i18n("Enter the password for this account.")
                 label2.wrapMode: Text.Wrap
 
                 Maui.PasswordField
                 {
                     id: passwordField
+                    inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhHiddenText | Qt.ImhSensitiveData
                     Layout.fillWidth: true
                     placeholderText: i18n("Password")
                     echoMode: TextInput.Password
@@ -208,6 +248,10 @@ Maui.ApplicationWindow
 
             Maui.FlexSectionItem
             {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Remember password")
                 label2.text: i18n("Store this server password in the system Secret Service.")
                 label2.wrapMode: Text.Wrap
@@ -229,6 +273,22 @@ Maui.ApplicationWindow
         Maui.InfoDialog
         {
             id: disconnectDialog
+            padding: 0
+            spacing: Maui.Style.space.small
+            width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+            height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+            Binding
+            {
+                target: disconnectDialog.contentItem
+                property: "rightPadding"
+                value: Maui.Style.contentMargins + disconnectDialog.contentItem.effectiveScrollBarWidth
+            }
+            Binding
+            {
+                target: disconnectDialog.footer
+                property: "padding"
+                value: Maui.Style.contentMargins
+            }
             property var server: null
             title: server ? i18n("Remove Server") : i18n("Disconnect from Server")
             message: server ? i18n("Do you want to remove this server from the Network view?") : i18n("Do you want to disconnect from this server?")
@@ -794,6 +854,8 @@ Maui.ApplicationWindow
             id: _pageLayout
             anchors.fill: parent
             clip: true
+            headerContainer.visible: !_browserView.browserList.overviewMode
+            footerContainer.visible: !_browserView.browserList.overviewMode
 
             split: width < 800
             splitIn: ToolBar.Footer

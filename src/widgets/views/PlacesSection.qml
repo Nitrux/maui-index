@@ -16,8 +16,8 @@ import "home"
 SectionGroup
 {
     id: control
-    title: i18n("Places")
-    description: i18n("Quick access to common places.")
+    text1: i18n("Places")
+    text2: i18n("Quick access to common places.")
 
     function fileUrl(path)
     {

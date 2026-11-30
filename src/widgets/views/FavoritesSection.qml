@@ -17,8 +17,8 @@ SectionGroup
 {
     id: control
 
-    title: i18n("Favorite files")
-    description: i18n("Your files marked as favorites")
+    text1: i18n("Favorite files")
+    text2: i18n("Your files marked as favorites")
 
     browser.implicitHeight: 220
     browser.itemSize: 220
