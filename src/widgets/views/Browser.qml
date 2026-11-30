@@ -236,6 +236,7 @@ Maui.SplitViewItem
             Maui.Theme.colorSet: Maui.Theme.View
             background: null
             footBar.visible: false
+            headBar.visible: false
 
             property int viewType: appSettings.globalViewType ? appSettings.viewType : _dirConf.viewType
             property alias sortBy : _dirConf.sortKey
@@ -599,10 +600,40 @@ Maui.SplitViewItem
             SplitView.maximumHeight: parent.height * 0.5
             SplitView.minimumHeight : 100
             autoClose: false
-            visible: control.terminalVisible
+            visible: control.terminalVisible || _terminalTransition.running
+            clip: true
             focus: false
             focusPolicy: Qt.NoFocus
             background: null
+
+            states: State
+            {
+                name: "collapsed"
+                when: !control.terminalVisible
+
+                PropertyChanges
+                {
+                    target: _terminalSplitView
+                    SplitView.preferredHeight: 0
+                    SplitView.minimumHeight: 0
+                    SplitView.maximumHeight: 0
+                }
+            }
+
+            transitions: Transition
+            {
+                id: _terminalTransition
+                enabled: false
+
+                NumberAnimation
+                {
+                    target: _terminalSplitView.SplitView
+                    properties: "preferredHeight,minimumHeight,maximumHeight"
+                    duration: Maui.Style.units.longDuration
+                    easing.type: Easing.InOutCubic
+                }
+            }
+
             Loader
             {
                 id: terminalLoader
@@ -680,6 +711,7 @@ Maui.SplitViewItem
 
         terminalLoader.setSource("Terminal.qml", ({'session.initialWorkingDirectory': supportsTerminal ? control.currentPath.replace("file://", "") : ""}))
         control.forceActiveFocus()
+        _terminalTransition.enabled = true
     }
 
     function syncTerminal(path)

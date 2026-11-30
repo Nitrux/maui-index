@@ -810,6 +810,7 @@ Maui.ApplicationWindow
         anchors.fill: parent
         sideBar.preferredWidth: Maui.Style.units.gridUnit * 12
         sideBar.minimumWidth: Maui.Style.units.gridUnit * 12
+        sideBar.animationDuration: Maui.Style.units.longDuration
         Maui.Theme.colorSet: Maui.Theme.Window
 
         background: null
@@ -1146,7 +1147,7 @@ Maui.ApplicationWindow
                     sourceComponent: ToolButton
                     {
                         icon.name: "edit-find"
-                        checked: currentBrowser.headBar.visible
+                        checked: currentBrowser.settings.searchBarVisible
                         checkable: true
                         onClicked: currentBrowser.toggleSearchBar()
                     }
@@ -1272,7 +1273,7 @@ Maui.ApplicationWindow
                             text: i18n("Search")
                             icon.name: "edit-find"
                             checkable: true
-                            checked: currentBrowser ? currentBrowser.headBar.visible : false
+                            checked: currentBrowser ? currentBrowser.settings.searchBarVisible : false
                             onTriggered: currentBrowser.toggleSearchBar()
                         }
 
@@ -1370,7 +1371,13 @@ Maui.ApplicationWindow
                 Layout.maximumWidth: _stackView.depth > 1 ? 500 : -1
                 Layout.alignment: Qt.AlignCenter
 
-                sourceComponent: (_stackView.depth > 1 || !root.currentBrowser) ? _overviewSearchComponent : _pathBarComponent
+                sourceComponent: (_stackView.depth > 1 || !root.currentBrowser) ? _overviewSearchComponent
+                                 : root.currentBrowser.settings.searchBarVisible ? _toolbarSearchComponent : _pathBarComponent
+                onLoaded:
+                {
+                    if (root.currentBrowser && root.currentBrowser.settings.searchBarVisible)
+                        item.forceActiveFocus()
+                }
             }
 
             Component
@@ -1445,6 +1452,31 @@ Maui.ApplicationWindow
                             }
                         }
                     }
+                }
+            }
+
+            Component
+            {
+                id: _toolbarSearchComponent
+
+                Maui.SearchField
+                {
+                    readonly property var searchField: root.currentBrowser.headBar.middleContent[0]
+                    placeholderText: searchField.placeholderText
+                    inputMethodHints: searchField.inputMethodHints
+                    text: searchField.text
+                    actions: searchField.actions
+                    rightContent: ToolButton
+                    {
+                        visible: root.currentBrowser.isSearchView
+                        icon.name: "go-previous"
+                        onClicked: root.currentBrowser.quitSearch()
+                    }
+                    onTextEdited: searchField.text = text
+                    onAccepted: searchField.accepted()
+                    onCleared: searchField.clear()
+                    Keys.enabled: searchField.actions[0].checked
+                    Keys.onUpPressed: root.currentBrowser.currentView.forceActiveFocus()
                 }
             }
 
