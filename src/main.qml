@@ -964,7 +964,15 @@ Maui.ApplicationWindow
                             else
                                 _sideBarView.sideBar.close()
                         }
-                        checked: _sideBarView.sideBar.visible
+                        id: _sidebarToggleButton
+                        checked: sidebarOpen
+                        property bool sidebarOpen: _sideBarView.sideBar.visible
+
+                        Connections {
+                            target: _sideBarView.sideBar
+                            function onOpened() { _sidebarToggleButton.sidebarOpen = true }
+                            function onClosed() { _sidebarToggleButton.sidebarOpen = false }
+                        }
                         ToolTip.delay: 1000
                         ToolTip.timeout: 5000
                         ToolTip.visible: hovered
