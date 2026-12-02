@@ -576,7 +576,7 @@ Maui.SettingsDialog
                                                    && Index.NetworkPasswordManager.hasCredentials(modelData.protocol, control.cleanNetworkAddress(modelData.address), modelData.username)
 
                         label1.text: control.cleanNetworkAddress(modelData.address)
-                        label2.text: modelData.protocol.toUpperCase() + (modelData.username ? " · " + modelData.username : "")
+                        label2.text: modelData.protocol.toUpperCase() + (modelData.username ? " • " + modelData.username : "")
                         label2.wrapMode: Text.Wrap
 
                         Button
