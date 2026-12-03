@@ -100,7 +100,7 @@ Maui.SettingsDialog
 
                 Action
                 {
-                    text: i18n("Miller columns")
+                    text: i18n("Miller Columns")
                     icon.name: "view-split-miller-column"
                     checked: appSettings.viewType === FB.FMList.MILLER_VIEW
                     checkable: true

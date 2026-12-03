@@ -929,7 +929,7 @@ Maui.ApplicationWindow
 
                     Action
                     {
-                        text: i18n("Go up")
+                        text: i18n("Go Up")
                         icon.name: "go-up"
                         onTriggered: root.currentBrowser.goUp()
                     }
@@ -976,7 +976,7 @@ Maui.ApplicationWindow
                         ToolTip.delay: 1000
                         ToolTip.timeout: 5000
                         ToolTip.visible: hovered
-                        ToolTip.text: i18n("Toggle sidebar")
+                        ToolTip.text: i18n("Toggle Sidebar")
                     }
                 },
 
@@ -1062,7 +1062,7 @@ Maui.ApplicationWindow
 
                         Action
                         {
-                            text: i18n("Miller columns")
+                            text: i18n("Miller Columns")
                             icon.name: "view-split-miller-column"
                             checked: currentBrowser.viewType === FB.FMList.MILLER_VIEW
                             checkable: true
@@ -1133,7 +1133,7 @@ Maui.ApplicationWindow
                     {
                         icon.name: root.currentSplit.isRemoteConnection ? "network-disconnect" : "folder-network"
                         ToolTip.visible: hovered
-                        ToolTip.text: root.currentSplit.isRemoteConnection ? i18n("Disconnect from server") : i18n("Connect to a server")
+                        ToolTip.text: root.currentSplit.isRemoteConnection ? i18n("Disconnect from Server") : i18n("Connect to a Server")
                         onClicked: root.currentSplit.isRemoteConnection ? root.openDisconnectDialog() : root.openNetworkDialog()
                     }
                 },
@@ -1364,7 +1364,7 @@ Maui.ApplicationWindow
                     ToolTip.delay: 1000
                     ToolTip.timeout: 5000
                     ToolTip.visible: hovered
-                    ToolTip.text: i18n("Show tabs")
+                    ToolTip.text: i18n("Show Tabs")
                 }
             }
 
@@ -1469,22 +1469,35 @@ Maui.ApplicationWindow
 
                 Maui.SearchField
                 {
-                    readonly property var searchField: root.currentBrowser.headBar.middleContent[0]
-                    placeholderText: searchField.placeholderText
-                    inputMethodHints: searchField.inputMethodHints
-                    text: searchField.text
-                    actions: searchField.actions
+                    readonly property var searchField: root.currentBrowser ? root.currentBrowser.searchField : null
+                    readonly property bool filtering: !!searchField && searchField.actions.length > 0 && searchField.actions[0].checked
+                    placeholderText: searchField ? searchField.placeholderText : i18n("Search")
+                    inputMethodHints: searchField ? searchField.inputMethodHints : Qt.ImhNoAutoUppercase
+                    text: searchField ? searchField.text : ""
+                    actions: searchField ? searchField.actions : []
                     rightContent: ToolButton
                     {
-                        visible: root.currentBrowser.isSearchView
+                        visible: !!root.currentBrowser && root.currentBrowser.isSearchView
                         icon.name: "go-previous"
-                        onClicked: root.currentBrowser.quitSearch()
+                        onClicked: if (root.currentBrowser) root.currentBrowser.quitSearch()
                     }
-                    onTextEdited: searchField.text = text
-                    onAccepted: searchField.accepted()
-                    onCleared: searchField.clear()
-                    Keys.enabled: searchField.actions[0].checked
-                    Keys.onUpPressed: root.currentBrowser.currentView.forceActiveFocus()
+                    onTextEdited: if (searchField) searchField.text = text
+                    onAccepted:
+                    {
+                        const query = text
+                        if (filtering)
+                        {
+                            searchField.text = query
+                            searchField.accepted()
+                        }
+                        else if (root.currentBrowser)
+                        {
+                            root.currentBrowser.search(query)
+                        }
+                    }
+                    onCleared: if (searchField) searchField.clear()
+                    Keys.enabled: filtering
+                    Keys.onUpPressed: if (root.currentBrowser) root.currentBrowser.currentView.forceActiveFocus()
                 }
             }
 

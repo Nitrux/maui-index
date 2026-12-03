@@ -164,7 +164,8 @@ Maui.ContextualMenu
         icon.name: "edit-delete"
         onTriggered:
         {
-            currentBrowser.remove(control.selectedUris)
+            if (control.item && control.item.path)
+                currentBrowser.removeSelection(String(control.item.path))
         }
     }
 

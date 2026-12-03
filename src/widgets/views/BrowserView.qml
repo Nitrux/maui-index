@@ -304,7 +304,7 @@ Maui.Page
                 ToolTip.delay: 1000
                 ToolTip.timeout: 5000
                 ToolTip.visible: hovered
-                ToolTip.text: i18n("New tab")
+                ToolTip.text: i18n("New Tab")
             }
         ]
 
