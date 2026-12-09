@@ -1,0 +1,946 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the maui-index package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: maui-index\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/maui-index/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/models/storagemodel.cpp:70
+msgid "%1 free"
+msgstr ""
+
+#: src/models/storagemodel.cpp:69
+msgid "%1 used of %2"
+msgstr ""
+
+#: src/main.qml:1310
+msgid "About"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:451
+msgid "Access to external storage, such as USB drives."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:435
+msgid "Access to network directories."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:419
+msgid "Access to saved directories."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:406
+msgid "Access to user directories from the sidebar."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:388
+msgid "Actions Bar"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:183
+msgid "Add Bookmark"
+msgstr ""
+
+#: src/index.cpp:330
+msgid "Applications"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:181
+msgid ""
+"Are you sure you want to remove this tag? This operation can not be undone."
+msgstr ""
+
+#: src/main.qml:363
+msgid "Authentication failed"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:171
+msgid "Auto start playing audio and video file previews."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:170
+msgid "Autoplay"
+msgstr ""
+
+#: src/main.qml:1442
+msgid "Bookmark"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:418
+msgid "Bookmarks"
+msgstr ""
+
+#: src/main.cpp:56
+msgid "Browse, organize and preview your files."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:197
+msgid "Browsing and Navigation"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:529
+msgid "Change the color scheme of the embedded terminal."
+msgstr ""
+
+#: src/widgets/views/home/SectionGroup.qml:81
+msgid "Check back later."
+msgstr ""
+
+#: src/main.qml:176
+msgid "Choose how to access the server."
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:63
+msgid "Close Tab"
+msgstr ""
+
+#: src/widgets/views/DisksSection.qml:29
+msgid "Collapse"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:528
+msgid "Color Scheme"
+msgstr ""
+
+#: src/widgets/views/BrowserView.qml:99
+msgid "Compress"
+msgstr ""
+
+#: src/main.qml:105
+msgid "Connect"
+msgstr ""
+
+#: src/main.qml:100
+msgid "Connect to Server"
+msgstr ""
+
+#: src/main.qml:1136
+msgid "Connect to a Server"
+msgstr ""
+
+#: src/main.qml:340
+msgid "Connection failed"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:133
+msgid "Copy"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:144
+msgid "Cut"
+msgstr ""
+
+#: src/main.qml:1226 src/widgets/views/SettingsDialog.qml:222
+msgid "Date"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:215
+msgid "Default sorting value."
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:163
+msgid "Delete"
+msgstr ""
+
+#: src/widgets/views/PlacesSection.qml:51
+msgid "Desktop"
+msgstr ""
+
+#: src/widgets/views/BrowserView.qml:204
+msgid "Detach Tab"
+msgstr ""
+
+#: src/widgets/previewer/FilePreviewer.qml:102
+#: src/widgets/previewer/MillerPreview.qml:114
+msgid "Details"
+msgstr ""
+
+#: src/main.cpp:61 src/main.cpp:62
+msgid "Developer"
+msgstr ""
+
+#: src/main.qml:296
+msgid "Disconnect"
+msgstr ""
+
+#: src/main.qml:293 src/main.qml:1136
+msgid "Disconnect from Server"
+msgstr ""
+
+#: src/main.qml:294
+msgid "Do you want to disconnect from this server?"
+msgstr ""
+
+#: src/main.qml:294
+msgid "Do you want to remove this server from the Network view?"
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:98 src/widgets/views/PlacesSection.qml:52
+msgid "Documents"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:90
+msgid "Download"
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:139 src/widgets/views/PlacesSection.qml:53
+msgid "Downloads"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:46
+msgid "Dynamic Preferences"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:88 src/widgets/views/SettingsDialog.qml:584
+msgid "Edit"
+msgstr ""
+
+#: src/main.qml:1435
+msgid "Edit Path"
+msgstr ""
+
+#: src/main.qml:100
+msgid "Edit Server"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:498
+msgid "Embedded Terminal"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:200
+msgid "Empty Trash"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:60
+msgid "Enable to use the selected view type for every directory."
+msgstr ""
+
+#: src/main.qml:100
+msgid "Enter Server Credentials"
+msgstr ""
+
+#: src/main.qml:201
+msgid "Enter a server address."
+msgstr ""
+
+#: src/main.qml:234
+msgid "Enter the password for this account."
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:144
+msgid "Everyone"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:148
+msgid "Executable used for the external 'Open Terminal Here' action."
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:99
+#: src/widgets/previewer/FileProperties.qml:133
+#: src/widgets/previewer/FileProperties.qml:167
+msgid "Execute"
+msgstr ""
+
+#: src/widgets/views/DisksSection.qml:29
+msgid "Expand"
+msgstr ""
+
+#: src/widgets/views/RecentSection.qml:26
+msgid "Explore"
+msgstr ""
+
+#: src/models/storagemodel.cpp:124
+msgid "External storage"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:232
+msgid "Extract"
+msgstr ""
+
+#: src/main.qml:183
+msgid "FTP"
+msgstr ""
+
+#: src/widgets/views/FavoritesSection.qml:20
+msgid "Favorite files"
+msgstr ""
+
+#: src/widgets/previewer/FilePreviewer.qml:103
+#: src/widgets/previewer/MillerPreview.qml:115
+msgid "File information"
+msgstr ""
+
+#: src/widgets/previewer/MillerPreview.qml:50
+msgid "File preview"
+msgstr ""
+
+#: src/main.qml:662
+msgid "File was tagged successfully"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:263
+msgid "Folders First"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:620
+msgid "Font"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:516
+msgid "Font family and size."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:590
+msgid "Forget"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:29
+msgid "General"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:59
+msgid "Global View Type"
+msgstr ""
+
+#: src/main.qml:932
+msgid "Go Up"
+msgstr ""
+
+#: src/main.qml:1049 src/widgets/views/SettingsDialog.qml:94
+msgid "Grid"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:294
+msgid "Grid Items Size"
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:110
+#: src/widgets/previewer/FileProperties.qml:221
+#: src/widgets/views/SettingsDialog.qml:276
+msgid "Group"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:277
+msgid "Group items by the selected sorting mode."
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:223
+msgid "Images"
+msgstr ""
+
+#: src/main.qml:194
+msgid "Include a shared folder or path when needed."
+msgstr ""
+
+#: src/main.cpp:54
+msgid "Index"
+msgstr ""
+
+#: src/widgets/previewer/FontPreviewer.qml:31
+msgid "Install"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:290
+msgid "Interface"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:503
+msgid ""
+"Keep the embedded terminal working directory synced with the browser "
+"location."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:312
+#: src/widgets/views/SettingsDialog.qml:360
+msgid "L"
+msgstr ""
+
+#: src/main.qml:215
+msgid "Leave blank if the server allows anonymous access."
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:273
+msgid "Left-click"
+msgstr ""
+
+#: src/main.qml:1034 src/widgets/views/SettingsDialog.qml:85
+msgid "List"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:335
+msgid "List Items Size"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:312
+msgid "Loading server contents…"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:305
+#: src/widgets/views/SettingsDialog.qml:353
+msgid "M"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:485
+msgid "Manage saved server passwords."
+msgstr ""
+
+#: src/main.qml:1065 src/widgets/views/SettingsDialog.qml:103
+msgid "Miller Columns"
+msgstr ""
+
+#: src/main.qml:1239 src/widgets/views/SettingsDialog.qml:223
+msgid "Modified"
+msgstr ""
+
+#: src/widgets/views/PlacesSection.qml:72
+msgid "More"
+msgstr ""
+
+#: src/widgets/views/DisksSection.qml:21
+msgid "Mounted drives with their used and free space."
+msgstr ""
+
+#: src/widgets/views/BrowserView.qml:226
+msgid "Move Left"
+msgstr ""
+
+#: src/widgets/views/BrowserView.qml:239
+msgid "Move Right"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:120
+msgid "Move deleted items to Trash"
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:181 src/widgets/views/PlacesSection.qml:54
+msgid "Music"
+msgstr ""
+
+#: src/main.qml:1265 src/widgets/views/SettingsDialog.qml:225
+msgid "Name"
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:33
+msgid "Navigation"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:484
+#: src/widgets/views/SettingsDialog.qml:546
+msgid "Network credentials"
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:145
+msgid "New File"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:131
+msgid "New Item"
+msgstr ""
+
+#: src/main.qml:614 src/widgets/views/BrowserView.qml:307
+#: src/widgets/views/ShortcutsDialog.qml:40
+msgid "New Tab"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:312 src/widgets/views/Browser.qml:679
+msgid "No server connected"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:557
+msgid "No system Secret Service is available; passwords cannot be stored."
+msgstr ""
+
+#: src/widgets/views/home/SectionGroup.qml:80
+msgid "Nothing in here yet."
+msgstr ""
+
+#: src/widgets/previewer/PreviewerDialog.qml:47
+#: src/widgets/views/HomeView.qml:36
+msgid "Open"
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:54
+msgid "Open Folder"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:140
+msgid "Open Terminal Here"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:76 src/widgets/views/HomeView.qml:42
+msgid "Open With"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:184
+msgid ""
+"Open files in a preview mode instead of opening them in a dedicated "
+"application."
+msgstr ""
+
+#: src/main.qml:1449 src/widgets/views/Browser.qml:323
+#: src/widgets/views/FileMenu.qml:202 src/widgets/views/PlacesSideBar.qml:98
+msgid "Open in New Tab"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:330 src/widgets/views/FileMenu.qml:212
+#: src/widgets/views/PlacesSideBar.qml:105
+msgid "Open in New Window"
+msgstr ""
+
+#: src/main.qml:1457 src/widgets/views/FileMenu.qml:222
+#: src/widgets/views/PlacesSideBar.qml:113
+msgid "Open in Split View"
+msgstr ""
+
+#: src/main.cpp:77
+msgid "Open url in a new window."
+msgstr ""
+
+#: src/index.cpp:325 src/widgets/views/SettingsDialog.qml:376
+msgid "Overview"
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:75
+#: src/widgets/previewer/FileProperties.qml:211
+msgid "Owner"
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:196
+msgid "Ownership"
+msgstr ""
+
+#: src/main.qml:233 src/main.qml:242
+msgid "Password"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:556
+msgid "Passwords are stored in the system Secret Service."
+msgstr ""
+
+#: src/widgets/views/Browser.qml:118 src/widgets/views/FileMenu.qml:155
+msgid "Paste"
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:86
+msgid "Path Edit"
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:60
+msgid "Permissions"
+msgstr ""
+
+#: src/widgets/views/PlacesSection.qml:55
+msgid "Pictures"
+msgstr ""
+
+#: src/widgets/views/PlacesSection.qml:19
+msgid "Places"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:183
+msgid "Prefer Preview"
+msgstr ""
+
+#: src/widgets/previewer/MillerPreview.qml:77
+#: src/widgets/views/ShortcutsDialog.qml:168
+msgid "Preview"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Preview and Info"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:166
+msgid "Previews"
+msgstr ""
+
+#: src/main.qml:175
+msgid "Protocol"
+msgstr ""
+
+#: src/index.cpp:356
+msgid "Public"
+msgstr ""
+
+#: src/widgets/views/PlacesSection.qml:20
+msgid "Quick access to common places."
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:86
+#: src/widgets/previewer/FileProperties.qml:121
+#: src/widgets/previewer/FileProperties.qml:155
+msgid "Read"
+msgstr ""
+
+#: src/main.qml:255
+msgid "Remember password"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:434
+msgid "Remote"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:450
+msgid "Removable"
+msgstr ""
+
+#: src/main.qml:296 src/widgets/views/Browser.qml:96
+#: src/widgets/views/Browser.qml:179 src/widgets/views/PlacesSideBar.qml:120
+#: src/widgets/views/SettingsDialog.qml:590
+msgid "Remove"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:177
+msgid "Remove '%1'"
+msgstr ""
+
+#: src/main.qml:293 src/widgets/views/Browser.qml:339
+msgid "Remove Server"
+msgstr ""
+
+#: src/widgets/views/BrowserView.qml:88 src/widgets/views/FileMenu.qml:117
+msgid "Rename"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:133
+msgid "Replace conflicting files"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:313
+msgid "Retrieving the server contents."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:346
+msgid "S"
+msgstr ""
+
+#: src/main.qml:183
+msgid "SFTP"
+msgstr ""
+
+#: src/main.qml:183
+msgid "SMB"
+msgstr ""
+
+#: src/main.qml:105
+msgid "Save"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:33
+msgid "Save Session"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:34
+msgid "Save and restore tabs."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:47
+msgid ""
+"Save custom preferences per directory, otherwise use the default "
+"preferences."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:564
+msgid "Saved servers"
+msgstr ""
+
+#: src/main.qml:1281 src/main.qml:1474
+msgid "Search"
+msgstr ""
+
+#: src/main.qml:1510
+msgid "Search for files"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:554
+msgid "Secret Service"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:550
+msgid "Secure storage"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:480
+msgid "Security"
+msgstr ""
+
+#: src/widgets/views/FileMenu.qml:62 src/widgets/views/ShortcutsDialog.qml:232
+msgid "Select"
+msgstr ""
+
+#: src/widgets/views/Browser.qml:147
+msgid "Select All"
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:209
+msgid "Select all"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:74
+msgid ""
+"Select the view type to use globally. This overrides per-directory view "
+"types."
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:260
+msgid "Selection Bar"
+msgstr ""
+
+#: src/main.qml:193
+msgid "Server address"
+msgstr ""
+
+#: src/main.qml:374
+msgid "Server error"
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:197
+msgid "Set file ownership."
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:61
+msgid "Set file permissions to access this file"
+msgstr ""
+
+#: src/main.qml:1303
+msgid "Settings"
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:48
+msgid "Share"
+msgstr ""
+
+#: src/main.qml:1292 src/widgets/views/ShortcutsDialog.qml:26
+msgid "Shortcuts"
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:186
+msgid "Show Hidden Files"
+msgstr ""
+
+#: src/main.qml:1367
+msgid "Show Tabs"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:264
+msgid "Show folders before files when sorting."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:467
+msgid "Show partitions under Storage in the sidebar."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:202
+msgid "Show previews of images, videos and PDF files."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:389
+msgid ""
+"Show the actions bar in the main view. Otherwise it will be shown in the "
+"application menu."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:401
+msgid "Sidebar"
+msgstr ""
+
+#: src/main.qml:1252 src/widgets/views/SettingsDialog.qml:224
+msgid "Size"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:295
+msgid "Size of the grid view."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:336
+msgid "Size of the list view."
+msgstr ""
+
+#: src/main.qml:1201 src/widgets/views/SettingsDialog.qml:214
+msgid "Sort"
+msgstr ""
+
+#: src/widgets/views/ShortcutsDialog.qml:127
+msgid "Split"
+msgstr ""
+
+#: src/main.qml:631
+msgid "Split View"
+msgstr ""
+
+#: src/models/storagemodel.cpp:126 src/widgets/views/DisksSection.qml:20
+#: src/widgets/views/PlacesSideBar.qml:61
+msgid "Storage"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:466
+msgid "Storage Partitions"
+msgstr ""
+
+#: src/main.qml:256
+msgid "Store this server password in the system Secret Service."
+msgstr ""
+
+#: src/widgets/views/Terminal.qml:31
+msgid "Sync"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:502
+msgid "Sync Work Directory"
+msgstr ""
+
+#: src/models/storagemodel.cpp:110
+msgid "System"
+msgstr ""
+
+#: src/main.qml:661
+msgid "Tagged"
+msgstr ""
+
+#: src/widgets/views/TagsSection.qml:21
+msgid "Tagged files for quick access"
+msgstr ""
+
+#: src/index.cpp:337 src/widgets/views/BrowserView.qml:110
+#: src/widgets/views/TagsSection.qml:20
+msgid "Tags"
+msgstr ""
+
+#: src/index.cpp:350
+msgid "Templates"
+msgstr ""
+
+#: src/main.qml:642 src/widgets/views/Browser.qml:640
+#: src/widgets/views/ShortcutsDialog.qml:109
+msgid "Terminal"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:147
+msgid "Terminal Executable"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:515
+msgid "Terminal Font"
+msgstr ""
+
+#: src/main.qml:340
+msgid "The server rejected the credentials or could not be reached."
+msgstr ""
+
+#: src/main.qml:363
+msgid "The server rejected the password."
+msgstr ""
+
+#: src/widgets/views/PlacesSideBar.qml:60
+msgid "The storage operation failed."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:201
+msgid "Thumbnails"
+msgstr ""
+
+#: src/main.qml:979
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/main.qml:1214 src/widgets/views/SettingsDialog.qml:221
+msgid "Type"
+msgstr ""
+
+#: src/widgets/views/PlacesSideBar.qml:64
+msgid "Unmounting device..."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:134
+msgid "Use Replace instead of Rename when a copied item already exists."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:377
+msgid "Use overview mode as default on launch."
+msgstr ""
+
+#: src/widgets/views/Browser.qml:313 src/widgets/views/Browser.qml:680
+msgid "Use the Connect to a server button to browse a network location."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:121
+msgid "Use the Trash action instead of permanently deleting items."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:405
+msgid "User Directories"
+msgstr ""
+
+#: src/main.qml:214 src/main.qml:223
+msgid "Username"
+msgstr ""
+
+#: src/widgets/views/PlacesSection.qml:56
+msgid "Videos"
+msgstr ""
+
+#: src/main.qml:622
+msgid "View Hidden"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:73
+msgid "View Type"
+msgstr ""
+
+#: src/main.qml:183
+msgid "WebDAV"
+msgstr ""
+
+#: src/widgets/previewer/FileProperties.qml:93
+#: src/widgets/previewer/FileProperties.qml:127
+#: src/widgets/previewer/FileProperties.qml:161
+msgid "Write"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:319
+#: src/widgets/views/SettingsDialog.qml:367
+msgid "X"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:326
+msgid "XL"
+msgstr ""
+
+#: src/widgets/views/FavoritesSection.qml:21
+msgid "Your files marked as favorites"
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:99
+msgid "Your most recent document files."
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:140
+msgid "Your most recent downloaded files."
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:224
+msgid "Your most recent image files."
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:182
+msgid "Your most recent music files."
+msgstr ""
+
+#: src/main.qml:203
+msgid "server.example.com/share"
+msgstr ""
+
+#: src/main.cpp:58
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr ""

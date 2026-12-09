@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: index-fm\n"
-"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/maui-index/issues\n"
 "POT-Creation-Date: 2025-11-17 11:51+0000\n"
 "PO-Revision-Date: 2025-08-29 08:57-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@gmail.com>\n"
@@ -17,648 +17,1117 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 25.08.0\n"
+"X-Generator: TolkTolk\n"
 
-#: src/index.cpp:292 src/widgets/views/SettingsDialog.qml:340
-#, kde-format
-msgid "Overview"
-msgstr "Visão geral"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9447fa964dd16c6b48a1d2855a16e6ee15df636b7694b118638543f43ae5b3f1",
+# "contextual:8ce64a3beca9eb78da12834621f6ca282799d27ff2db64d3e8f6d40bd7164776"]]
+#: src/models/storagemodel.cpp:70
+msgid "%1 free"
+msgstr "%1 disponível"
 
-#: src/index.cpp:298
-#, kde-format
-msgid "Favorite"
-msgstr "Favorito"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8619bb944058363635f0526144a9459f5bcb9cac3a68a25cd5aa27ff731d6394",
+# "contextual:a4bfbe879d5eeaa1a322bef5f6f0d3ce8103b2cb6db650be7e40fce2fad9a787"]]
+#: src/models/storagemodel.cpp:69
+msgid "%1 used of %2"
+msgstr "%1 usado de %2"
 
-#: src/index.cpp:304 src/widgets/views/BrowserView.qml:141
-#: src/widgets/views/TagsSection.qml:20
-#, kde-format
-msgid "Tags"
-msgstr "Etiquetas"
-
-#: src/main.cpp:65
-#, kde-format
-msgid "Index"
-msgstr "Index"
-
-#: src/main.cpp:67
-#, kde-format
-msgid "Browse, organize and preview your files."
-msgstr "Navegue, organize e visualize seus arquivos."
-
-#: src/main.cpp:72 src/main.cpp:73
-#, kde-format
-msgid "Developer"
-msgstr "Desenvolvedor"
-
-#: src/main.cpp:90
-#, kde-format
-msgid "Open url in a new window."
-msgstr "Abrir URL em um nova janela"
-
-#: src/main.qml:146
-#, kde-format
-msgid "New tab"
-msgstr "Nova aba"
-
-#: src/main.qml:154
-#, kde-format
-msgid "View Hidden"
-msgstr "Ver ocultos"
-
-#: src/main.qml:163
-#, kde-format
-msgid "Split View"
-msgstr "Dividir a exibição"
-
-#: src/main.qml:173 src/widgets/views/Browser.qml:322
-#: src/widgets/views/SettingsDialog.qml:365
-#: src/widgets/views/ShortcutsDialog.qml:78
-#, kde-format
-msgid "Terminal"
-msgstr "Terminal"
-
-#: src/main.qml:192
-#, kde-format
-msgid "Tagged"
-msgstr "Com etiqueta"
-
-#: src/main.qml:193
-#, kde-format
-msgid "File was tagged successfully"
-msgstr "O arquivo foi etiquetado com sucesso"
-
-#: src/main.qml:375
-#, kde-format
-msgid "Toggle sidebar"
-msgstr "Alternar barra lateral"
-
-#: src/main.qml:407 src/widgets/views/SettingsDialog.qml:120
-#, kde-format
-msgid "List"
-msgstr "Listar"
-
-#: src/main.qml:422 src/widgets/views/SettingsDialog.qml:132
-#, kde-format
-msgid "Grid"
-msgstr "Grade"
-
-#: src/main.qml:463
-#, kde-format
-msgid "Paste"
-msgstr "Colar"
-
-#: src/main.qml:479 src/widgets/views/ShortcutsDialog.qml:163
-#, kde-format
-msgid "Select all"
-msgstr "Selecionar tudo"
-
-#: src/main.qml:490
-#, kde-format
-msgid "New Item"
-msgstr "Novo item"
-
-#: src/main.qml:502 src/widgets/views/SettingsDialog.qml:147
-#, kde-format
-msgid "Sort"
-msgstr "Ordenar"
-
-#: src/main.qml:506 src/widgets/views/SettingsDialog.qml:159
-#, kde-format
-msgid "Type"
-msgstr "Tipo"
-
-#: src/main.qml:518 src/widgets/views/SettingsDialog.qml:171
-#, kde-format
-msgid "Date"
-msgstr "Data"
-
-#: src/main.qml:531 src/widgets/views/SettingsDialog.qml:182
-#, kde-format
-msgid "Modified"
-msgstr "Modificado"
-
-#: src/main.qml:544 src/widgets/views/SettingsDialog.qml:193
-#, kde-format
-msgid "Size"
-msgstr "Tamanho"
-
-#: src/main.qml:557 src/widgets/views/SettingsDialog.qml:204
-#, kde-format
-msgid "Name"
-msgstr "Nome"
-
-#: src/main.qml:581
-#, kde-format
-msgid "Open Terminal Here"
-msgstr "Abrir terminal aqui"
-
-#: src/main.qml:594 src/widgets/views/ShortcutsDialog.qml:9
-#, kde-format
-msgid "Shortcuts"
-msgstr "Atalhos"
-
-#: src/main.qml:605
-#, kde-format
-msgid "Settings"
-msgstr "Configurações"
-
-#: src/main.qml:612
-#, kde-format
+#: src/main.qml:1310
 msgid "About"
 msgstr "Sobre"
 
-#: src/main.qml:679 src/widgets/views/FileMenu.qml:201
-#, kde-format
-msgid "Bookmark"
-msgstr "Favoritos"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4bee6e919960531d24a9d863e674609487066ba0092cd25ad0c90832423a37f6",
+# "contextual:0a85f5de939c41f92d587f6313e02c61b013524652a2132cab74b09264c0e58f"]]
+#: src/widgets/views/SettingsDialog.qml:451
+msgid "Access to external storage, such as USB drives."
+msgstr "Acesso ao armazenamento externo, como unidades USB."
 
-#: src/main.qml:686 src/widgets/views/FileMenu.qml:221
-#: src/widgets/views/PlacesSideBar.qml:83
-#, kde-format
-msgid "Open in new tab"
-msgstr "Abrir em nova aba"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5bef5c0a3c5f42906c7b0f9bfc84dfc6b99ce351ab628c9529056ee584231462",
+# "contextual:237e7a91a95e85a7a0cbc97562956d469aa6f115def68f33cc4181d7ccd04063"]]
+#: src/widgets/views/SettingsDialog.qml:435
+msgid "Access to network directories."
+msgstr "Acesso a diretórios de rede."
 
-#: src/main.qml:694 src/widgets/views/FileMenu.qml:241
-#: src/widgets/views/PlacesSideBar.qml:98
-#, kde-format
-msgid "Open in Split View"
-msgstr "Abrir em visualização dividida"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f301a18c0c167caab8c7528586068531c1b2686041bed3eb5ff7c6230ef1f30f",
+# "contextual:7e2f8103444357205184608e303d19c9103a9fc120450219248817bf27226afa"]]
+#: src/widgets/views/SettingsDialog.qml:419
+msgid "Access to saved directories."
+msgstr "Acesso a diretórios salvos."
 
-#: src/widgets/previewer/FilePreviewer.qml:96
-#, kde-format
-msgid "Details"
-msgstr "Detalhes"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8c596f847736ea206298b9072d7429695bb0ba2c28ca6fa3f8984f5cd9b878d7",
+# "contextual:78a19f412e144b8df7e02667beeb47c5755bbd81379ff837b5f009199c780aa6"]]
+#: src/widgets/views/SettingsDialog.qml:406
+msgid "Access to user directories from the sidebar."
+msgstr "Acesso aos diretórios do usuário a partir da barra lateral."
 
-#: src/widgets/previewer/FilePreviewer.qml:97
-#, kde-format
-msgid "File information"
-msgstr "Informações do arquivo"
+#: src/widgets/views/SettingsDialog.qml:388
+msgid "Actions Bar"
+msgstr "Barra de ações"
 
-#: src/widgets/previewer/FileProperties.qml:43
-#, kde-format
-msgid "Permissions"
-msgstr "Permissões"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fda2cee2802ca68bf7a331693a56c2f2c82ea11b6a1291d9f7133cbf61086e87",
+# "contextual:6ba303ba3968250c471352c4ece647fe29cff7c937fad182eb4913d10ff6b49a"]]
+#: src/widgets/views/FileMenu.qml:183
+msgid "Add Bookmark"
+msgstr "Adicionar Marcador"
 
-#: src/widgets/previewer/FileProperties.qml:44
-#: src/widgets/previewer/FileProperties.qml:154
-#, kde-format
-msgid "Set file permissions to access this file"
-msgstr "Definir as permissões do arquivo para acessar este arquivo"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f0c7cd4e774555b4e6a848a4d6ec67a9687a6b8b3e70f5747fd87652b548d310",
+# "contextual:4386d53eb6ef9ec25b55007cd7cf96bcf787eb9b3b0954d5ec6f78837d879456"]]
+#: src/index.cpp:330
+msgid "Applications"
+msgstr "Aplicações"
 
-#: src/widgets/previewer/FileProperties.qml:52
-#: src/widgets/previewer/FileProperties.qml:163
-#, kde-format
-msgid "Owner"
-msgstr "Proprietário"
-
-#: src/widgets/previewer/FileProperties.qml:62
-#: src/widgets/previewer/FileProperties.qml:95
-#: src/widgets/previewer/FileProperties.qml:128
-#, kde-format
-msgid "Read"
-msgstr "Leitura"
-
-#: src/widgets/previewer/FileProperties.qml:69
-#: src/widgets/previewer/FileProperties.qml:102
-#: src/widgets/previewer/FileProperties.qml:134
-#, kde-format
-msgid "Write"
-msgstr "Gravação"
-
-#: src/widgets/previewer/FileProperties.qml:76
-#: src/widgets/previewer/FileProperties.qml:110
-#: src/widgets/previewer/FileProperties.qml:140
-#, kde-format
-msgid "Execute"
-msgstr "Executar"
-
-#: src/widgets/previewer/FileProperties.qml:84
-#: src/widgets/previewer/FileProperties.qml:170
-#: src/widgets/views/SettingsDialog.qml:231
-#, kde-format
-msgid "Group"
-msgstr "Grupo"
-
-#: src/widgets/previewer/FileProperties.qml:118
-#, kde-format
-msgid "Everyone"
-msgstr "Todos"
-
-#: src/widgets/previewer/FileProperties.qml:153
-#, kde-format
-msgid "Ownership"
-msgstr "Propriedade"
-
-#: src/widgets/previewer/FontPreviewer.qml:31
-#, kde-format
-msgid "Install"
-msgstr "Instalar"
-
-#: src/widgets/previewer/PreviewerDialog.qml:52
-#: src/widgets/previewer/PreviewerWindow.qml:50
-#: src/widgets/views/BrowserView.qml:119 src/widgets/views/HomeView.qml:35
-#, kde-format
-msgid "Open"
-msgstr "Abrir"
-
-#: src/widgets/views/Browser.qml:57
-#, kde-format
-msgid "Edit"
-msgstr "Editar"
-
-#: src/widgets/views/Browser.qml:65 src/widgets/views/BrowserView.qml:151
-#: src/widgets/views/FileMenu.qml:86 src/widgets/views/PlacesSideBar.qml:108
-#, kde-format
-msgid "Remove"
-msgstr "Remover"
-
-#: src/widgets/views/Browser.qml:82
-#, kde-format
-msgid "Remove '%1'"
-msgstr "Remover '%1'"
-
-#: src/widgets/views/Browser.qml:85
-#, kde-format
+#: src/widgets/views/Browser.qml:181
 msgid ""
 "Are you sure you want to remove this tag? This operation can not be undone."
 msgstr ""
 "Tem certeza que deseja remover esta etiqueta? Esta operação não pode ser "
 "desfeita."
 
-#: src/widgets/views/Browser.qml:168
-#, kde-format
-msgid "Create new"
-msgstr "Criar novo"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e94f7ad22db35a529b7e586884fb2dcff0b19fddfa897ab11490ebf9e04cdffd",
+# "contextual:3f192c7d5a762f83e40d8a5a9089fbc8e38ada7d1809ce43a5650995051a6b12"]]
+#: src/main.qml:363
+msgid "Authentication failed"
+msgstr "Autenticação falhou"
 
-#: src/widgets/views/BrowserView.qml:88 src/widgets/views/FileMenu.qml:54
-#, kde-format
-msgid "Copy"
-msgstr "Copiar"
-
-#: src/widgets/views/BrowserView.qml:98 src/widgets/views/FileMenu.qml:65
-#, kde-format
-msgid "Cut"
-msgstr "Recortar"
-
-#: src/widgets/views/BrowserView.qml:108 src/widgets/views/FileMenu.qml:190
-#: src/widgets/views/HomeView.qml:47
-#, kde-format
-msgid "Share"
-msgstr "Compartilhar"
-
-#: src/widgets/views/BrowserView.qml:130 src/widgets/views/FileMenu.qml:267
-#, kde-format
-msgid "Compress"
-msgstr "Compactar"
-
-#: src/widgets/views/BrowserView.qml:179
-#, kde-format
-msgid "Detach Tab"
-msgstr "Desanexar aba"
-
-#: src/widgets/views/DisksSection.qml:18
-#, kde-format
-msgid "Devices and Remote"
-msgstr "Dispositivos e acesso remoto"
-
-#: src/widgets/views/DisksSection.qml:19
-#, kde-format
-msgid "Remote locations and devices like disks, phones and cameras"
-msgstr ""
-"Dispositivos e locais de acesso remoto como discos, celulares e câmeras"
-
-#: src/widgets/views/FavoritesSection.qml:20
-#, kde-format
-msgid "Favorite files"
-msgstr "Arquivos favoritos"
-
-#: src/widgets/views/FavoritesSection.qml:21
-#, kde-format
-msgid "Your files marked as favorites"
-msgstr "Seus arquivos marcados como favoritos"
-
-#: src/widgets/views/FileMenu.qml:43
-#, kde-format
-msgid " items"
-msgstr " itens"
-
-#: src/widgets/views/FileMenu.qml:76
-#, kde-format
-msgid "Rename"
-msgstr "Renomear"
-
-#: src/widgets/views/FileMenu.qml:102 src/widgets/views/ShortcutsDialog.qml:183
-#, kde-format
-msgid "Select"
-msgstr "Selecionar"
-
-#: src/widgets/views/FileMenu.qml:120 src/widgets/views/HomeView.qml:41
-#, kde-format
-msgid "Open with"
-msgstr "Abrir com"
-
-#: src/widgets/views/FileMenu.qml:132
-#, kde-format
-msgid "Preview and info"
-msgstr "Pré-visualização e informações"
-
-#: src/widgets/views/FileMenu.qml:152
-#, kde-format
-msgid "Add to '%1'"
-msgstr "Adicionar à '%1'"
-
-#: src/widgets/views/FileMenu.qml:163
-#, kde-format
-msgid "Add Tag"
-msgstr "Adicionar etiqueta"
-
-#: src/widgets/views/FileMenu.qml:174
-#, kde-format
-msgid "UnFav"
-msgstr "Desfavoritar"
-
-#: src/widgets/views/FileMenu.qml:174
-#, kde-format
-msgid "Fav"
-msgstr "Favoritar"
-
-#: src/widgets/views/FileMenu.qml:231 src/widgets/views/PlacesSideBar.qml:90
-#, kde-format
-msgid "Open in new window"
-msgstr "Abrir em nova janela"
-
-#: src/widgets/views/FileMenu.qml:253
-#, kde-format
-msgid "Extract"
-msgstr "Extrair"
-
-#: src/widgets/views/home/SectionGroup.qml:53
-#, kde-format
-msgid "Nothing in here yet."
-msgstr "Nada aqui ainda."
-
-#: src/widgets/views/home/SectionGroup.qml:54
-#, kde-format
-msgid "Check back later."
-msgstr "Volte mais tarde."
-
-#: src/widgets/views/HomeView.qml:53
-#, kde-format
-msgid "Open folder"
-msgstr "Abrir pasta"
-
-#: src/widgets/views/HomeView.qml:65
-#, kde-format
-msgid "Search for files"
-msgstr "Pesquisar por arquivos"
-
-#: src/widgets/views/HomeView.qml:75
-#, kde-format
-msgid "Browser"
-msgstr "Navegador"
-
-#: src/widgets/views/HomeView.qml:132
-#, kde-format
-msgid "Downloads"
-msgstr "Downloads"
-
-#: src/widgets/views/HomeView.qml:133
-#, kde-format
-msgid "Your most recent downloaded files"
-msgstr "Seus arquivos baixados mais recentes"
-
-#: src/widgets/views/HomeView.qml:173
-#, kde-format
-msgid "Music"
-msgstr "Música"
-
-#: src/widgets/views/HomeView.qml:174
-#, kde-format
-msgid "Your most recent music files"
-msgstr "Seus arquivos de música mais recentes"
-
-#: src/widgets/views/HomeView.qml:214
-#, kde-format
-msgid "Images"
-msgstr "Imagens"
-
-#: src/widgets/views/HomeView.qml:215
-#, kde-format
-msgid "Your most recent image files"
-msgstr "Seus arquivos de imagem mais recentes"
-
-#: src/widgets/views/PlacesSection.qml:19
-#: src/widgets/views/SettingsDialog.qml:434
-#: src/widgets/views/SettingsDialog.qml:438
-#, kde-format
-msgid "Places"
-msgstr "Locais"
-
-#: src/widgets/views/PlacesSection.qml:20
-#, kde-format
-msgid "Quick access to common places."
-msgstr "Acesso rápido aos lugares comuns."
-
-#: src/widgets/views/PlacesSection.qml:36
-#: src/widgets/views/RecentSection.qml:27
-#, kde-format
-msgid "More"
-msgstr "Mais"
-
-#: src/widgets/views/PlacesSideBar.qml:58
-#: src/widgets/views/SettingsDialog.qml:456
-#, kde-format
-msgid "Bookmarks"
-msgstr "Marcadores"
-
-#: src/widgets/views/PlacesSideBar.qml:59
-#, kde-format
-msgid "Your bookmarks will be listed here"
-msgstr "Seus favoritos serão listados aqui"
-
-#: src/widgets/views/PlacesSideBar.qml:237
-#, kde-format
-msgid "Mount"
-msgstr "Montar"
-
-#: src/widgets/views/PlacesSideBar.qml:245
-#, kde-format
-msgid ""
-"This device needs to be mounted before accessing it. Do you want to set up "
-"this device?"
-msgstr ""
-"Este dispositivo precisa ser montado antes de ser acessado. Você gostaria de "
-"preparar este dispositivo?"
-
-#: src/widgets/views/SettingsDialog.qml:14
-#, kde-format
-msgid "Behaviour"
-msgstr "Comportamento"
-
-#: src/widgets/views/SettingsDialog.qml:19
-#, kde-format
-msgid "Save Session"
-msgstr "Salvar sessão"
-
-#: src/widgets/views/SettingsDialog.qml:20
-#, kde-format
-msgid "Save and restore tabs."
-msgstr "Salva e restaura abas."
-
-#: src/widgets/views/SettingsDialog.qml:32
-#, kde-format
-msgid "Dynamic Preferences"
-msgstr "Preferências dinâmicas"
-
-#: src/widgets/views/SettingsDialog.qml:33
-#, kde-format
-msgid ""
-"Save custom preferences per directory, otherwise use the default preferences."
-msgstr ""
-"Salvar preferências personalizadas por pasta; caso contrário, utilizar as "
-"preferências predefinidas."
-
-#: src/widgets/views/SettingsDialog.qml:46
-#, kde-format
-msgid "Previews"
-msgstr "Visualizações"
-
-#: src/widgets/views/SettingsDialog.qml:52
-#, kde-format
-msgid "Open in Window"
-msgstr "Abrir na janela"
-
-#: src/widgets/views/SettingsDialog.qml:53
-#, kde-format
-msgid "Show the file previews in a new window."
-msgstr "Mostra as visualizações do arquivo em uma nova janela."
-
-#: src/widgets/views/SettingsDialog.qml:65
-#, kde-format
-msgid "Autoplay"
-msgstr "Reprodução automática"
-
-#: src/widgets/views/SettingsDialog.qml:66
-#, kde-format
+#: src/widgets/views/SettingsDialog.qml:171
 msgid "Auto start playing audio and video file previews."
 msgstr ""
 "Comece automaticamente a reproduzir as visualizações de arquivos de áudio e "
 "vídeo."
 
-#: src/widgets/views/SettingsDialog.qml:78
-#, kde-format
-msgid "Prefer Preview"
-msgstr "Preferir visualização"
+#: src/widgets/views/SettingsDialog.qml:170
+msgid "Autoplay"
+msgstr "Reprodução automática"
 
-#: src/widgets/views/SettingsDialog.qml:79
-#, kde-format
+#: src/main.qml:1442
+msgid "Bookmark"
+msgstr "Favoritos"
+
+#: src/widgets/views/SettingsDialog.qml:418
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: src/main.cpp:56
+msgid "Browse, organize and preview your files."
+msgstr "Navegue, organize e visualize seus arquivos."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e4a5799b2a0823c57e12115115ed8aa3f39d420e30ca4cffd80a84a0e61e86bd",
+# "contextual:83e933d98483bd7f6fa67a560a25d0a4e8abccd2c0c969b9cbbb73062061253d"]]
+#: src/widgets/views/SettingsDialog.qml:197
+msgid "Browsing and Navigation"
+msgstr "Navegação e exploração de arquivos."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4b307d3da9622c433897e9c3a1e83ecd23f9b47439d1e7edb2641bbed75372f9",
+# "contextual:43a185b3a4ddd1f0569e44aa34554b847e2fbb6ee9e557f3bb838db3f62e44b3"]]
+#: src/widgets/views/SettingsDialog.qml:529
+msgid "Change the color scheme of the embedded terminal."
+msgstr "Alterar o esquema de cores do terminal integrado."
+
+#: src/widgets/views/home/SectionGroup.qml:81
+msgid "Check back later."
+msgstr "Volte mais tarde."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7ee477a9f727b56f7b0476fbcbfcb5ef60ab830327bde2240401e8def955732e",
+# "contextual:2710d41483ab3559b7c937c38afeccec7b4fd124babbea6ce1bbb6ee63828e2c"]]
+#: src/main.qml:176
+msgid "Choose how to access the server."
+msgstr "Escolha como acessar o servidor."
+
+#: src/widgets/views/ShortcutsDialog.qml:63
+msgid "Close Tab"
+msgstr "Fechar aba"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ca2f73382e7e39cd3e4cb54921247f43a9453cf54f34075074f6a3a0c6d359e1",
+# "contextual:27675a3613bc0a2adb2e3dc77a8da47a13c7d8f1c8f2b370bd2f62daa5d8e2fc"]]
+#: src/widgets/views/DisksSection.qml:29
+msgid "Collapse"
+msgstr "Colocar"
+
+#: src/widgets/views/SettingsDialog.qml:528
+msgid "Color Scheme"
+msgstr "Esquema de cores"
+
+#: src/widgets/views/BrowserView.qml:99
+msgid "Compress"
+msgstr "Compactar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3b0b0fdfe2e3a691cd74f988612c6997feab43bb1fadd343a0616ef885349b3c",
+# "contextual:100ad0d7ea931534a480d8f2ee4c3d9fc3c76e33590f2dabc4554bde72053f3b"]]
+#: src/main.qml:105
+msgid "Connect"
+msgstr "Conectar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f189d9d6c99ae64f229af580ce8e62f5707f0f05d8eb9a9f2f0296b817f78afc",
+# "contextual:3f721c22ff8ebc5303225d00fa060313ad9c3442ba310c07af67a4290f8f5014"]]
+#: src/main.qml:100
+msgid "Connect to Server"
+msgstr "Conectar-se ao servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7a3eb91e9968840202f1eba1e79777a11c41012952c736e7659834ef052d46f1",
+# "contextual:56a3015e24671a9d6b55a15aecb1fac34e702debd5190a053d99d3d6aeea9d56"]]
+#: src/main.qml:1136
+msgid "Connect to a Server"
+msgstr "Conectar-se a um servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["833d31c8497114a7183fa2555e5817010b8ce2e640c76173e61add78f70eb98c",
+# "contextual:ecbd2688374cb864a5bc75a86486a05c15c2d972576f618f116e3edf21de3e4a"]]
+#: src/main.qml:340
+msgid "Connection failed"
+msgstr "Conexão falhou"
+
+#: src/widgets/views/FileMenu.qml:133
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/widgets/views/FileMenu.qml:144
+msgid "Cut"
+msgstr "Recortar"
+
+#: src/main.qml:1226 src/widgets/views/SettingsDialog.qml:222
+msgid "Date"
+msgstr "Data"
+
+#: src/widgets/views/SettingsDialog.qml:215
+msgid "Default sorting value."
+msgstr "Valor de ordenação padrão."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8b19518ff49b2e29b07838e572247a491b4c344d3f6eab61985585d29d06aae6",
+# "contextual:1a6fb6823cb349280ca587cb8580c12ecf5db1c2dcbbfe4d11e2ddebcef452be"]]
+#: src/widgets/views/FileMenu.qml:163
+msgid "Delete"
+msgstr "Excluir"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["77c44fced2153158b5e08038c60e9fc6f1be0df21181ab4483fe70253819b0b1",
+# "contextual:5126d9018cb5a672bdb85cc9ca2289f00e44b4f542b503f3950a97fe797e1782"]]
+#: src/widgets/views/PlacesSection.qml:51
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+#: src/widgets/views/BrowserView.qml:204
+msgid "Detach Tab"
+msgstr "Desanexar aba"
+
+#: src/widgets/previewer/FilePreviewer.qml:102
+#: src/widgets/previewer/MillerPreview.qml:114
+msgid "Details"
+msgstr "Detalhes"
+
+#: src/main.cpp:61 src/main.cpp:62
+msgid "Developer"
+msgstr "Desenvolvedor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["89130f77b7fa436bc6c92c51abee97167f5bb03c0dc42ec012126e58ca1d83f5",
+# "contextual:ccef0b5077d7b1254c9e9841e3684d0a56472fba5cd5918fb79dec2d77b3c039"]]
+#: src/main.qml:296
+msgid "Disconnect"
+msgstr "Desconectar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c2520986da94e70535ae70b9d18c69cd2ae3164a15d5bd056840fd303b800ceb",
+# "contextual:56a3015e24671a9d6b55a15aecb1fac34e702debd5190a053d99d3d6aeea9d56"]]
+#: src/main.qml:293 src/main.qml:1136
+msgid "Disconnect from Server"
+msgstr "Desconectar-se do servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f805ff87c861eaf8bb58c47ea60a2ff624057174e6fa78dc80e46427c925136f",
+# "contextual:fdcbd34f9ede09fb3dc3cb76725b8d783eaa520b3fab6ccc715ba12a70cde9bc"]]
+#: src/main.qml:294
+msgid "Do you want to disconnect from this server?"
+msgstr "Você deseja desconectar-se deste servidor?"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9b82f3848646481da87eda77740c4b5182acb7c5ab6c8104f87a61b3c2bcdddb",
+# "contextual:fdcbd34f9ede09fb3dc3cb76725b8d783eaa520b3fab6ccc715ba12a70cde9bc"]]
+#: src/main.qml:294
+msgid "Do you want to remove this server from the Network view?"
+msgstr "Você deseja remover este servidor da visão de Rede?"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["22a3ce5a16598a27559c4669a29c121eebeeac6000252a4a136b4a32bbf1ee8b",
+# "contextual:f46c437370a531382d39f15982ab1cf443b079d2ead1906b26eafdcc78689155"]]
+#: src/widgets/views/HomeView.qml:98 src/widgets/views/PlacesSection.qml:52
+msgid "Documents"
+msgstr "Documentos"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b45ae836a031074e4de4679e972b037f008c0f8b10015759bbbc0e96d2ba9a83",
+# "contextual:b1589c5ed65935ce2151ae994d2736cbcda5aaefd039643648e5d9f935c43a79"]]
+#: src/widgets/views/FileMenu.qml:90
+msgid "Download"
+msgstr "Baixar"
+
+#: src/widgets/views/HomeView.qml:139 src/widgets/views/PlacesSection.qml:53
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src/widgets/views/SettingsDialog.qml:46
+msgid "Dynamic Preferences"
+msgstr "Preferências dinâmicas"
+
+#: src/widgets/views/Browser.qml:88 src/widgets/views/SettingsDialog.qml:584
+msgid "Edit"
+msgstr "Editar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9159acceecded0e93ce9bced36f9194b8de8f970a8c5b3a56a853b9e6c91ecc7",
+# "contextual:326acd7775a00d5d351734831175772476c8d6e0528d15c7c570cc57adf1a693"]]
+#: src/main.qml:1435
+msgid "Edit Path"
+msgstr "Editar Caminho"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["68e05219fa79f1b9ec023977eb6ed71423a4f2cdaf1f8d3981050654801315a1",
+# "contextual:3f721c22ff8ebc5303225d00fa060313ad9c3442ba310c07af67a4290f8f5014"]]
+#: src/main.qml:100
+msgid "Edit Server"
+msgstr "Editar Servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b2a2f1cf92c65ba3d1115fa4332b31411d7e7404b082a515b9e6d7bd56be4dbf",
+# "contextual:26b471cc41708c1504f4399069a5f3a35346a21a14f0cef9177f08043ad3f487"]]
+#: src/widgets/views/SettingsDialog.qml:498
+msgid "Embedded Terminal"
+msgstr "Terminal integrado"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c8c4ae1a1cec9c7bed711d5271ddeacdd5987f3c77aa3b2a9df7c841bd37fc1b",
+# "contextual:e043a604b900ab460d6dfc062ca6153f1ac59209c4879f70611372e35db23edb"]]
+#: src/widgets/views/Browser.qml:200
+msgid "Empty Trash"
+msgstr "Esvaziar Lixo"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fc004f3901daeac57e3bacd406e7cbbb2644bc10ca8f2b66d0850d844b1a8759",
+# "contextual:7881dc3fb9452dcc570c750946cc911507b4ef3634a1144feb7ad9652285573b"]]
+#: src/widgets/views/SettingsDialog.qml:60
+msgid "Enable to use the selected view type for every directory."
+msgstr ""
+"Ativar o uso do tipo de exibição selecionado para todos os diretórios."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["86b93fe2130df3a1bd375c805b6cc576cf5ca7fab500f9b1695cb4dcba7d0742",
+# "contextual:3f721c22ff8ebc5303225d00fa060313ad9c3442ba310c07af67a4290f8f5014"]]
+#: src/main.qml:100
+msgid "Enter Server Credentials"
+msgstr "Insira as Credenciais do Servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4ffcdddc107bdf56d1ea582049524d97d29f2110b7f0cb281fded6d2d6f92454",
+# "contextual:a5a7f9a1b2b420552038db5cfeea77b919a5fa6d505fa25f30b028aebec800e7"]]
+#: src/main.qml:201
+msgid "Enter a server address."
+msgstr "Insira um endereço de servidor."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2dddde5db3e6551a72622a2250afbf22dea80cbdb30691fa97ded302b5351e56",
+# "contextual:e8d5e5bbd7cb50a34f04e9bb6c25b7e011ea4641ec0edfa54794f231e8618e7f"]]
+#: src/main.qml:234
+msgid "Enter the password for this account."
+msgstr "Insira a senha para esta conta."
+
+#: src/widgets/previewer/FileProperties.qml:144
+msgid "Everyone"
+msgstr "Todos"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c7690a56011ad69ffc234944826ee5c90bde8f3f2316776504093209b00defae",
+# "contextual:49c07b0ae6cbe74d6252ec37adbb45b0407ff4d77c1c958b3c10e36c821d4eae"]]
+#: src/widgets/views/SettingsDialog.qml:148
+msgid "Executable used for the external 'Open Terminal Here' action."
+msgstr "Executável usado para a ação externa 'Abrir Terminal Aqui'."
+
+#: src/widgets/previewer/FileProperties.qml:99
+#: src/widgets/previewer/FileProperties.qml:133
+#: src/widgets/previewer/FileProperties.qml:167
+msgid "Execute"
+msgstr "Executar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e095e6d5592b06d01f804f2c6036631f7a765f76470350372eefed6921c963de",
+# "contextual:27675a3613bc0a2adb2e3dc77a8da47a13c7d8f1c8f2b370bd2f62daa5d8e2fc"]]
+#: src/widgets/views/DisksSection.qml:29
+msgid "Expand"
+msgstr "Expandir"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["aa56664d77c69c69c74d49ae8daae5097fe1f38815a4c0263ad1f253e05ae429",
+# "contextual:092ec3d06fb81359972944c7ff3fd0b0e7cda9556d8cf2cc6491dabdf1c3e74c"]]
+#: src/widgets/views/RecentSection.qml:26
+msgid "Explore"
+msgstr "Explorar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["65d3c0711f257da5c41129c5bb473e9b0a57a20b8e11755d55f63e16ca8e5e46",
+# "contextual:c79bce0df0325ecacf4477dce8a1fe169427a90f2cc45ec96fda1652b1919ea1"]]
+#: src/models/storagemodel.cpp:124
+msgid "External storage"
+msgstr "Armazenamento externo"
+
+#: src/widgets/views/FileMenu.qml:232
+msgid "Extract"
+msgstr "Extrair"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e3a3425dc9db0e88eaf42607d522924bad10d3d4ad5601356d2024b57b6c5e3f",
+# "contextual:d7e6d6803f95b5d6d4ae1ea908d28e9b52bbb16b700c394c00bf5174c454bfec"]]
+#: src/main.qml:183
+msgid "FTP"
+msgstr "FTP"
+
+#: src/widgets/views/FavoritesSection.qml:20
+msgid "Favorite files"
+msgstr "Arquivos favoritos"
+
+#: src/widgets/previewer/FilePreviewer.qml:103
+#: src/widgets/previewer/MillerPreview.qml:115
+msgid "File information"
+msgstr "Informações do arquivo"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ee2d075d43cf06b8f8fd704aa5f8e6ab8c5fefdc7e48470df570cf5e82ac17b1",
+# "contextual:64c34e935e98359becdb79b2df1e58c5a9bd60139faca33cd2c22e4a0b1c7894"]]
+#: src/widgets/previewer/MillerPreview.qml:50
+msgid "File preview"
+msgstr "Pré-visualização de arquivos"
+
+#: src/main.qml:662
+msgid "File was tagged successfully"
+msgstr "O arquivo foi etiquetado com sucesso"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["370badcd4b3fadc9778121f52341e7b353aeb6b34cd54be96a21701cbca28b25",
+# "contextual:8a6f2c9139251a469bf0e049bc4093baffd740d4d0acdd1b56cbc58ede150584"]]
+#: src/widgets/views/SettingsDialog.qml:263
+msgid "Folders First"
+msgstr "Mostrar pastas primeiro"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1bdb4add5da2415f13f7ec3695bb2bbc5aa95854d97e47ba4c169a40f72e0588",
+# "contextual:0352b7e5ff6712ebbb4ead293e69866290845a349e28988619a51e156af698bd"]]
+#: src/widgets/views/SettingsDialog.qml:620
+msgid "Font"
+msgstr "Fonte"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a0684062994c3709a26a7e8889bfb812d1e26fa858e06e6e88c794980a5f8bc3",
+# "contextual:3d456c385614df20a2b4c9641c569724bfbcf74936fb99d37803b37e757dfe53"]]
+#: src/widgets/views/SettingsDialog.qml:516
+msgid "Font family and size."
+msgstr "Família e tamanho da fonte"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fd48e33047447a8715762f9277995d528209ba36791bdbf69e4a4d8cc2794aa2",
+# "contextual:0e66b7a0f9923034e3dcfce6395939237cdc379e20419604a9100db47913048d"]]
+#: src/widgets/views/SettingsDialog.qml:590
+msgid "Forget"
+msgstr "Esquecer"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2130a3b5e09e419fb7ad86dc8c1f274a37301f216251d9b35cbf11d137f6f514",
+# "contextual:1e902bcf4d7f0664140309affa7bfa39e71351c8bbca3ecfdaeb8cd04720ad00"]]
+#: src/widgets/views/SettingsDialog.qml:29
+msgid "General"
+msgstr "Geral"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f6edf100b2dc4ce53f3ff39913663190ee74630485e7fc804851e0c86e74edec",
+# "contextual:15b181cf5b94e88eb67b01bdc935ac2824eb86d0ab164d2d012549f52f587f02"]]
+#: src/widgets/views/SettingsDialog.qml:59
+msgid "Global View Type"
+msgstr "Tipo de exibição global"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4e42b1c6d22d94dc10159bbcebd301c0e34e2360a175d84b33c19a9a224593dd",
+# "contextual:644fd5da44ab4e8c05c7c0d713ff45d8994b81be399e5f29ae3a9d7b338d479a"]]
+#: src/main.qml:932
+msgid "Go Up"
+msgstr "Ir para Cima"
+
+#: src/main.qml:1049 src/widgets/views/SettingsDialog.qml:94
+msgid "Grid"
+msgstr "Grade"
+
+#: src/widgets/views/SettingsDialog.qml:294
+msgid "Grid Items Size"
+msgstr "Tamanho da grade de itens"
+
+#: src/widgets/previewer/FileProperties.qml:110
+#: src/widgets/previewer/FileProperties.qml:221
+#: src/widgets/views/SettingsDialog.qml:276
+msgid "Group"
+msgstr "Grupo"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f7b325906aacf99951dc4f1d21efa6052367cf0e289d51f1df3984792ec33ff0",
+# "contextual:d8000f89c040f3d86c18be07de4ffefdd02d422dd55e82d0adca0027ba8e0f0a"]]
+#: src/widgets/views/SettingsDialog.qml:277
+msgid "Group items by the selected sorting mode."
+msgstr "Organizar os itens de acordo com o modo de classificação selecionado."
+
+#: src/widgets/views/HomeView.qml:223
+msgid "Images"
+msgstr "Imagens"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["77363feab2352ff5b8b8f686837d5da1a8deb7a463083fb369042e08f2291b56",
+# "contextual:9b09006f75fead6c37af6c28075c66796c42edc655f66b2bbaee9f5aeea40c33"]]
+#: src/main.qml:194
+msgid "Include a shared folder or path when needed."
+msgstr "Incluir uma pasta compartilhada ou caminho quando necessário."
+
+#: src/main.cpp:54
+msgid "Index"
+msgstr "Index"
+
+#: src/widgets/previewer/FontPreviewer.qml:31
+msgid "Install"
+msgstr "Instalar"
+
+#: src/widgets/views/SettingsDialog.qml:290
+msgid "Interface"
+msgstr "Interface"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["94192b56a5a2297942d927abc9dad5abcedff938b25f26d6fae71b308c3be55c",
+# "contextual:187a7228d19cafab4c88210532addd379f5681b8970cbf132506890f57505965"]]
+#: src/widgets/views/SettingsDialog.qml:503
+msgid ""
+"Keep the embedded terminal working directory synced with the browser "
+"location."
+msgstr ""
+"Mantenha a pasta de trabalho do terminal integrado sincronizada com a "
+"localização do navegador."
+
+#: src/widgets/views/SettingsDialog.qml:312
+#: src/widgets/views/SettingsDialog.qml:360
+msgid "L"
+msgstr "G"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cc31d2f22bd2533dab236b3fd58d5cece58a9c60ea748b16e390501161161a8a",
+# "contextual:90e5ad18606452f916f447f0a6132826d99b1b11dd4e6b752f99d112a854ee02"]]
+#: src/main.qml:215
+msgid "Leave blank if the server allows anonymous access."
+msgstr "Deixe em branco se o servidor permitir acesso anônimo."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["95faec3ad31a6b983b2406d261c9c1f751e92b5755f9af04c070f4075a3f8f10",
+# "contextual:5590c5d78562a480cf9cafd079be362bf7a4f9218b35db92b9b7e5f22e687f9a"]]
+#: src/widgets/views/ShortcutsDialog.qml:273
+msgid "Left-click"
+msgstr "Clique com o botão esquerdo"
+
+#: src/main.qml:1034 src/widgets/views/SettingsDialog.qml:85
+msgid "List"
+msgstr "Listar"
+
+#: src/widgets/views/SettingsDialog.qml:335
+msgid "List Items Size"
+msgstr "Tamanho de itens em lista"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["827a5b6a61388bd6312b00ae679eae8e91905cb832cb4435c1447639ce1e4411",
+# "contextual:dbf5ede8ff8aed9c3b658312e9b3783ef4273595445dbd6f34fdc83c13247715"]]
+#: src/widgets/views/Browser.qml:312
+msgid "Loading server contents…"
+msgstr "Carregando o conteúdo do servidor…"
+
+#: src/widgets/views/SettingsDialog.qml:305
+#: src/widgets/views/SettingsDialog.qml:353
+msgid "M"
+msgstr "M"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["85e4718dbb5dd607e6ed04163aa0dbb9c69298513b02f10a4822e337bc7aab18",
+# "contextual:479f869b69c73fbcaaf4383a89b3604303dbc673c4125e5d0ca70bff87a29f25"]]
+#: src/widgets/views/SettingsDialog.qml:485
+msgid "Manage saved server passwords."
+msgstr "Gerencie senhas de servidores salvos."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3084d73cbdd5445f3670c3b69c6b9524fe1e6e2525021d722aa05ffe8dc0145a",
+# "contextual:bd8d1e9a2bfed0eede0a76cd48341829d95b576e7f5b8cd9b830f63a6514d6cb"]]
+#: src/main.qml:1065 src/widgets/views/SettingsDialog.qml:103
+msgid "Miller Columns"
+msgstr "Colunas Miller"
+
+#: src/main.qml:1239 src/widgets/views/SettingsDialog.qml:223
+msgid "Modified"
+msgstr "Modificado"
+
+#: src/widgets/views/PlacesSection.qml:72
+msgid "More"
+msgstr "Mais"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["817639093be5e317cf3dfada73aa5af5b2d576a1c8d82ec755dff464c8441fa8",
+# "contextual:975304b12460498ef5ed468ab46a4a87aaeca889580f1b5920d09d5354b89dd8"]]
+#: src/widgets/views/DisksSection.qml:21
+msgid "Mounted drives with their used and free space."
+msgstr "Unidades montadas com seu espaço usado e livre."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["af7c8e3a4ad6b660fb2656e33b8be1515dd007f6f3207f352ccd10dfe8cb850f",
+# "contextual:73ac677deed03b1bc38ac434e1fb8bb03f6fdde7e8ef5e90c8e500aaff50a2ab"]]
+#: src/widgets/views/BrowserView.qml:226
+msgid "Move Left"
+msgstr "Mover para a Esquerda"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["50e43a6f66f885d2ba49fb7b26f3f96502d1c3dcb3df654e74602036ae665718",
+# "contextual:1bfc3b9299c8abd9cd91eb7f6e6925c50d4393fcdc5c15410a8e93de04a7d8f0"]]
+#: src/widgets/views/BrowserView.qml:239
+msgid "Move Right"
+msgstr "Mover para a Direita"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f59d1c8a38b102d11eb709b5476eff8b7531e0a64ebc51fd7bafd79a83550dda",
+# "contextual:700b1ce517bb3628e4dac79ef7b67b0dce8cf29c49d1688afc81f47db774949f"]]
+#: src/widgets/views/SettingsDialog.qml:120
+msgid "Move deleted items to Trash"
+msgstr "Mova itens excluídos para a Lixeira."
+
+#: src/widgets/views/HomeView.qml:181 src/widgets/views/PlacesSection.qml:54
+msgid "Music"
+msgstr "Música"
+
+#: src/main.qml:1265 src/widgets/views/SettingsDialog.qml:225
+msgid "Name"
+msgstr "Nome"
+
+#: src/widgets/views/ShortcutsDialog.qml:33
+msgid "Navigation"
+msgstr "Navegação"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d83473ceb3f03fd1b3cc88473a652a141dbed3dfb97e04e44aa962c6f89485fe",
+# "contextual:52f34cc96c5a155b1963ed9ec279a96849414d60643a7b58eaa6cb6295c1938f"]]
+#: src/widgets/views/SettingsDialog.qml:484
+#: src/widgets/views/SettingsDialog.qml:546
+msgid "Network credentials"
+msgstr "Senhas de rede"
+
+#: src/widgets/views/ShortcutsDialog.qml:145
+msgid "New File"
+msgstr "Novo arquivo"
+
+#: src/widgets/views/Browser.qml:131
+msgid "New Item"
+msgstr "Novo item"
+
+#: src/main.qml:614 src/widgets/views/BrowserView.qml:307
+#: src/widgets/views/ShortcutsDialog.qml:40
+msgid "New Tab"
+msgstr "Nova aba"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["92fd8e7e747b7e071ee194b3e1dc3ba53a85d6fd14ab90ddfc7b12ed66397bb2",
+# "contextual:5ad975b13fd7e03597639c11089674df77fc83a3f7d6f4037a5b9bd77c138d29"]]
+#: src/widgets/views/Browser.qml:312 src/widgets/views/Browser.qml:679
+msgid "No server connected"
+msgstr "Nenhum servidor conectado"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8834407195d516bddc89f6634093bb8cafbd939145f91d880ea7507d4a1148cb",
+# "contextual:4448d927a5c8896cdea99cc4aef0691174d92589fdf86af30e04413859f2bd7f"]]
+#: src/widgets/views/SettingsDialog.qml:557
+msgid "No system Secret Service is available; passwords cannot be stored."
+msgstr ""
+"Nenhum Serviço Secreto do sistema está disponível; as senhas não podem ser "
+"armazenadas."
+
+#: src/widgets/views/home/SectionGroup.qml:80
+msgid "Nothing in here yet."
+msgstr "Nada aqui ainda."
+
+#: src/widgets/previewer/PreviewerDialog.qml:47
+#: src/widgets/views/HomeView.qml:36
+msgid "Open"
+msgstr "Abrir"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c1c32988b23d532c9fa7920eedc606b3d5d7106a94fe417b60604c7eaa4932ae",
+# "contextual:2acfed291d8b7b861ba62d76a43466e2c3fd7984ce946076f013d00122c127bd"]]
+#: src/widgets/views/HomeView.qml:54
+msgid "Open Folder"
+msgstr "Abrir Pasta"
+
+#: src/widgets/views/Browser.qml:140
+msgid "Open Terminal Here"
+msgstr "Abrir terminal aqui"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["06232a878ef33938c81bb1f39b77008b25225cec765b9248798dd6d0542e738f",
+# "contextual:2693570c01293fc75cc6b3c4dcee6bc4cb33d0ddbb1e275b68d04ce80a276ee8"]]
+#: src/widgets/views/FileMenu.qml:76 src/widgets/views/HomeView.qml:42
+msgid "Open With"
+msgstr "Abrir com"
+
+#: src/widgets/views/SettingsDialog.qml:184
 msgid ""
 "Open files in a preview mode instead of opening them in a dedicated "
 "application."
 msgstr ""
-"Abrir arquivos no modo de visualização ao invés de abri-los em um aplicativo "
-"dedicado."
+"Abrir arquivos no modo de visualização ao invés de abri-los em um aplicativo"
+" dedicado."
 
-#: src/widgets/views/SettingsDialog.qml:92
-#, kde-format
-msgid "Browsing & Navigation"
-msgstr "Navegação"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d5a5f2bf3e5f0ca62a1ebdd7a753a6add543720ad6b2047407b1114a84c5b366",
+# "contextual:fe239f9fa07e02ea5babc1a39eba42401600d7bfd3895658aaa55debc3e0d835"]]
+#: src/main.qml:1449 src/widgets/views/Browser.qml:323
+#: src/widgets/views/FileMenu.qml:202 src/widgets/views/PlacesSideBar.qml:98
+msgid "Open in New Tab"
+msgstr "Abrir em nova aba"
 
-#: src/widgets/views/SettingsDialog.qml:96
-#, kde-format
-msgid "Thumbnails"
-msgstr "Miniaturas"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["182350d5da1f8d3471f9be0443f35275a4525e0a004b7e64e7148c6e33c96ae3",
+# "contextual:e0c02679562eb44c909d1bea80c1078851d2278c18d310e45d749b764b2bf863"]]
+#: src/widgets/views/Browser.qml:330 src/widgets/views/FileMenu.qml:212
+#: src/widgets/views/PlacesSideBar.qml:105
+msgid "Open in New Window"
+msgstr "Abrir em nova janela"
 
-#: src/widgets/views/SettingsDialog.qml:97
-#, kde-format
-msgid "Show previews of images, videos and PDF files."
-msgstr "Exibe miniaturas de imagens, vídeos e arquivos PDF."
+#: src/main.qml:1457 src/widgets/views/FileMenu.qml:222
+#: src/widgets/views/PlacesSideBar.qml:113
+msgid "Open in Split View"
+msgstr "Abrir em visualização dividida"
 
-#: src/widgets/views/SettingsDialog.qml:109
-#, kde-format
-msgid "View Type"
-msgstr "Tipo de visualização"
+#: src/main.cpp:77
+msgid "Open url in a new window."
+msgstr "Abrir URL em um nova janela"
 
-#: src/widgets/views/SettingsDialog.qml:110
-#, kde-format
-msgid "Default view type."
-msgstr "Tipo de visualização padrão."
+#: src/index.cpp:325 src/widgets/views/SettingsDialog.qml:376
+msgid "Overview"
+msgstr "Visão geral"
 
-#: src/widgets/views/SettingsDialog.qml:148
-#, kde-format
-msgid "Default sorting value."
-msgstr "Valor de ordenação padrão."
+#: src/widgets/previewer/FileProperties.qml:75
+#: src/widgets/previewer/FileProperties.qml:211
+msgid "Owner"
+msgstr "Proprietário"
 
-#: src/widgets/views/SettingsDialog.qml:217
-#, kde-format
-msgid "Show Folders First"
-msgstr "Exibir pastas primeiro"
+#: src/widgets/previewer/FileProperties.qml:196
+msgid "Ownership"
+msgstr "Propriedade"
 
-#: src/widgets/views/SettingsDialog.qml:245
-#, kde-format
-msgid "Interface"
-msgstr "Interface"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d482c10b3d4d2a198042e6c042e7a6d292dd4d4abd4bf7820813fcc316135063",
+# "contextual:f388f52a31b916f8ceef8ba428f2477fecb5e6a9c907dc8bd4ae0e3bda67584d"]]
+#: src/main.qml:233 src/main.qml:242
+msgid "Password"
+msgstr "Senha"
 
-#: src/widgets/views/SettingsDialog.qml:250
-#, kde-format
-msgid "Grid Items Size"
-msgstr "Tamanho da grade de itens"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d4c7d4f4745ea241d94c69bf5382e51a4d0226e2208767d005e1dce58c7218e2",
+# "contextual:a865e0acfa5a0e64db959e5b4f786ca3236660fc6a5947f837a38d763b11d10d"]]
+#: src/widgets/views/SettingsDialog.qml:556
+msgid "Passwords are stored in the system Secret Service."
+msgstr "As senhas são armazenadas no Serviço Secreto do sistema."
 
-#: src/widgets/views/SettingsDialog.qml:251
-#, kde-format
-msgid "Size of the grid view."
-msgstr "Tamanho da visualização em grade."
+#: src/widgets/views/Browser.qml:118 src/widgets/views/FileMenu.qml:155
+msgid "Paste"
+msgstr "Colar"
 
-#: src/widgets/views/SettingsDialog.qml:269
-#: src/widgets/views/SettingsDialog.qml:317
-#, kde-format
-msgid "M"
-msgstr "M"
+#: src/widgets/views/ShortcutsDialog.qml:86
+msgid "Path Edit"
+msgstr "Editar caminho"
 
-#: src/widgets/views/SettingsDialog.qml:276
-#: src/widgets/views/SettingsDialog.qml:324
-#, kde-format
-msgid "L"
-msgstr "G"
+#: src/widgets/previewer/FileProperties.qml:60
+msgid "Permissions"
+msgstr "Permissões"
 
-#: src/widgets/views/SettingsDialog.qml:283
-#: src/widgets/views/SettingsDialog.qml:331
-#, kde-format
-msgid "X"
-msgstr "GG"
+#: src/widgets/views/PlacesSection.qml:55
+msgid "Pictures"
+msgstr "Imagens"
 
-#: src/widgets/views/SettingsDialog.qml:290
-#, kde-format
-msgid "XL"
-msgstr "XG"
+#: src/widgets/views/PlacesSection.qml:19
+msgid "Places"
+msgstr "Locais"
 
-#: src/widgets/views/SettingsDialog.qml:299
-#, kde-format
-msgid "List Items Size"
-msgstr "Tamanho de itens em lista"
+#: src/widgets/views/SettingsDialog.qml:183
+msgid "Prefer Preview"
+msgstr "Preferir visualização"
 
-#: src/widgets/views/SettingsDialog.qml:300
-#, kde-format
-msgid "Size of the list view."
-msgstr "Tamanho da visualização em lista."
+#: src/widgets/previewer/MillerPreview.qml:77
+#: src/widgets/views/ShortcutsDialog.qml:168
+msgid "Preview"
+msgstr "Pré-visualização"
 
-#: src/widgets/views/SettingsDialog.qml:310
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2e2da7df4b360e482c04ae6b6921f4d8e390e7c9b7659997df50d067b1e70aad",
+# "contextual:43bdf189f579f94814c19aa30111bb1d39005f6760300b43d6b677e20367df4e"]]
+#: src/widgets/views/FileMenu.qml:104
+msgid "Preview and Info"
+msgstr "Pré-visualizar e Informações"
+
+#: src/widgets/views/SettingsDialog.qml:166
+msgid "Previews"
+msgstr "Visualizações"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fd399bf6bc7ba48cbe84119196623db91cbd4adca8b328deb2208764eaadec50",
+# "contextual:bf2155d81ba7961299ea90307b03fd053b8d7b1e690ac997de58a26d98b135a7"]]
+#: src/main.qml:175
+msgid "Protocol"
+msgstr "Protocolo"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7135869a6228c18ee37eb1000d6a3f42232fe1250e30eac46cfb3f92cdbed39c",
+# "contextual:c07a3b83413c0028801732cf945fabe0db92521a090d644179837adb75a31981"]]
+#: src/index.cpp:356
+msgid "Public"
+msgstr "Público"
+
+#: src/widgets/views/PlacesSection.qml:20
+msgid "Quick access to common places."
+msgstr "Acesso rápido aos lugares comuns."
+
+#: src/widgets/previewer/FileProperties.qml:86
+#: src/widgets/previewer/FileProperties.qml:121
+#: src/widgets/previewer/FileProperties.qml:155
+msgid "Read"
+msgstr "Leitura"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e9759b5bcdde17a17e876c3e9d6ebe002c1f82674708a9b3fd79460116602b51",
+# "contextual:1a755a450ec0b01fd9f8ed95dc2bdf5bf34e41acc94ca0fbf644e87fa07194f0"]]
+#: src/main.qml:255
+msgid "Remember password"
+msgstr "Lembrar senha"
+
+#: src/widgets/views/SettingsDialog.qml:434
+msgid "Remote"
+msgstr "Remoto"
+
+#: src/widgets/views/SettingsDialog.qml:450
+msgid "Removable"
+msgstr "Removível"
+
+#: src/main.qml:296 src/widgets/views/Browser.qml:96
+#: src/widgets/views/Browser.qml:179 src/widgets/views/PlacesSideBar.qml:120
+#: src/widgets/views/SettingsDialog.qml:590
+msgid "Remove"
+msgstr "Remover"
+
+#: src/widgets/views/Browser.qml:177
+msgid "Remove '%1'"
+msgstr "Remover '%1'"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["95c15c3ed0815795b09dfcfd81b6ae3ba36fed9f9917d27cee335497924164b2",
+# "contextual:088b949605a9889935336230bf5c8fdf57a8cd2418e227beeda5f94dddd213cb"]]
+#: src/main.qml:293 src/widgets/views/Browser.qml:339
+msgid "Remove Server"
+msgstr "Remover Servidor"
+
+#: src/widgets/views/BrowserView.qml:88 src/widgets/views/FileMenu.qml:117
+msgid "Rename"
+msgstr "Renomear"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d6cbb33bc6c29d8c8bc7918b1f872a4f3ccb9e2f1217bc01318adf2bdd62cf04",
+# "contextual:83353b39f7098f7f239220dd2f1aa4b674d65ff7b8f85a871a8e9e460a1536d3"]]
+#: src/widgets/views/SettingsDialog.qml:133
+msgid "Replace conflicting files"
+msgstr "Substitua arquivos conflitantes"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d6cb1e77d060e19ae81a8398348aeb95d3d8df3d68e3aabc8f7ba00bc85e3b8e",
+# "contextual:7318edfe243be0af9c8bc14def781b5fa86a13b414d2fd5ef6b8dd8adde94477"]]
+#: src/widgets/views/Browser.qml:313
+msgid "Retrieving the server contents."
+msgstr "Retravendo o conteúdo do servidor."
+
+#: src/widgets/views/SettingsDialog.qml:346
 msgid "S"
 msgstr "P"
 
-#: src/widgets/views/SettingsDialog.qml:341
-#, kde-format
-msgid "Use overview mode as default on launch."
-msgstr "Define o modo Visão geral como padrão ao lançar o aplicativo."
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b07c0f4933b307b75b6432e2a004f0af3fed06d483534a812a164cff9aca2bcc",
+# "contextual:d7e6d6803f95b5d6d4ae1ea908d28e9b52bbb16b700c394c00bf5174c454bfec"]]
+#: src/main.qml:183
+msgid "SFTP"
+msgstr "SFTP"
 
-#: src/widgets/views/SettingsDialog.qml:352
-#, kde-format
-msgid "Actions Bar"
-msgstr "Barra de ações"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f54ab2de595965caa3678ef069b2124d9d230a7b835146e9d7ed085fd0adb020",
+# "contextual:d7e6d6803f95b5d6d4ae1ea908d28e9b52bbb16b700c394c00bf5174c454bfec"]]
+#: src/main.qml:183
+msgid "SMB"
+msgstr "SMB"
 
-#: src/widgets/views/SettingsDialog.qml:353
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["aef7cd5b2081351dcd4b3767cc84f77797ee1a945e758e8013961c283304b947",
+# "contextual:100ad0d7ea931534a480d8f2ee4c3d9fc3c76e33590f2dabc4554bde72053f3b"]]
+#: src/main.qml:105
+msgid "Save"
+msgstr "Salvar"
+
+#: src/widgets/views/SettingsDialog.qml:33
+msgid "Save Session"
+msgstr "Salvar sessão"
+
+#: src/widgets/views/SettingsDialog.qml:34
+msgid "Save and restore tabs."
+msgstr "Salva e restaura abas."
+
+#: src/widgets/views/SettingsDialog.qml:47
+msgid ""
+"Save custom preferences per directory, otherwise use the default "
+"preferences."
+msgstr ""
+"Salvar preferências personalizadas por pasta; caso contrário, utilizar as "
+"preferências predefinidas."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e9bc37d66b45a6c5fab6bda625123c511fbcd47bff3a5793f6cee288aa72dfdb",
+# "contextual:1ba7ba3db7e8c5334fa757f5a17bf2fe48ba92fe2697f5df959dfdb9e5f70152"]]
+#: src/widgets/views/SettingsDialog.qml:564
+msgid "Saved servers"
+msgstr "Servidores salvos"
+
+#: src/main.qml:1281 src/main.qml:1474
+msgid "Search"
+msgstr "Pesquisar"
+
+#: src/main.qml:1510
+msgid "Search for files"
+msgstr "Pesquisar por arquivos"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e45a084983faa1d12e9ba4623c0f7e271056e5367b5a9c08a77127544ec91c11",
+# "contextual:84f8dff6742c513a63796b751924db3a9db1295e1d0887b1b6ad2892acc45468"]]
+#: src/widgets/views/SettingsDialog.qml:554
+msgid "Secret Service"
+msgstr "Serviço Secreto"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["55161298ef25fb2c2d5df8aec655bfb89e588a82d11a3e04ea41417e7abc9bb5",
+# "contextual:72d13017e76db6b015b1bfaa39925e8b1d5bb140db62495d8316ad35628ec37f"]]
+#: src/widgets/views/SettingsDialog.qml:550
+msgid "Secure storage"
+msgstr "Armazenamento Seguro"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["809c00754b27b541c4ee2be270a03dc50e542424428ced2607fbe4066a8babb9",
+# "contextual:eb2c9f571fbae43c2c8e4d744b7d94e0384474ccc11c1584d81526c549b5c78a"]]
+#: src/widgets/views/SettingsDialog.qml:480
+msgid "Security"
+msgstr ""
+"Selecionar o tipo de exibição a ser usado globalmente. Isso substitui os "
+"tipos de exibição por diretório."
+
+#: src/widgets/views/FileMenu.qml:62 src/widgets/views/ShortcutsDialog.qml:232
+msgid "Select"
+msgstr "Selecionar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6dc56b9dcaea1c08fce9efdccad7e532cae84a7d56fcd020e95b2387eb5201a5",
+# "contextual:71a6692545205769a1c03e9f4ee90b329da6eb397fade27b02afd8fe82740a2e"]]
+#: src/widgets/views/Browser.qml:147
+msgid "Select All"
+msgstr "Selecionar tudo"
+
+#: src/widgets/views/ShortcutsDialog.qml:209
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1e886bcb50d9b59696885047f095e85a8aa9750b480d907687fbba4ad9469f87",
+# "contextual:c0425e2e8805d5c5ad8b70f19365774466115ee8c27c2f7c6259215cfd938084"]]
+#: src/widgets/views/SettingsDialog.qml:74
+msgid ""
+"Select the view type to use globally. This overrides per-directory view "
+"types."
+msgstr "Mostrar pastas antes de arquivos ao classificar."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["749e1bb06296d3ed3ea9d31ad4edb87427eaa03c11c2ecea2acbe19d1f1891f1",
+# "contextual:ee6f95f50bd4063c99667d8d6dc86548d0770f163520e17d8d1f883e8c1c2756"]]
+#: src/widgets/views/ShortcutsDialog.qml:260
+msgid "Selection Bar"
+msgstr "Barra de seleção"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c47a902a1fa612d270a07b7aa0dffa2fbde15d4b38a67dccc2e033da7d9d2db5",
+# "contextual:e805bd5d771d166b3d1f053d9ebb60deabe408f20977c8d486c99d4eb2209fd3"]]
+#: src/main.qml:193
+msgid "Server address"
+msgstr "Endereço do Servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c41d8b8aaecaf5b46256d5d8145b682e752bf31c1cbb85fba23cc106ce9a2162",
+# "contextual:276d7fec929f349b2e2de33e871f19065663584105ed92edfe250d74814d8e14"]]
+#: src/main.qml:374
+msgid "Server error"
+msgstr "Erro do Servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b48dfacd4026bdc86453efef3473a528edce00f814b28cc7251cfc879ea2c325",
+# "contextual:bbc3713b71e616dd53da69e8f05ba80e320508c2f703c69cf5d37b129a27ecee"]]
+#: src/widgets/previewer/FileProperties.qml:197
+msgid "Set file ownership."
+msgstr "Definir propriedade de propriedade do arquivo."
+
+#: src/widgets/previewer/FileProperties.qml:61
+msgid "Set file permissions to access this file"
+msgstr "Definir as permissões do arquivo para acessar este arquivo"
+
+#: src/main.qml:1303
+msgid "Settings"
+msgstr "Configurações"
+
+#: src/widgets/views/HomeView.qml:48
+msgid "Share"
+msgstr "Compartilhar"
+
+#: src/main.qml:1292 src/widgets/views/ShortcutsDialog.qml:26
+msgid "Shortcuts"
+msgstr "Atalhos"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["94d4f59c77db4c4627f6024c6eeaf63eb6c5cffa62b4f8b846b9610b535cc863",
+# "contextual:65c520b396a86088e04c1bfbff5d4177865fe1e12a09af8ee34d79c90bd4060c"]]
+#: src/widgets/views/ShortcutsDialog.qml:186
+msgid "Show Hidden Files"
+msgstr "Mostrar arquivos ocultos"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6b4f2b9f171e66f0ca5d4d66f0324b02a44c485e0cf02dc66609727863e4ba7c",
+# "contextual:950118abbd0f4d38f4fc96c2629310a81e808b6b199f90003fc77a00a22eb596"]]
+#: src/main.qml:1367
+msgid "Show Tabs"
+msgstr "Mostrar Abas"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["dee3c797a4d8d33d75464baace5f5f0f8498558b68187e9ebe966a365fe85546",
+# "contextual:6fc41efe849271ecdb8f27feeb214b47d34186a8befa047169d169431955c4ed"]]
+#: src/widgets/views/SettingsDialog.qml:264
+msgid "Show folders before files when sorting."
+msgstr "Mostrar partições sob ‘Armazenamento’ na barra lateral."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6c9134699542743714079decb11d53796bbe18b52d224bbe565b8318a54bcf16",
+# "contextual:2bfd35988e98cdc1672eb72ff3442d329b67fc39cf27a29a92a33427c0a08eda"]]
+#: src/widgets/views/SettingsDialog.qml:467
+msgid "Show partitions under Storage in the sidebar."
+msgstr "Barra Lateral"
+
+#: src/widgets/views/SettingsDialog.qml:202
+msgid "Show previews of images, videos and PDF files."
+msgstr "Exibe miniaturas de imagens, vídeos e arquivos PDF."
+
+#: src/widgets/views/SettingsDialog.qml:389
 msgid ""
 "Show the actions bar in the main view. Otherwise it will be shown in the "
 "application menu."
@@ -666,140 +1135,488 @@ msgstr ""
 "Mostra a barra de ações na visualização principal. Caso contrário, ela será "
 "exibida no menu do aplicativo."
 
-#: src/widgets/views/SettingsDialog.qml:366
-#, kde-format
-msgid "Embedded terminal options."
-msgstr "Opções de terminal embutido."
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e50dd0c5d1266fb8d2d66334934f0881620a5fc70de241ae9c9b7a28eb65c639",
+# "contextual:e457dc1b9f4ca9be20483d51297cb891bd5d6487f5fca51b5e7529335ccbe998"]]
+#: src/widgets/views/SettingsDialog.qml:401
+msgid "Sidebar"
+msgstr "Partições de Armazenamento"
 
-#: src/widgets/views/SettingsDialog.qml:371
-#, kde-format
-msgid "Sync Terminal"
-msgstr "Sincronizar terminal"
+#: src/main.qml:1252 src/widgets/views/SettingsDialog.qml:224
+msgid "Size"
+msgstr "Tamanho"
 
-#: src/widgets/views/SettingsDialog.qml:372
-#, kde-format
-msgid "Sync the terminal current working directory to the browser location."
-msgstr ""
-"Sincroniza a pasta de trabalho atual do terminal com a localização do "
-"navegador."
+#: src/widgets/views/SettingsDialog.qml:295
+msgid "Size of the grid view."
+msgstr "Tamanho da visualização em grade."
 
-#: src/widgets/views/SettingsDialog.qml:384
-#, kde-format
-msgid "Adaptive Color Scheme"
-msgstr "Esquema de cores adaptativo"
+#: src/widgets/views/SettingsDialog.qml:336
+msgid "Size of the list view."
+msgstr "Tamanho da visualização em lista."
 
-#: src/widgets/views/SettingsDialog.qml:385
-#, kde-format
-msgid "Colors based on the current style."
-msgstr "Cores baseadas no estilo atual."
+#: src/main.qml:1201 src/widgets/views/SettingsDialog.qml:214
+msgid "Sort"
+msgstr "Ordenar"
 
-#: src/widgets/views/SettingsDialog.qml:396
-#, kde-format
-msgid "Color Scheme"
-msgstr "Esquema de cores"
-
-#: src/widgets/views/SettingsDialog.qml:397
-#, kde-format
-msgid "Change the color scheme of the terminal."
-msgstr "Alterar o esquema de cores do terminal."
-
-#: src/widgets/views/SettingsDialog.qml:416
-#: src/widgets/views/SettingsDialog.qml:443
-#, kde-format
-msgid "Quick places"
-msgstr "Lugares rápidos"
-
-#: src/widgets/views/SettingsDialog.qml:417
-#: src/widgets/views/SettingsDialog.qml:444
-#: src/widgets/views/SettingsDialog.qml:457
-#, kde-format
-msgid "Access to standard locations."
-msgstr "Acesso aos locais padrão."
-
-#: src/widgets/views/SettingsDialog.qml:472
-#, kde-format
-msgid "Remote"
-msgstr "Remoto"
-
-#: src/widgets/views/SettingsDialog.qml:473
-#, kde-format
-msgid "Access to network locations."
-msgstr "Acesso aos locais remotos."
-
-#: src/widgets/views/SettingsDialog.qml:488
-#, kde-format
-msgid "Removable"
-msgstr "Removível"
-
-#: src/widgets/views/SettingsDialog.qml:489
-#, kde-format
-msgid "Access to USB sticks and SD Cards."
-msgstr "Acesso aos pendrives USB e cartões SD."
-
-#: src/widgets/views/SettingsDialog.qml:504
-#, kde-format
-msgid "Devices"
-msgstr "Dispositivos"
-
-#: src/widgets/views/SettingsDialog.qml:505
-#, kde-format
-msgid "Access drives."
-msgstr "Acesso às unidades."
-
-#: src/widgets/views/ShortcutsDialog.qml:13
-#, kde-format
-msgid "Navigation"
-msgstr "Navegação"
-
-#: src/widgets/views/ShortcutsDialog.qml:14
-#, kde-format
-msgid "Browser navigation with keyboard."
-msgstr "Navegação pelo teclado."
-
-#: src/widgets/views/ShortcutsDialog.qml:18
-#, kde-format
-msgid "New Tab"
-msgstr "Nova aba"
-
-#: src/widgets/views/ShortcutsDialog.qml:38
-#, kde-format
-msgid "Close Tab"
-msgstr "Fechar aba"
-
-#: src/widgets/views/ShortcutsDialog.qml:58
-#, kde-format
-msgid "Path Edit"
-msgstr "Editar caminho"
-
-#: src/widgets/views/ShortcutsDialog.qml:93
-#, kde-format
+#: src/widgets/views/ShortcutsDialog.qml:127
 msgid "Split"
 msgstr "Dividir"
 
-#: src/widgets/views/ShortcutsDialog.qml:108
-#, kde-format
-msgid "New File"
-msgstr "Novo arquivo"
+#: src/main.qml:631
+msgid "Split View"
+msgstr "Dividir a exibição"
 
-#: src/widgets/views/ShortcutsDialog.qml:128
-#, kde-format
-msgid "Preview"
-msgstr "Pré-visualização"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["74c872c96ca126debc84bf0026999dd094b7ca56101af28b2a326f532e80e23a",
+# "contextual:400afb9e543a44e2b82aba5478a0542b032e90835158798755849de246049889"]]
+#: src/models/storagemodel.cpp:126 src/widgets/views/DisksSection.qml:20
+#: src/widgets/views/PlacesSideBar.qml:61
+msgid "Storage"
+msgstr "Armazenamento"
 
-#: src/widgets/views/ShortcutsDialog.qml:143
-#, kde-format
-msgid "Find Tab"
-msgstr "Localizar aba"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ac74fc95801920206a31098790039f8c94dd535a1c5aac739410857783a58140",
+# "contextual:6991077203a34dfddb14e714cd7ac0017daea6ea035c1e3dee191450114ecc04"]]
+#: src/widgets/views/SettingsDialog.qml:466
+msgid "Storage Partitions"
+msgstr "Pastas do Usuário"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3be16bd0c605dad9c1b0631a50157f410fec28081c5c5e901c61d424bf3816e0",
+# "contextual:47f85dc046763b22e2fbbff4ea0904d3867029c43084e8cd3f178187ec45f03b"]]
+#: src/main.qml:256
+msgid "Store this server password in the system Secret Service."
+msgstr "Armazenar esta senha do servidor no Serviço Secreto do sistema."
+
+#: src/widgets/views/Terminal.qml:31
+msgid "Sync"
+msgstr "Sincronizar"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1419cff4474fc241972f61529f89ab2b9578ec5884e7208cc6683bc3c09892c2",
+# "contextual:6544a73542d8c2827b5bf067ad1039e618b294f8920828952d359474cb5fc21f"]]
+#: src/widgets/views/SettingsDialog.qml:502
+msgid "Sync Work Directory"
+msgstr "Sincronizar Diretório de Trabalho"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f150afd3c5994d185052d4165729e1db8eae6914164b9471c3e583edfb1db020",
+# "contextual:d04d66167fcf849eda8dfb457518716c2850e3a61c178a940eb1e2764d55e764"]]
+#: src/models/storagemodel.cpp:110
+msgid "System"
+msgstr "Sistema"
+
+#: src/main.qml:661
+msgid "Tagged"
+msgstr "Com etiqueta"
 
 #: src/widgets/views/TagsSection.qml:21
-#, kde-format
 msgid "Tagged files for quick access"
 msgstr "Acesso rápido a arquivos com etiqueta"
 
-#: src/widgets/views/Terminal.qml:30
+#: src/index.cpp:337 src/widgets/views/BrowserView.qml:110
+#: src/widgets/views/TagsSection.qml:20
+msgid "Tags"
+msgstr "Etiquetas"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8fccd1a93d6a750bd88a289414d67a472dae7664dc74dbaf0d5ecbe9e9f8deb5",
+# "contextual:b0c25291989af8a84828c45fc078c060b877f9beb9d133fe0cf560c23fbbffbb"]]
+#: src/index.cpp:350
+msgid "Templates"
+msgstr "Modelos"
+
+#: src/main.qml:642 src/widgets/views/Browser.qml:640
+#: src/widgets/views/ShortcutsDialog.qml:109
+msgid "Terminal"
+msgstr "Terminal"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9c35188e9c618566480dd55919cf51168b6443b9e17e30a201471fc148b625b7",
+# "contextual:02ec9c8e0ac03444e03b2d3710eec9c912604be9432591ccb0ad9095a81a47af"]]
+#: src/widgets/views/SettingsDialog.qml:147
+msgid "Terminal Executable"
+msgstr "Executável do Terminal"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3ffe57a961f172fbb67c50c714be0837a889e58dde366387591b371ca5c898eb",
+# "contextual:ab5fc0e2e097b125a2c32a84ca3ce243aaee462a36aa81eaccb9fb7c68482e40"]]
+#: src/widgets/views/SettingsDialog.qml:515
+msgid "Terminal Font"
+msgstr "Fonte do Terminal"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a8741ca6805b4144111f26c4841b4fc7eb4c09b1152d919acd9dfcf77ad979c1",
+# "contextual:ecbd2688374cb864a5bc75a86486a05c15c2d972576f618f116e3edf21de3e4a"]]
+#: src/main.qml:340
+msgid "The server rejected the credentials or could not be reached."
+msgstr "O servidor rejeitou as credenciais ou não pôde ser alcançado."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5d64c88b62d5c7bbfbf5bf2b289e5926e9d4aa9d82cdb97f4d0877583807c596",
+# "contextual:3f192c7d5a762f83e40d8a5a9089fbc8e38ada7d1809ce43a5650995051a6b12"]]
+#: src/main.qml:363
+msgid "The server rejected the password."
+msgstr "O servidor rejeitou a senha."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2afc0d210c06d55ccd6212a45b71569c8b6ad0055db4a099197dcb05196b1fb2",
+# "contextual:e7284e6776ae4a70ce171b59b688867fdba5a1dfd1c8a732a03df388fcaa73d3"]]
+#: src/widgets/views/PlacesSideBar.qml:60
+msgid "The storage operation failed."
+msgstr "A operação de armazenamento falhou."
+
+#: src/widgets/views/SettingsDialog.qml:201
+msgid "Thumbnails"
+msgstr "Miniaturas"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["233c5c7d8f5dc27bbc36313bd18ca68bf583465838cd7da86a4b69db191777a2",
+# "contextual:2dd3e843cf0ba40366e17e52ccd473372d03a8ee3f758cc3ad0adfe81f695f3f"]]
+#: src/main.qml:979
+msgid "Toggle Sidebar"
+msgstr "Alternar barra lateral"
+
+#: src/main.qml:1214 src/widgets/views/SettingsDialog.qml:221
+msgid "Type"
+msgstr "Tipo"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6e0baa8c808aae4b589ec0f524358c34d090cb13f7b0f41a7338f4cbbc54ed13",
+# "contextual:dfb1b2f70b78caa94a6f41931022376fdb3aaba0d2ab1deb36cc2ab6a9e14280"]]
+#: src/widgets/views/PlacesSideBar.qml:64
+msgid "Unmounting device..."
+msgstr "Desmontando dispositivo..."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8df4e603e924a39024dced36961844a1625e1f0d08cce4500025eadef22be361",
+# "contextual:ca55d6c6413214c70f7c52358f3b884dd2fe5b7d92267e9cdd4776e31748912c"]]
+#: src/widgets/views/SettingsDialog.qml:134
+msgid "Use Replace instead of Rename when a copied item already exists."
+msgstr "Usar ‘Substituir’ em vez de ‘Renomear’ quando um item já existe"
+
+#: src/widgets/views/SettingsDialog.qml:377
+msgid "Use overview mode as default on launch."
+msgstr "Define o modo Visão geral como padrão ao lançar o aplicativo."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1c7c9d1d5251165d7f31a8db6a55fc07fb3f5eaf334f1c7c7adf4372df29d003",
+# "contextual:af4d68c946ba38ed2e6335957153a6cdedac688cc54edaa8e76ee981a85be8aa"]]
+#: src/widgets/views/Browser.qml:313 src/widgets/views/Browser.qml:680
+msgid "Use the Connect to a server button to browse a network location."
+msgstr ""
+"Use o botão ‘Conectar a um servidor’ para navegar em uma localização da "
+"rede."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a163b39cb3fb77d72d0e08f12d1018853013120f7a1913992f7eecba0ea5320c",
+# "contextual:65f3a1c1a85be038daff3a4b68d8787075dd8de4b75c8a4f60d2f409b9243ddf"]]
+#: src/widgets/views/SettingsDialog.qml:121
+msgid "Use the Trash action instead of permanently deleting items."
+msgstr "Usar a ação ‘Lixeira’ em vez de excluir permanentemente itens"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fbd8a845790f5949d38fa7897d2b9f177e2bc60c1e874eceddd258c84d044d0d",
+# "contextual:694398710de1ec6e7b43740b5487b238084a387028ea95430607b6047fcdfb5e"]]
+#: src/widgets/views/SettingsDialog.qml:405
+msgid "User Directories"
+msgstr "Diretórios do Usuário"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8418a22af965351f21e233327046092dcbce16ce5bed15b0b3047528dc3c0a7d",
+# "contextual:dc2806c541a607791fdd3761063a97295dbdd30888808b210ddb24cac0911c83"]]
+#: src/main.qml:214 src/main.qml:223
+msgid "Username"
+msgstr "Nome de usuário"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a01b03540a982528aa83f9067f20a1c0e729610a6c44b79863fba43a94ff5485",
+# "contextual:273b20770f64f564490b2a2c2eb25741f78fb6ab57102015a5931f9681b1ee15"]]
+#: src/widgets/views/PlacesSection.qml:56
+msgid "Videos"
+msgstr "Vídeos"
+
+#: src/main.qml:622
+msgid "View Hidden"
+msgstr "Ver ocultos"
+
+#: src/widgets/views/SettingsDialog.qml:73
+msgid "View Type"
+msgstr "Tipo de visualização"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d92634e4f8a25c9eda4b4bd99563df5d5b29654e024b6398cbcf7da5b116c202",
+# "contextual:d7e6d6803f95b5d6d4ae1ea908d28e9b52bbb16b700c394c00bf5174c454bfec"]]
+#: src/main.qml:183
+msgid "WebDAV"
+msgstr "WebDAV"
+
+#: src/widgets/previewer/FileProperties.qml:93
+#: src/widgets/previewer/FileProperties.qml:127
+#: src/widgets/previewer/FileProperties.qml:161
+msgid "Write"
+msgstr "Gravação"
+
+#: src/widgets/views/SettingsDialog.qml:319
+#: src/widgets/views/SettingsDialog.qml:367
+msgid "X"
+msgstr "GG"
+
+#: src/widgets/views/SettingsDialog.qml:326
+msgid "XL"
+msgstr "XG"
+
+#: src/widgets/views/FavoritesSection.qml:21
+msgid "Your files marked as favorites"
+msgstr "Seus arquivos marcados como favoritos"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2c08efe5d155d673d7911ce5b66b6369c1ac9423765b46d41d867e881fccbf37",
+# "contextual:e42ffa1d56900a34128802fbec8ca42058720e65e7b3b46249a4818a3dff5696"]]
+#: src/widgets/views/HomeView.qml:99
+msgid "Your most recent document files."
+msgstr "Seus arquivos de documentos mais recentes"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ecbb7c44afafa49e0bdb2fbb12d9eaed3ad12db994d289daf0ec98c71f95051c",
+# "contextual:e9e5409308068835743eb736321631af79a76ca03c79569707ef41f397b68713"]]
+#: src/widgets/views/HomeView.qml:140
+msgid "Your most recent downloaded files."
+msgstr "Seus arquivos baixados mais recentes"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4f22f5450a920fa5ddfd67f6f900c1efe7525e7bf598b8a69a10ac180f87591d",
+# "contextual:3438f038f7cc72410c98df01fa1ba923ffc9adc064aae392c9fe7941e4a52888"]]
+#: src/widgets/views/HomeView.qml:224
+msgid "Your most recent image files."
+msgstr "Seus arquivos de imagens mais recentes"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4ba9168bdf1ca03085a070e90a9d67c7881728ed49338e048a27046f2c953ade",
+# "contextual:4e5c6887dea8d703681e3e84d216b162f649f6d47aec27b3564692a005ab9f39"]]
+#: src/widgets/views/HomeView.qml:182
+msgid "Your most recent music files."
+msgstr "Seus arquivos de música mais recentes"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["70cab5cc24bd721d81e44bbc2587039d726dbeec5d36e668600fc3dfbcc44893",
+# "contextual:24341d78d029f57fb0968dab6ac4560e697cc5e2819ea0e34a164d1a0dcd4772"]]
+#: src/main.qml:203
+msgid "server.example.com/share"
+msgstr "server.example.com/share"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["af48b569bcfd3822bc8faf76f2375d30b38b5f01908dba26f8726af1e25d0adb",
+# "contextual:236aaa4a9970d7f31e95f858fde32605ca009bb637902efea0b8ddda73ae45dc"]]
+#: src/main.cpp:58
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr "© %1 Criado pela Nitrux | Construído com o MauiKit"
+
 #, kde-format
-msgid "Sync"
-msgstr "Sincronizar"
+#~ msgid "Favorite"
+#~ msgstr "Favorito"
+
+#, kde-format
+#~ msgid "New tab"
+#~ msgstr "Nova aba"
+
+#, kde-format
+#~ msgid "Toggle sidebar"
+#~ msgstr "Alternar barra lateral"
+
+#, kde-format
+#~ msgid "Open in new tab"
+#~ msgstr "Abrir em nova aba"
+
+#, kde-format
+#~ msgid "Create new"
+#~ msgstr "Criar novo"
+
+#, kde-format
+#~ msgid "Devices and Remote"
+#~ msgstr "Dispositivos e acesso remoto"
+
+#, kde-format
+#~ msgid "Remote locations and devices like disks, phones and cameras"
+#~ msgstr ""
+#~ "Dispositivos e locais de acesso remoto como discos, celulares e câmeras"
+
+#, kde-format
+#~ msgid " items"
+#~ msgstr " itens"
+
+#, kde-format
+#~ msgid "Open with"
+#~ msgstr "Abrir com"
+
+#, kde-format
+#~ msgid "Preview and info"
+#~ msgstr "Pré-visualização e informações"
+
+#, kde-format
+#~ msgid "Add to '%1'"
+#~ msgstr "Adicionar à '%1'"
+
+#, kde-format
+#~ msgid "Add Tag"
+#~ msgstr "Adicionar etiqueta"
+
+#, kde-format
+#~ msgid "UnFav"
+#~ msgstr "Desfavoritar"
+
+#, kde-format
+#~ msgid "Fav"
+#~ msgstr "Favoritar"
+
+#, kde-format
+#~ msgid "Open in new window"
+#~ msgstr "Abrir em nova janela"
+
+#, kde-format
+#~ msgid "Open folder"
+#~ msgstr "Abrir pasta"
+
+#, kde-format
+#~ msgid "Browser"
+#~ msgstr "Navegador"
+
+#, kde-format
+#~ msgid "Your most recent downloaded files"
+#~ msgstr "Seus arquivos baixados mais recentes"
+
+#, kde-format
+#~ msgid "Your most recent music files"
+#~ msgstr "Seus arquivos de música mais recentes"
+
+#, kde-format
+#~ msgid "Your most recent image files"
+#~ msgstr "Seus arquivos de imagem mais recentes"
+
+#, kde-format
+#~ msgid "Your bookmarks will be listed here"
+#~ msgstr "Seus favoritos serão listados aqui"
+
+#, kde-format
+#~ msgid "Mount"
+#~ msgstr "Montar"
+
+#, kde-format
+#~ msgid ""
+#~ "This device needs to be mounted before accessing it. Do you want to set up "
+#~ "this device?"
+#~ msgstr ""
+#~ "Este dispositivo precisa ser montado antes de ser acessado. Você gostaria de"
+#~ " preparar este dispositivo?"
+
+#, kde-format
+#~ msgid "Behaviour"
+#~ msgstr "Comportamento"
+
+#, kde-format
+#~ msgid "Open in Window"
+#~ msgstr "Abrir na janela"
+
+#, kde-format
+#~ msgid "Show the file previews in a new window."
+#~ msgstr "Mostra as visualizações do arquivo em uma nova janela."
+
+#, kde-format
+#~ msgid "Browsing & Navigation"
+#~ msgstr "Navegação"
+
+#, kde-format
+#~ msgid "Default view type."
+#~ msgstr "Tipo de visualização padrão."
+
+#, kde-format
+#~ msgid "Show Folders First"
+#~ msgstr "Exibir pastas primeiro"
+
+#, kde-format
+#~ msgid "Embedded terminal options."
+#~ msgstr "Opções de terminal embutido."
+
+#, kde-format
+#~ msgid "Sync Terminal"
+#~ msgstr "Sincronizar terminal"
+
+#, kde-format
+#~ msgid "Sync the terminal current working directory to the browser location."
+#~ msgstr ""
+#~ "Sincroniza a pasta de trabalho atual do terminal com a localização do "
+#~ "navegador."
+
+#, kde-format
+#~ msgid "Adaptive Color Scheme"
+#~ msgstr "Esquema de cores adaptativo"
+
+#, kde-format
+#~ msgid "Colors based on the current style."
+#~ msgstr "Cores baseadas no estilo atual."
+
+#, kde-format
+#~ msgid "Change the color scheme of the terminal."
+#~ msgstr "Alterar o esquema de cores do terminal."
+
+#, kde-format
+#~ msgid "Quick places"
+#~ msgstr "Lugares rápidos"
+
+#, kde-format
+#~ msgid "Access to standard locations."
+#~ msgstr "Acesso aos locais padrão."
+
+#, kde-format
+#~ msgid "Access to network locations."
+#~ msgstr "Acesso aos locais remotos."
+
+#, kde-format
+#~ msgid "Access to USB sticks and SD Cards."
+#~ msgstr "Acesso aos pendrives USB e cartões SD."
+
+#, kde-format
+#~ msgid "Devices"
+#~ msgstr "Dispositivos"
+
+#, kde-format
+#~ msgid "Access drives."
+#~ msgstr "Acesso às unidades."
+
+#, kde-format
+#~ msgid "Browser navigation with keyboard."
+#~ msgstr "Navegação pelo teclado."
+
+#, kde-format
+#~ msgid "Find Tab"
+#~ msgstr "Localizar aba"
 
 #~ msgid "Users"
 #~ msgstr "Usuários"
@@ -863,14 +1680,14 @@ msgstr "Sincronizar"
 
 #~ msgid ""
 #~ "Custom preferences per directory. Preferences as the view type, the sort "
-#~ "order and whether the embedded terminal is visible or not, will be saved "
-#~ "for each directory. If this option is off, then the default preferences "
-#~ "will be used for all the directories."
+#~ "order and whether the embedded terminal is visible or not, will be saved for"
+#~ " each directory. If this option is off, then the default preferences will be"
+#~ " used for all the directories."
 #~ msgstr ""
 #~ "Preferências personalizadas por pasta. Preferências como o tipo de "
-#~ "visualização, a ordem de classificação e se o terminal embutido está "
-#~ "visível ou não, serão salvas para cada pasta. Se esta opção estiver "
-#~ "desativada, as preferências padrão serão usadas para todas as pastas."
+#~ "visualização, a ordem de classificação e se o terminal embutido está visível"
+#~ " ou não, serão salvas para cada pasta. Se esta opção estiver desativada, as "
+#~ "preferências padrão serão usadas para todas as pastas."
 
 #~ msgid "Configure the app UI."
 #~ msgstr "Configura a interface do aplicativo."
@@ -889,9 +1706,6 @@ msgstr "Sincronizar"
 
 #~ msgid "Forward"
 #~ msgstr "Avançar"
-
-#~ msgid "Search"
-#~ msgstr "Pesquisar"
 
 #~ msgid "New"
 #~ msgstr "Novo"
@@ -916,9 +1730,6 @@ msgstr "Sincronizar"
 
 #~ msgid "Downloads, Audio & Pictures"
 #~ msgstr "Downloads, Áudio & Images"
-
-#~ msgid "Pictures"
-#~ msgstr "Imagens"
 
 #~ msgid "Camera"
 #~ msgstr "Câmera"
@@ -960,5 +1771,5 @@ msgstr "Sincronizar"
 #~ "Support split views horizontally or vertically depending on the available "
 #~ "space."
 #~ msgstr ""
-#~ "Suporte a visualização dividida horizontalmente ou verticalmente "
-#~ "dependendo do espaço disponível."
+#~ "Suporte a visualização dividida horizontalmente ou verticalmente dependendo "
+#~ "do espaço disponível."

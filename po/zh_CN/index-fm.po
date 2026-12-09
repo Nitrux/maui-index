@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
-"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/maui-index/issues\n"
 "POT-Creation-Date: 2025-11-17 11:51+0000\n"
 "PO-Revision-Date: 2024-04-22 16:04\n"
 "Last-Translator: \n"
@@ -11,775 +12,1628 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Crowdin-Project: kdeorg\n"
-"X-Crowdin-Project-ID: 269464\n"
-"X-Crowdin-Language: zh-CN\n"
 "X-Crowdin-File: /kf6-trunk/messages/index-fm/index-fm.pot\n"
 "X-Crowdin-File-ID: 56974\n"
+"X-Crowdin-Language: zh-CN\n"
+"X-Crowdin-Project: kdeorg\n"
+"X-Crowdin-Project-ID: 269464\n"
+"X-Generator: TolkTolk\n"
 
-#: src/index.cpp:292 src/widgets/views/SettingsDialog.qml:340
-#, kde-format
-msgid "Overview"
-msgstr "概览"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ea07fce37f306221594c537fffc8d5a0418e63c2c59e567d70e14b2937d54b81",
+# "contextual:feb81d0eacca4e0c034475ad697905e58ca45b06dbb259456a26cbe38bd6e174"]]
+#: src/models/storagemodel.cpp:70
+msgid "%1 free"
+msgstr "%1 free"
 
-#: src/index.cpp:298
-#, kde-format
-msgid "Favorite"
-msgstr "喜欢"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["549cd8fed19a0a14d3cb69055cc7bd106f8b3188d3c9970c0a4e8a4601e25952",
+# "contextual:45ba3fce63d6c73835be01888c70b873b25b3d905237b0f177f5c481be552e74"]]
+#: src/models/storagemodel.cpp:69
+msgid "%1 used of %2"
+msgstr "%1已使用，共%2"
 
-#: src/index.cpp:304 src/widgets/views/BrowserView.qml:141
-#: src/widgets/views/TagsSection.qml:20
-#, kde-format
-msgid "Tags"
-msgstr "标签"
-
-#: src/main.cpp:65
-#, kde-format
-msgid "Index"
-msgstr "Index"
-
-#: src/main.cpp:67
-#, kde-format
-msgid "Browse, organize and preview your files."
-msgstr "浏览、组织和预览您的文件。"
-
-#: src/main.cpp:72 src/main.cpp:73
-#, kde-format
-msgid "Developer"
-msgstr "开发人员"
-
-#: src/main.cpp:90
-#, kde-format
-msgid "Open url in a new window."
-msgstr ""
-
-#: src/main.qml:146
-#, kde-format
-msgid "New tab"
-msgstr ""
-
-#: src/main.qml:154
-#, kde-format
-msgid "View Hidden"
-msgstr ""
-
-#: src/main.qml:163
-#, kde-format
-msgid "Split View"
-msgstr ""
-
-#: src/main.qml:173 src/widgets/views/Browser.qml:322
-#: src/widgets/views/SettingsDialog.qml:365
-#: src/widgets/views/ShortcutsDialog.qml:78
-#, kde-format
-msgid "Terminal"
-msgstr "终端"
-
-#: src/main.qml:192
-#, kde-format
-msgid "Tagged"
-msgstr "已标记"
-
-#: src/main.qml:193
-#, kde-format
-msgid "File was tagged successfully"
-msgstr "文件标记成功"
-
-#: src/main.qml:375
-#, kde-format
-msgid "Toggle sidebar"
-msgstr "显示/隐藏侧边栏"
-
-#: src/main.qml:407 src/widgets/views/SettingsDialog.qml:120
-#, kde-format
-msgid "List"
-msgstr "列表"
-
-#: src/main.qml:422 src/widgets/views/SettingsDialog.qml:132
-#, kde-format
-msgid "Grid"
-msgstr "网格"
-
-#: src/main.qml:463
-#, kde-format
-msgid "Paste"
-msgstr "粘贴"
-
-#: src/main.qml:479 src/widgets/views/ShortcutsDialog.qml:163
-#, kde-format
-msgid "Select all"
-msgstr "全部选择"
-
-#: src/main.qml:490
-#, kde-format
-msgid "New Item"
-msgstr ""
-
-#: src/main.qml:502 src/widgets/views/SettingsDialog.qml:147
-#, kde-format
-msgid "Sort"
-msgstr ""
-
-#: src/main.qml:506 src/widgets/views/SettingsDialog.qml:159
-#, kde-format
-msgid "Type"
-msgstr "类型"
-
-#: src/main.qml:518 src/widgets/views/SettingsDialog.qml:171
-#, kde-format
-msgid "Date"
-msgstr "日期"
-
-#: src/main.qml:531 src/widgets/views/SettingsDialog.qml:182
-#, kde-format
-msgid "Modified"
-msgstr "修改日期"
-
-#: src/main.qml:544 src/widgets/views/SettingsDialog.qml:193
-#, kde-format
-msgid "Size"
-msgstr "大小"
-
-#: src/main.qml:557 src/widgets/views/SettingsDialog.qml:204
-#, kde-format
-msgid "Name"
-msgstr "名称"
-
-#: src/main.qml:581
-#, kde-format
-msgid "Open Terminal Here"
-msgstr ""
-
-#: src/main.qml:594 src/widgets/views/ShortcutsDialog.qml:9
-#, kde-format
-msgid "Shortcuts"
-msgstr "快捷键"
-
-#: src/main.qml:605
-#, kde-format
-msgid "Settings"
-msgstr "设置"
-
-#: src/main.qml:612
-#, kde-format
+#: src/main.qml:1310
 msgid "About"
 msgstr "关于"
 
-#: src/main.qml:679 src/widgets/views/FileMenu.qml:201
-#, kde-format
-msgid "Bookmark"
-msgstr "书签"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f6b99bd73e77520528cf323f2166cfb43e6470df007db15d05c0752a215fe5e4",
+# "contextual:bf3413228eccf2e8b5c7fad766a27c3bbe01916d1703fc9ff72b56a02dcbed6e"]]
+#: src/widgets/views/SettingsDialog.qml:451
+msgid "Access to external storage, such as USB drives."
+msgstr "访问外部存储设备，如U盘。"
 
-#: src/main.qml:686 src/widgets/views/FileMenu.qml:221
-#: src/widgets/views/PlacesSideBar.qml:83
-#, fuzzy, kde-format
-msgid "Open in new tab"
-msgstr "在新标签页中打开"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9a91b6d6f43d6fa477fa81c6fcefb63c28b1e5657548ce81e6239b48dc3672ea",
+# "contextual:584ad375e05319ed4b539a733045804907caccccc313ba4d06ed8448ad461e34"]]
+#: src/widgets/views/SettingsDialog.qml:435
+msgid "Access to network directories."
+msgstr "访问网络目录。"
 
-#: src/main.qml:694 src/widgets/views/FileMenu.qml:241
-#: src/widgets/views/PlacesSideBar.qml:98
-#, kde-format
-msgid "Open in Split View"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["81d13e9dbafd6daa6905682be3880b5082f451037662c5fa18e667b239569ad0",
+# "contextual:0be1b619486d7ede943fc2b01467a9babb7076df4682557c4abccbb815088f71"]]
+#: src/widgets/views/SettingsDialog.qml:419
+msgid "Access to saved directories."
+msgstr "访问已保存的目录。"
 
-#: src/widgets/previewer/FilePreviewer.qml:96
-#, kde-format
-msgid "Details"
-msgstr "详细信息"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["372683aed720f0996c60f6ff371659ecf6bac10a9fc65a2d7c8e94fed42a8f70",
+# "contextual:e34841c7d7f41bd439deb0a5554f558871e665436a1971b7a53628dff03a4c1f"]]
+#: src/widgets/views/SettingsDialog.qml:406
+msgid "Access to user directories from the sidebar."
+msgstr "从侧边栏访问用户目录。"
 
-#: src/widgets/previewer/FilePreviewer.qml:97
-#, kde-format
-msgid "File information"
-msgstr "文件信息"
+#: src/widgets/views/SettingsDialog.qml:388
+msgid "Actions Bar"
+msgstr "动作栏"
 
-#: src/widgets/previewer/FileProperties.qml:43
-#, kde-format
-msgid "Permissions"
-msgstr "权限"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a60529441b4397a731845b52928c88716ce8b2db0930ca4120e9ac1961e68f1d",
+# "contextual:1d71f33d9fa963f6981c9246c9dcd5f63f858e16552f5166bedd8040837d7bc6"]]
+#: src/widgets/views/FileMenu.qml:183
+msgid "Add Bookmark"
+msgstr "添加书签"
 
-#: src/widgets/previewer/FileProperties.qml:44
-#: src/widgets/previewer/FileProperties.qml:154
-#, kde-format
-msgid "Set file permissions to access this file"
-msgstr "设置访问此文件的权限"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6a59400b83ffb70e7be7063e24f186d77dbd17cb1b3892a56738f32105958d2c",
+# "contextual:dedda8360e90e659b4d2c2adb154d41e8a47f603ca0c4f589251653e3ca8c0d7"]]
+#: src/index.cpp:330
+msgid "Applications"
+msgstr "应用程序"
 
-#: src/widgets/previewer/FileProperties.qml:52
-#: src/widgets/previewer/FileProperties.qml:163
-#, kde-format
-msgid "Owner"
-msgstr "所有者"
-
-#: src/widgets/previewer/FileProperties.qml:62
-#: src/widgets/previewer/FileProperties.qml:95
-#: src/widgets/previewer/FileProperties.qml:128
-#, kde-format
-msgid "Read"
-msgstr "读取"
-
-#: src/widgets/previewer/FileProperties.qml:69
-#: src/widgets/previewer/FileProperties.qml:102
-#: src/widgets/previewer/FileProperties.qml:134
-#, kde-format
-msgid "Write"
-msgstr "写入"
-
-#: src/widgets/previewer/FileProperties.qml:76
-#: src/widgets/previewer/FileProperties.qml:110
-#: src/widgets/previewer/FileProperties.qml:140
-#, kde-format
-msgid "Execute"
-msgstr "执行"
-
-#: src/widgets/previewer/FileProperties.qml:84
-#: src/widgets/previewer/FileProperties.qml:170
-#: src/widgets/views/SettingsDialog.qml:231
-#, kde-format
-msgid "Group"
-msgstr "分组"
-
-#: src/widgets/previewer/FileProperties.qml:118
-#, kde-format
-msgid "Everyone"
-msgstr "所有人"
-
-#: src/widgets/previewer/FileProperties.qml:153
-#, kde-format
-msgid "Ownership"
-msgstr "所有者"
-
-#: src/widgets/previewer/FontPreviewer.qml:31
-#, kde-format
-msgid "Install"
-msgstr "安装"
-
-#: src/widgets/previewer/PreviewerDialog.qml:52
-#: src/widgets/previewer/PreviewerWindow.qml:50
-#: src/widgets/views/BrowserView.qml:119 src/widgets/views/HomeView.qml:35
-#, kde-format
-msgid "Open"
-msgstr "打开"
-
-#: src/widgets/views/Browser.qml:57
-#, kde-format
-msgid "Edit"
-msgstr "编辑"
-
-#: src/widgets/views/Browser.qml:65 src/widgets/views/BrowserView.qml:151
-#: src/widgets/views/FileMenu.qml:86 src/widgets/views/PlacesSideBar.qml:108
-#, kde-format
-msgid "Remove"
-msgstr "移除"
-
-#: src/widgets/views/Browser.qml:82
-#, kde-format
-msgid "Remove '%1'"
-msgstr "移除“%1”"
-
-#: src/widgets/views/Browser.qml:85
-#, kde-format
+#: src/widgets/views/Browser.qml:181
 msgid ""
 "Are you sure you want to remove this tag? This operation can not be undone."
 msgstr "您确定要移除此标签吗？此操作无法撤消。"
 
-#: src/widgets/views/Browser.qml:168
-#, kde-format
-msgid "Create new"
-msgstr "新建"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ef094f0fd28ee46c017037f8e6d364a62ea152ac40a2c90063369834189c23e1",
+# "contextual:5cec758d93203d9cd66eeee804f31efe899aa2ca88cbcefb52756a045711f854"]]
+#: src/main.qml:363
+msgid "Authentication failed"
+msgstr "认证失败"
 
-#: src/widgets/views/BrowserView.qml:88 src/widgets/views/FileMenu.qml:54
-#, kde-format
-msgid "Copy"
-msgstr "复制"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ab62d659a904aa698dacf6c20c7919277500a44b78284ccf320d6b9a83049c8f",
+# "contextual:d75a31d422cb96119e2d4df8e3ba7faac1d18fcddac389eb2b1d2350e1152f61"]]
+#: src/widgets/views/SettingsDialog.qml:171
+msgid "Auto start playing audio and video file previews."
+msgstr "自动开始播放音频和视频文件预览。"
 
-#: src/widgets/views/BrowserView.qml:98 src/widgets/views/FileMenu.qml:65
-#, kde-format
-msgid "Cut"
-msgstr "剪切"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a5a25e880c5e12bd1379af6d98bc32b133e1cb93528d3c19e3f9044f9abcfa03",
+# "contextual:f33bf0e6466371b17663244fcbe9d67b9a6c18a8e39dffe0d41e23e86f366722"]]
+#: src/widgets/views/SettingsDialog.qml:170
+msgid "Autoplay"
+msgstr "自动播放"
 
-#: src/widgets/views/BrowserView.qml:108 src/widgets/views/FileMenu.qml:190
-#: src/widgets/views/HomeView.qml:47
-#, kde-format
-msgid "Share"
-msgstr "分享"
+#: src/main.qml:1442
+msgid "Bookmark"
+msgstr "书签"
 
-#: src/widgets/views/BrowserView.qml:130 src/widgets/views/FileMenu.qml:267
-#, kde-format
-msgid "Compress"
-msgstr "压缩"
-
-#: src/widgets/views/BrowserView.qml:179
-#, kde-format
-msgid "Detach Tab"
-msgstr ""
-
-#: src/widgets/views/DisksSection.qml:18
-#, kde-format
-msgid "Devices and Remote"
-msgstr "设备和远程位置"
-
-#: src/widgets/views/DisksSection.qml:19
-#, kde-format
-msgid "Remote locations and devices like disks, phones and cameras"
-msgstr "远程位置和设备，例如磁盘、手机和数码相机等"
-
-#: src/widgets/views/FavoritesSection.qml:20
-#, kde-format
-msgid "Favorite files"
-msgstr "收藏文件"
-
-#: src/widgets/views/FavoritesSection.qml:21
-#, kde-format
-msgid "Your files marked as favorites"
-msgstr "已标记收藏的文件"
-
-#: src/widgets/views/FileMenu.qml:43
-#, kde-format
-msgid " items"
-msgstr ""
-
-#: src/widgets/views/FileMenu.qml:76
-#, kde-format
-msgid "Rename"
-msgstr "重命名"
-
-#: src/widgets/views/FileMenu.qml:102 src/widgets/views/ShortcutsDialog.qml:183
-#, kde-format
-msgid "Select"
-msgstr "选择"
-
-#: src/widgets/views/FileMenu.qml:120 src/widgets/views/HomeView.qml:41
-#, kde-format
-msgid "Open with"
-msgstr "打开方式"
-
-#: src/widgets/views/FileMenu.qml:132
-#, fuzzy, kde-format
-msgid "Preview and info"
-msgstr "预览和信息"
-
-#: src/widgets/views/FileMenu.qml:152
-#, kde-format
-msgid "Add to '%1'"
-msgstr "添加到“%1”"
-
-#: src/widgets/views/FileMenu.qml:163
-#, kde-format
-msgid "Add Tag"
-msgstr "添加标签"
-
-#: src/widgets/views/FileMenu.qml:174
-#, kde-format
-msgid "UnFav"
-msgstr "取消收藏"
-
-#: src/widgets/views/FileMenu.qml:174
-#, kde-format
-msgid "Fav"
-msgstr "收藏"
-
-#: src/widgets/views/FileMenu.qml:231 src/widgets/views/PlacesSideBar.qml:90
-#, fuzzy, kde-format
-msgid "Open in new window"
-msgstr "在新窗口中打开"
-
-#: src/widgets/views/FileMenu.qml:253
-#, kde-format
-msgid "Extract"
-msgstr "解压"
-
-#: src/widgets/views/home/SectionGroup.qml:53
-#, kde-format
-msgid "Nothing in here yet."
-msgstr ""
-
-#: src/widgets/views/home/SectionGroup.qml:54
-#, kde-format
-msgid "Check back later."
-msgstr ""
-
-#: src/widgets/views/HomeView.qml:53
-#, kde-format
-msgid "Open folder"
-msgstr "打开文件夹"
-
-#: src/widgets/views/HomeView.qml:65
-#, kde-format
-msgid "Search for files"
-msgstr "搜索文件"
-
-#: src/widgets/views/HomeView.qml:75
-#, kde-format
-msgid "Browser"
-msgstr "浏览器"
-
-#: src/widgets/views/HomeView.qml:132
-#, kde-format
-msgid "Downloads"
-msgstr "下载"
-
-#: src/widgets/views/HomeView.qml:133
-#, kde-format
-msgid "Your most recent downloaded files"
-msgstr ""
-
-#: src/widgets/views/HomeView.qml:173
-#, kde-format
-msgid "Music"
-msgstr "音乐"
-
-#: src/widgets/views/HomeView.qml:174
-#, kde-format
-msgid "Your most recent music files"
-msgstr ""
-
-#: src/widgets/views/HomeView.qml:214
-#, kde-format
-msgid "Images"
-msgstr ""
-
-#: src/widgets/views/HomeView.qml:215
-#, kde-format
-msgid "Your most recent image files"
-msgstr ""
-
-#: src/widgets/views/PlacesSection.qml:19
-#: src/widgets/views/SettingsDialog.qml:434
-#: src/widgets/views/SettingsDialog.qml:438
-#, kde-format
-msgid "Places"
-msgstr "位置"
-
-#: src/widgets/views/PlacesSection.qml:20
-#, kde-format
-msgid "Quick access to common places."
-msgstr ""
-
-#: src/widgets/views/PlacesSection.qml:36
-#: src/widgets/views/RecentSection.qml:27
-#, kde-format
-msgid "More"
-msgstr ""
-
-#: src/widgets/views/PlacesSideBar.qml:58
-#: src/widgets/views/SettingsDialog.qml:456
-#, kde-format
+#: src/widgets/views/SettingsDialog.qml:418
 msgid "Bookmarks"
 msgstr "书签"
 
-#: src/widgets/views/PlacesSideBar.qml:59
-#, kde-format
-msgid "Your bookmarks will be listed here"
-msgstr "您的书签将显示在此处"
+#: src/main.cpp:56
+msgid "Browse, organize and preview your files."
+msgstr "浏览、组织和预览您的文件。"
 
-#: src/widgets/views/PlacesSideBar.qml:237
-#, kde-format
-msgid "Mount"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["404cf3d57f1e4bf1b7546484f1b9f888ef50b379e3eccb1e6e7ae18d712cf9bc",
+# "contextual:de79e5b1cfc3fe22f74168547df7dcc79200217eb418e9b46baeab8e49acc9e2"]]
+#: src/widgets/views/SettingsDialog.qml:197
+msgid "Browsing and Navigation"
+msgstr "浏览和导航"
 
-#: src/widgets/views/PlacesSideBar.qml:245
-#, kde-format
-msgid ""
-"This device needs to be mounted before accessing it. Do you want to set up "
-"this device?"
-msgstr "此设备需要先进行挂载才能访问。您想要安装此设备吗？"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6922f2a5f6fd0673651f4c3499da28c3fc3596b682c348ea8659ff4053299af2",
+# "contextual:26eaf25a7d9b4acfa845fcf3df62031f7f39b0622e6f5c62051dcd54f3e4751a"]]
+#: src/widgets/views/SettingsDialog.qml:529
+msgid "Change the color scheme of the embedded terminal."
+msgstr "更改嵌入式终端的颜色方案"
 
-#: src/widgets/views/SettingsDialog.qml:14
-#, kde-format
-msgid "Behaviour"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a6f1d507987f2b77cf0c38e26c8a43967222f0ca4484fd7bec13f5cb65cf4910",
+# "contextual:ff298b64a832244fe795b86575d9779da7e924874efacf38e5663dd198b53403"]]
+#: src/widgets/views/home/SectionGroup.qml:81
+msgid "Check back later."
+msgstr "稍后再来查看。"
 
-#: src/widgets/views/SettingsDialog.qml:19
-#, kde-format
-msgid "Save Session"
-msgstr "保存会话"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2666af5d5a8d0ca030f2d18674cdc93026ff68468d80412074c93028d5a9e5d4",
+# "contextual:7b3157b5d3b7e6a0fdf07053aeddef01b0666f97325bb5eb1b4ef03897390877"]]
+#: src/main.qml:176
+msgid "Choose how to access the server."
+msgstr "选择访问服务器的方式。"
 
-#: src/widgets/views/SettingsDialog.qml:20
-#, kde-format
-msgid "Save and restore tabs."
-msgstr ""
+#: src/widgets/views/ShortcutsDialog.qml:63
+msgid "Close Tab"
+msgstr "关闭标签页"
 
-#: src/widgets/views/SettingsDialog.qml:32
-#, kde-format
-msgid "Dynamic Preferences"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["84a07f292f1f78cc4d24cfe118da88225195e44636ff8608db4ac874e3d6d347",
+# "contextual:83804e5d55a8a391dddd1bbe8aab2fd690be3b6281376f7c72b5c0af54dbb91c"]]
+#: src/widgets/views/DisksSection.qml:29
+msgid "Collapse"
+msgstr "折叠"
 
-#: src/widgets/views/SettingsDialog.qml:33
-#, kde-format
-msgid ""
-"Save custom preferences per directory, otherwise use the default preferences."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4449d5f9b0ba4b8f085e1c0894c790e4f99430585d68583309a9e392c41718a3",
+# "contextual:e57d02e8c779ff02600cb2121af23de27b127c7ef2ef9e7db2b94e3b8ed324c2"]]
+#: src/widgets/views/SettingsDialog.qml:528
+msgid "Color Scheme"
+msgstr "颜色方案"
 
-#: src/widgets/views/SettingsDialog.qml:46
-#, kde-format
-msgid "Previews"
-msgstr ""
+#: src/widgets/views/BrowserView.qml:99
+msgid "Compress"
+msgstr "压缩"
 
-#: src/widgets/views/SettingsDialog.qml:52
-#, kde-format
-msgid "Open in Window"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a5574109f0208e899feb6b620feb3f1f686aded4ec939631420afc1bec51c400",
+# "contextual:7e1339507c40f98f6bfc66152e8875674c5ff9f1f8103b4050809ed42c14383f"]]
+#: src/main.qml:105
+msgid "Connect"
+msgstr "连接"
 
-#: src/widgets/views/SettingsDialog.qml:53
-#, kde-format
-msgid "Show the file previews in a new window."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["41b0737856f187159081f8c4e147af7998e73f6c108d64cc9d8af1d37355ff56",
+# "contextual:23b49e929ac23a823223e940a7a39883168e9ae6913238f766967cfd4a0a1e9b"]]
+#: src/main.qml:100
+msgid "Connect to Server"
+msgstr "连接到服务器"
 
-#: src/widgets/views/SettingsDialog.qml:65
-#, kde-format
-msgid "Autoplay"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0abee6fa3ed69fb89112b6334d383e787907df75e7e8fcfc2e8ba7c6c54d3668",
+# "contextual:d6a4593b1af3ab87eb1abe849d5769880bf17425a1a60d8ccf457c896a9d9d00"]]
+#: src/main.qml:1136
+msgid "Connect to a Server"
+msgstr "连接到一台服务器"
 
-#: src/widgets/views/SettingsDialog.qml:66
-#, kde-format
-msgid "Auto start playing audio and video file previews."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["89c4766afc85125fd76d094df949fa730f06eedd32a667900893e6e0c590ee6a",
+# "contextual:e0c6e2ce2cd8363500d67cccd2e7895516f90dbd0442c69a589a6e8e74255ad8"]]
+#: src/main.qml:340
+msgid "Connection failed"
+msgstr "连接失败"
 
-#: src/widgets/views/SettingsDialog.qml:78
-#, kde-format
-msgid "Prefer Preview"
-msgstr ""
+#: src/widgets/views/FileMenu.qml:133
+msgid "Copy"
+msgstr "复制"
 
-#: src/widgets/views/SettingsDialog.qml:79
-#, kde-format
-msgid ""
-"Open files in a preview mode instead of opening them in a dedicated "
-"application."
-msgstr ""
+#: src/widgets/views/FileMenu.qml:144
+msgid "Cut"
+msgstr "剪切"
 
-#: src/widgets/views/SettingsDialog.qml:92
-#, kde-format
-msgid "Browsing & Navigation"
-msgstr ""
+#: src/main.qml:1226 src/widgets/views/SettingsDialog.qml:222
+msgid "Date"
+msgstr "日期"
 
-#: src/widgets/views/SettingsDialog.qml:96
-#, kde-format
-msgid "Thumbnails"
-msgstr "缩略图"
-
-#: src/widgets/views/SettingsDialog.qml:97
-#, kde-format
-msgid "Show previews of images, videos and PDF files."
-msgstr ""
-
-#: src/widgets/views/SettingsDialog.qml:109
-#, kde-format
-msgid "View Type"
-msgstr ""
-
-#: src/widgets/views/SettingsDialog.qml:110
-#, kde-format
-msgid "Default view type."
-msgstr ""
-
-#: src/widgets/views/SettingsDialog.qml:148
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8afcc521ed63c48d30d9bfc63485bb1ff37ae7f3c9b41ab2a98615207682a4db",
+# "contextual:0922411024945764e06db29a396c6f8edad361fd9d2ce0903c654f3ac16b582c"]]
+#: src/widgets/views/SettingsDialog.qml:215
 msgid "Default sorting value."
-msgstr ""
+msgstr "默认排序值"
 
-#: src/widgets/views/SettingsDialog.qml:217
-#, kde-format
-msgid "Show Folders First"
-msgstr "文件夹靠前显示"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2f9daa828907b93ff8a00d41a16828e0c6388bf3a95dadf816c8ee9c3bdac37d",
+# "contextual:882e0c11fe25aa2496aeecf5011dd0b660bae81555acab7250e0c1ee714e7382"]]
+#: src/widgets/views/FileMenu.qml:163
+msgid "Delete"
+msgstr "删除"
 
-#: src/widgets/views/SettingsDialog.qml:245
-#, kde-format
-msgid "Interface"
-msgstr "界面"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f48d334495f6e4f4c822216de40c5476fa9cd7a42783e6cc01300e7c387ed40c",
+# "contextual:59c9c249eea682c008ee8d977f7bba3460c5b854b34e93a568af9e9343ebbe22"]]
+#: src/widgets/views/PlacesSection.qml:51
+msgid "Desktop"
+msgstr "桌面"
 
-#: src/widgets/views/SettingsDialog.qml:250
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9416a175a19a00b43fb8eb21bb27b0ec2734ef7d5b95cc0da62b56e4b1d293a9",
+# "contextual:0d2e40f9dc8e3ed2b2e36844049aca2957ffb8e860edd37fb899a6b851092572"]]
+#: src/widgets/views/BrowserView.qml:204
+msgid "Detach Tab"
+msgstr "分离标签页"
+
+#: src/widgets/previewer/FilePreviewer.qml:102
+#: src/widgets/previewer/MillerPreview.qml:114
+msgid "Details"
+msgstr "详细信息"
+
+#: src/main.cpp:61 src/main.cpp:62
+msgid "Developer"
+msgstr "开发人员"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a33f3804768e68eeb00fb5e9d5a17b810fce12463cdbb49c6448091695e49171",
+# "contextual:d56ce2bf8e07f8dbf6e51b7f9a36d90d3b5939b5e1706f49e9e752e80426418e"]]
+#: src/main.qml:296
+msgid "Disconnect"
+msgstr "断开连接"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e0b37254801271e1d38c4350043671e43f2cab676367574727225ecb0edeb194",
+# "contextual:d6a4593b1af3ab87eb1abe849d5769880bf17425a1a60d8ccf457c896a9d9d00"]]
+#: src/main.qml:293 src/main.qml:1136
+msgid "Disconnect from Server"
+msgstr "从服务器断开连接"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7cc3274e53f509399e07ee5d37163b13ce23c29dd3dd7c6611a91e30f54a72b4",
+# "contextual:15f5bb7149d57c78222a991e43077cf92581ba9bfd8a0c1d6b4b4dfb49cf091f"]]
+#: src/main.qml:294
+msgid "Do you want to disconnect from this server?"
+msgstr "您是否要断开与此服务器的连接？"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7b5fb6bf94b99128715c5c0d1e542818f15bf4393250a5cb69a5c2d2b348275b",
+# "contextual:15f5bb7149d57c78222a991e43077cf92581ba9bfd8a0c1d6b4b4dfb49cf091f"]]
+#: src/main.qml:294
+msgid "Do you want to remove this server from the Network view?"
+msgstr "您是否要将此服务器从网络视图中删除？"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2687ccdbb1d2288a8c7867ab8a17e3a70eade5d774aafd0d7eb7b12cbf8165cd",
+# "contextual:04b0804b12057774833c0a8cf2c3bb65196f9ff06832d9559a18ac3de01d4a4d"]]
+#: src/widgets/views/HomeView.qml:98 src/widgets/views/PlacesSection.qml:52
+msgid "Documents"
+msgstr "文档"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4673a2306165612576462979eee34149329ab42aad9b580e726a1fae1ce7ab64",
+# "contextual:b00b055be4ed64fc4811332cc4314315597915cfdf2b990977dcfcc76f12c017"]]
+#: src/widgets/views/FileMenu.qml:90
+msgid "Download"
+msgstr "下载"
+
+#: src/widgets/views/HomeView.qml:139 src/widgets/views/PlacesSection.qml:53
+msgid "Downloads"
+msgstr "下载"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["053228823f2125c4eb2a98eca3487cf382b82b7ef3b68ef2403a64d74b530e61",
+# "contextual:4b7426fba24042f791f7ff197a69e0e0d4d003fc4a8b440f9f94a2c168b458d9"]]
+#: src/widgets/views/SettingsDialog.qml:46
+msgid "Dynamic Preferences"
+msgstr "动态偏好设置"
+
+#: src/widgets/views/Browser.qml:88 src/widgets/views/SettingsDialog.qml:584
+msgid "Edit"
+msgstr "编辑"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4ae9a0fae8d856c252c1bcfdfb5fc233f1b6fa3c5caae61309c96a055259c76d",
+# "contextual:443040af08240f197c6b1d5c82184406a7eb23de709a3396ca36dfa9de3a90c9"]]
+#: src/main.qml:1435
+msgid "Edit Path"
+msgstr "编辑路径"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7dc5cd68ff29a1fd08711cd0a1cf711c610566b396c95814040292eac6826606",
+# "contextual:23b49e929ac23a823223e940a7a39883168e9ae6913238f766967cfd4a0a1e9b"]]
+#: src/main.qml:100
+msgid "Edit Server"
+msgstr "编辑服务器"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fa7c63532177578f1bb35a388b2637a6d4ed3588f83e3e09c9ac2df33936f6d6",
+# "contextual:9a3cba2b0812cde783f9c34ce8a229ab783313dc6d76aa0a3ade7cd83b0baeb5"]]
+#: src/widgets/views/SettingsDialog.qml:498
+msgid "Embedded Terminal"
+msgstr "嵌入式终端"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["08735ac0d2d4fae32872cb0c6c0b84c468fd21844e7c7fc5d2fa3085aacd21dc",
+# "contextual:44496204110e9ec989becef914a7bc8e6cfc6c075f362ab0e2f97729dd42f610"]]
+#: src/widgets/views/Browser.qml:200
+msgid "Empty Trash"
+msgstr "清空回收站"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2a41d063bab28c8a29cbe580ab646c29ba000a4cbf32a3482b8d913f0973ca7d",
+# "contextual:3d4cba857755ef27a33e565d6a1dc04bffbd59c16c9ceda64dbb9204ca4c0ba3"]]
+#: src/widgets/views/SettingsDialog.qml:60
+msgid "Enable to use the selected view type for every directory."
+msgstr "为每个目录启用选定的视图类型"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f2c46cf5d310706341d7262a8f644676f4ace1451de9e0587fee88272a64cd49",
+# "contextual:23b49e929ac23a823223e940a7a39883168e9ae6913238f766967cfd4a0a1e9b"]]
+#: src/main.qml:100
+msgid "Enter Server Credentials"
+msgstr "输入服务器凭据"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["222e4835268a0389ac69eb3dcdcecb9866344a3d244cdbd41f25aabec6896a7d",
+# "contextual:c7ee7f0215256cff4c40c2a4b60d8bbf08cc54bfe5565939fd712601050ec2bc"]]
+#: src/main.qml:201
+msgid "Enter a server address."
+msgstr "输入服务器地址。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2e210f35c0ccdf2884de53c4bd8a933086852878726e75eb55f3fe6aae068adb",
+# "contextual:d3bdc06769bf6a2271cfc01f8528b064b9421c761dc6ee38f56eac46859456ab"]]
+#: src/main.qml:234
+msgid "Enter the password for this account."
+msgstr "输入此账户的密码。"
+
+#: src/widgets/previewer/FileProperties.qml:144
+msgid "Everyone"
+msgstr "所有人"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9ad329fb4eccaf8a7479204f3c726bdd57e69a9263b3971abf31a7a7fc69ef88",
+# "contextual:56bb79dcd92647f0bf5f6507458783f06d0c582a7f4e5eaad00a7e09d71dd453"]]
+#: src/widgets/views/SettingsDialog.qml:148
+msgid "Executable used for the external 'Open Terminal Here' action."
+msgstr "用于外部‘打开终端’操作的可执行文件"
+
+#: src/widgets/previewer/FileProperties.qml:99
+#: src/widgets/previewer/FileProperties.qml:133
+#: src/widgets/previewer/FileProperties.qml:167
+msgid "Execute"
+msgstr "执行"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["00bd3960fea8ea982bcce83a3d2744a28c548ab59e94725cc8eee9c8840c2f56",
+# "contextual:83804e5d55a8a391dddd1bbe8aab2fd690be3b6281376f7c72b5c0af54dbb91c"]]
+#: src/widgets/views/DisksSection.qml:29
+msgid "Expand"
+msgstr "展开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["98ceb57fd8c4192a9a808808a2660b34bb3092570b7c582b9961b4dfa6c94119",
+# "contextual:8192c514b6046a17e6f30e913cda3ef2d7f52c3ba22a25af25333a2a301431c8"]]
+#: src/widgets/views/RecentSection.qml:26
+msgid "Explore"
+msgstr "探索"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7ede2bbc2fa8fed98f49ddce1cce95224f2c4ef12350c3b42149a18cb1913589",
+# "contextual:c773f9204ff6de99ee5eedb684da6cb12cc3794b9c61f4e2ef40d381756bd4ba"]]
+#: src/models/storagemodel.cpp:124
+msgid "External storage"
+msgstr "外部存储"
+
+#: src/widgets/views/FileMenu.qml:232
+msgid "Extract"
+msgstr "解压"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e3a3425dc9db0e88eaf42607d522924bad10d3d4ad5601356d2024b57b6c5e3f",
+# "contextual:fbc4a95d60c54b9a1e84dee3b2fa49c6cf84fe390061fbd9deac8ac68189023e"]]
+#: src/main.qml:183
+msgid "FTP"
+msgstr "FTP"
+
+#: src/widgets/views/FavoritesSection.qml:20
+msgid "Favorite files"
+msgstr "收藏文件"
+
+#: src/widgets/previewer/FilePreviewer.qml:103
+#: src/widgets/previewer/MillerPreview.qml:115
+msgid "File information"
+msgstr "文件信息"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f3c5fe4dd2dac485f6180f15e5ea0c75426fc4cc783ac1e442240b46aae50c45",
+# "contextual:5557dcab5a3dde5dbac4d042ff4cd4e4238ec68a53b2cb8f962e2194e4fb87ba"]]
+#: src/widgets/previewer/MillerPreview.qml:50
+msgid "File preview"
+msgstr "文件预览"
+
+#: src/main.qml:662
+msgid "File was tagged successfully"
+msgstr "文件标记成功"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fbb7477d217af3b047a4d781da071d5efca99ee553d904d7aa82b82a4c1783bd",
+# "contextual:79e46e3b2ceea027987cda7686e5a4c053e0945dbcdb30d42b8d2334e7d67158"]]
+#: src/widgets/views/SettingsDialog.qml:263
+msgid "Folders First"
+msgstr "文件夹优先"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["078838da4218490b632f45a3cf74015fe030dd9d833c3db6e2fbe4b692616ecc",
+# "contextual:e7645e4c06a965a0d1814ed448a03898fb454d86969f67604702751c3da9b317"]]
+#: src/widgets/views/SettingsDialog.qml:620
+msgid "Font"
+msgstr "字体"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0e2852697d3ff7da276082ef8f2be7d38425f0f603cd2b554ce52fb1a832b3c9",
+# "contextual:366c85b7f5f9bc302f3f5251acdcae0bae6fe1744bd6e60f14425d27f93289af"]]
+#: src/widgets/views/SettingsDialog.qml:516
+msgid "Font family and size."
+msgstr "字体系列和大小"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d832a97894fce78bb45c4a69cf738239701248a6e68e49ebe0c6b767076ce646",
+# "contextual:f784b4f8c295a16a67096abda0cf9ca46a3ece4a30268cb38bb7e04f20254314"]]
+#: src/widgets/views/SettingsDialog.qml:590
+msgid "Forget"
+msgstr "忘记密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d4743efb124c5c38d5b91815243cd50f46b66b02dd9ff342cc62883724091f3e",
+# "contextual:8bcc9553e65b424669b619b999ae4d9c7c6e9893bbad18337753ef83601d27b1"]]
+#: src/widgets/views/SettingsDialog.qml:29
+msgid "General"
+msgstr "常规设置"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9ff691bb57b2dedf776f29961d33916adb073c642af2657832f2d966ee950246",
+# "contextual:789a57f836c65170856ebde18a493b98f2589862ff1a180782d3576ca35883c7"]]
+#: src/widgets/views/SettingsDialog.qml:59
+msgid "Global View Type"
+msgstr "全局视图类型"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6789dd11afc7c4c5d0b5c47502153bdf255e7b5374e6b97d8f07350811f7dae4",
+# "contextual:b9aefab23392d574cbf850819dca37cf31d6b7a712e8010c3b64df8a3069894d"]]
+#: src/main.qml:932
+msgid "Go Up"
+msgstr "向上移动"
+
+#: src/main.qml:1049 src/widgets/views/SettingsDialog.qml:94
+msgid "Grid"
+msgstr "网格"
+
+#: src/widgets/views/SettingsDialog.qml:294
 msgid "Grid Items Size"
 msgstr "网格项目尺寸"
 
-#: src/widgets/views/SettingsDialog.qml:251
-#, kde-format
-msgid "Size of the grid view."
-msgstr "网格视图的尺寸。"
-
-#: src/widgets/views/SettingsDialog.qml:269
-#: src/widgets/views/SettingsDialog.qml:317
-#, kde-format
-msgid "M"
-msgstr "中"
-
+#: src/widgets/previewer/FileProperties.qml:110
+#: src/widgets/previewer/FileProperties.qml:221
 #: src/widgets/views/SettingsDialog.qml:276
-#: src/widgets/views/SettingsDialog.qml:324
-#, kde-format
+msgid "Group"
+msgstr "分组"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["874c30720ab997ebe81b5b514b27621cb5e8093af89c75a88139a82f9b140103",
+# "contextual:2051865d56c9a81c7ab845b2dda39adea07fe29c9483581898ec03fd40b3547b"]]
+#: src/widgets/views/SettingsDialog.qml:277
+msgid "Group items by the selected sorting mode."
+msgstr "按选定的排序方式分组项目"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d24c10d37db0feea7bd73498118e280e6b33ca93f53f34d5e1cca1ba3e83730d",
+# "contextual:3001d46bc8ac77e7ba008c255da9bef26f27039e77d02f472bb9412ac9048386"]]
+#: src/widgets/views/HomeView.qml:223
+msgid "Images"
+msgstr "图片"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cad869905187f1ba2f0937b3b1cc9c7777e3f06eb63a5c8ba3747b9fef1b17c6",
+# "contextual:14c5c876d936f406a680e3c49f2186d46e194d10f879566c3f6e87c9fa371898"]]
+#: src/main.qml:194
+msgid "Include a shared folder or path when needed."
+msgstr "需要时包含共享文件夹或路径"
+
+#: src/main.cpp:54
+msgid "Index"
+msgstr "Index"
+
+#: src/widgets/previewer/FontPreviewer.qml:31
+msgid "Install"
+msgstr "安装"
+
+#: src/widgets/views/SettingsDialog.qml:290
+msgid "Interface"
+msgstr "界面"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["dbd31fafb1e769e3bc8e720b66299c5d950f436119310376729e47c5d054ce0d",
+# "contextual:77e57bcb125613af10d3b99fce81730634183e75a4e680a45d5a1d0b150c4de2"]]
+#: src/widgets/views/SettingsDialog.qml:503
+msgid ""
+"Keep the embedded terminal working directory synced with the browser "
+"location."
+msgstr "将嵌入式终端的工作目录与浏览器位置保持同步"
+
+#: src/widgets/views/SettingsDialog.qml:312
+#: src/widgets/views/SettingsDialog.qml:360
 msgid "L"
 msgstr "大"
 
-#: src/widgets/views/SettingsDialog.qml:283
-#: src/widgets/views/SettingsDialog.qml:331
-#, kde-format
-msgid "X"
-msgstr "特大"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["31f4caf07817e48d5a28fafdd4c36e8671af1ffdc66cc6f05ed243d130a62ad2",
+# "contextual:f3a13f0a95c052b92c0fdfd8f2f955ad05e3200e0feadfbadc013c3fd32e040c"]]
+#: src/main.qml:215
+msgid "Leave blank if the server allows anonymous access."
+msgstr "如果服务器允许匿名访问，请留空"
 
-#: src/widgets/views/SettingsDialog.qml:290
-#, kde-format
-msgid "XL"
-msgstr "超大"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["071f4e13eb8cbd147462246f46a41135e4909a9fd957a88b109f1b7fb078986b",
+# "contextual:50877a9e21ef9c54b9278cd4650eae532739bae1835a7304fdd3f34a0df0d76b"]]
+#: src/widgets/views/ShortcutsDialog.qml:273
+msgid "Left-click"
+msgstr "左键点击"
 
-#: src/widgets/views/SettingsDialog.qml:299
-#, kde-format
+#: src/main.qml:1034 src/widgets/views/SettingsDialog.qml:85
+msgid "List"
+msgstr "列表"
+
+#: src/widgets/views/SettingsDialog.qml:335
 msgid "List Items Size"
 msgstr "列表项目尺寸"
 
-#: src/widgets/views/SettingsDialog.qml:300
-#, kde-format
-msgid "Size of the list view."
-msgstr "列表视图的尺寸。"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d5c18db5ac69959cf45f03975fcf1134d52266d9800a3026ea60ec307d42f014",
+# "contextual:34f882116080edf73d55c58f8c03645ab0346b575a3bb2b5a938c7be2455b1f5"]]
+#: src/widgets/views/Browser.qml:312
+msgid "Loading server contents…"
+msgstr "正在加载服务器内容…"
 
-#: src/widgets/views/SettingsDialog.qml:310
-#, kde-format
+#: src/widgets/views/SettingsDialog.qml:305
+#: src/widgets/views/SettingsDialog.qml:353
+msgid "M"
+msgstr "中"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2066eb37fb40d01ecefb5ca9f52971b5407ae57d75d3e332dd5274494a725c8f",
+# "contextual:43ce0af56720f111326b1d5208819c2fb71e5f9006ee17c3e5179217899f3039"]]
+#: src/widgets/views/SettingsDialog.qml:485
+msgid "Manage saved server passwords."
+msgstr "管理保存的服务器密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0ab8a6b04bdd4348e37ba578c211a136b8bb1631d7b326d43f03553d2a7e9a6a",
+# "contextual:74e33043da3c73283eca082f9e8c1e66cb1ce87abc09e43e8aa327917cf64b09"]]
+#: src/main.qml:1065 src/widgets/views/SettingsDialog.qml:103
+msgid "Miller Columns"
+msgstr "米勒列"
+
+#: src/main.qml:1239 src/widgets/views/SettingsDialog.qml:223
+msgid "Modified"
+msgstr "修改日期"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["38844b135cf70dfce3b4fa55ee0f2b92ce963eaf72c8fd7d7120d8c224203d5b",
+# "contextual:25abba0ff5dbdb3b2b71148ed691c9c79a3e543790c2609da31ec5158fa5d495"]]
+#: src/widgets/views/PlacesSection.qml:72
+msgid "More"
+msgstr "更多"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8a21f534f2038d718704f044644fcb85bff9f5410e9be1b6440812cc0e3bee28",
+# "contextual:eff1ccf64b0f7b8c1750276412e594ff8931be5e95694911b65534d5ab7b33de"]]
+#: src/widgets/views/DisksSection.qml:21
+msgid "Mounted drives with their used and free space."
+msgstr "已挂载的驱动器及其使用和空闲空间"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5e139f15bce0c86801a0595959621f85550d7d4ff756223dfce4e04bdc75606f",
+# "contextual:a7eb5edaeca2a7db1f52be450504603d1ff150a0ad1c6ea11d021b46bcb8d258"]]
+#: src/widgets/views/BrowserView.qml:226
+msgid "Move Left"
+msgstr "向左移动标签页"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["202855608754dcfe02120d9d5eb3d0bbd0bac3877e6f755ac41a6105af8a92b4",
+# "contextual:254ab89fa588d5d7943fb1510312828665d20b6fa0f9823c37e980e634e3b6f6"]]
+#: src/widgets/views/BrowserView.qml:239
+msgid "Move Right"
+msgstr "向右移动标签页"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["00fa19b5a19524f1e74ccb62d7aff39eaf6d451ff4e0a993f6bcad67b9a61f91",
+# "contextual:e54166d0b52674a50cc801aef00b2e0d3d5679861bf5b2974f2329c733cb1617"]]
+#: src/widgets/views/SettingsDialog.qml:120
+msgid "Move deleted items to Trash"
+msgstr "将删除的项目移至回收站"
+
+#: src/widgets/views/HomeView.qml:181 src/widgets/views/PlacesSection.qml:54
+msgid "Music"
+msgstr "音乐"
+
+#: src/main.qml:1265 src/widgets/views/SettingsDialog.qml:225
+msgid "Name"
+msgstr "名称"
+
+#: src/widgets/views/ShortcutsDialog.qml:33
+msgid "Navigation"
+msgstr "导航"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6be701a81e58e870d1d8557f2bf54c27782aa8bdf4b7e1c94a786ae326dee5af",
+# "contextual:ec7243031161ee6e8b959d7dea08bd54b13472dc7faf222a1d1045c824006901"]]
+#: src/widgets/views/SettingsDialog.qml:484
+#: src/widgets/views/SettingsDialog.qml:546
+msgid "Network credentials"
+msgstr "网络凭证"
+
+#: src/widgets/views/ShortcutsDialog.qml:145
+msgid "New File"
+msgstr "新文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0e1a7040390fb03ef8f7c0ad13e0c3e664977cf20cd5cfe01e67e09966a65a7c",
+# "contextual:a8d9ba6c531155876b7b39eaa581773d6d5d1c0fa96b05717592eca30cda551d"]]
+#: src/widgets/views/Browser.qml:131
+msgid "New Item"
+msgstr "新建项目"
+
+#: src/main.qml:614 src/widgets/views/BrowserView.qml:307
+#: src/widgets/views/ShortcutsDialog.qml:40
+msgid "New Tab"
+msgstr "新建标签页"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3e5118d64eeb71527fa069920b608b5621da790d2f83b0a32e5ff0e48c249ada",
+# "contextual:9beeb1b144241afc1480011bf3a112ada5fc0f37ccd34c35d635e4ab933f1dd9"]]
+#: src/widgets/views/Browser.qml:312 src/widgets/views/Browser.qml:679
+msgid "No server connected"
+msgstr "未连接服务器"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3f028e8e22a525299b9cff000d57666a59f73db07add4d02cbb4a35f13a6e128",
+# "contextual:72aef0b8b1bc7eed38a7dad2882990d04f3977b25944d634d1eb29e6afa10ddb"]]
+#: src/widgets/views/SettingsDialog.qml:557
+msgid "No system Secret Service is available; passwords cannot be stored."
+msgstr "没有可用的系统秘密服务；无法存储密码。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f2aa4d4d563e7bd90a6a4d5eb6aa7300bedf6a0c4ff8323122f8db11b3761f9a",
+# "contextual:85a6f00857f8b8cd5f0116716f0ba9501d763df1b551b94abcca5e399257a0b0"]]
+#: src/widgets/views/home/SectionGroup.qml:80
+msgid "Nothing in here yet."
+msgstr "这里还没有内容。"
+
+#: src/widgets/previewer/PreviewerDialog.qml:47
+#: src/widgets/views/HomeView.qml:36
+msgid "Open"
+msgstr "打开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fcf8b4bff0df782ddd4408b926862de7aa3a38be14154c38c050f4d630ebf418",
+# "contextual:d39e651e30b1760bb03a48fd86fd9d0921c1d9f662792727e1972b66b0e6d918"]]
+#: src/widgets/views/HomeView.qml:54
+msgid "Open Folder"
+msgstr "打开文件夹"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["827ef0bf003fd4346f5807069c556a18a5e24b4ca6cde0105532955efe7cb111",
+# "contextual:7a2ab0047bc458e0cd8d0573ab1a10d1c4a8724c152629f60d6404428cd482c7"]]
+#: src/widgets/views/Browser.qml:140
+msgid "Open Terminal Here"
+msgstr "在此打开终端"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a10b7109136d8bcaa4b6b97c43c854e195fcc4165a8d647e791896bccd7eea0e",
+# "contextual:612e723a0afa66b37911456e552ac1b9451cd97fa58eb5446f954b3cd212376a"]]
+#: src/widgets/views/FileMenu.qml:76 src/widgets/views/HomeView.qml:42
+msgid "Open With"
+msgstr "用...打开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d80ae1be18bc2bc74ea94d1774da2abef579fa3243ac6d2abe67b173b0ee3721",
+# "contextual:063269d33e710d5120f6be8ac2d2e4b5cac3872f121247a794c6e7fafdd5463c"]]
+#: src/widgets/views/SettingsDialog.qml:184
+msgid ""
+"Open files in a preview mode instead of opening them in a dedicated "
+"application."
+msgstr "以预览模式打开文件，而不是在专用应用程序中打开它们。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8af2e971d4a93c856e5dd00dbc00635e735c695a76536310ae76f0c45ca6b262",
+# "contextual:45e22f0bf0b02b078964d2d47f0d1b4349b86bbaadb2502ab6dc1db4b3d86cf6"]]
+#: src/main.qml:1449 src/widgets/views/Browser.qml:323
+#: src/widgets/views/FileMenu.qml:202 src/widgets/views/PlacesSideBar.qml:98
+msgid "Open in New Tab"
+msgstr "在新标签页中打开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f742fd2669aacbfd4257e3dafcb60fd0063959ca3f6c26fb4d7ea08216bbeaaf",
+# "contextual:7c49c52d41ac2d30fa94a54d2c53a54f571c0dea6dccd0c355449a87cfbc9f3c"]]
+#: src/widgets/views/Browser.qml:330 src/widgets/views/FileMenu.qml:212
+#: src/widgets/views/PlacesSideBar.qml:105
+msgid "Open in New Window"
+msgstr "在新窗口中打开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b759360f3187b40adb477f7292ca6a94962b5dc0a2e24e512cf1a55beb8caac9",
+# "contextual:f762127f8b8a61b978f448b75a2d00c8a99323f10ab989b40502e0c23ef585fa"]]
+#: src/main.qml:1457 src/widgets/views/FileMenu.qml:222
+#: src/widgets/views/PlacesSideBar.qml:113
+msgid "Open in Split View"
+msgstr "在分割视图中打开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f5319f19bd1dd5920bd449e60ecba1f4907c391e186aafa91f1f6cea25f79010",
+# "contextual:2b9f361714331837be3c609e4500d6ce01ae8365b72f4a59874665081b354bd1"]]
+#: src/main.cpp:77
+msgid "Open url in a new window."
+msgstr "在新的窗口中打开网址。"
+
+#: src/index.cpp:325 src/widgets/views/SettingsDialog.qml:376
+msgid "Overview"
+msgstr "概览"
+
+#: src/widgets/previewer/FileProperties.qml:75
+#: src/widgets/previewer/FileProperties.qml:211
+msgid "Owner"
+msgstr "所有者"
+
+#: src/widgets/previewer/FileProperties.qml:196
+msgid "Ownership"
+msgstr "所有者"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a621ab606db2a11f63edc576a729843b8269250dc324206871d90635ac5e531c",
+# "contextual:28cea1082e830d395e3d96579808986d81dc2172700d9c0d5d25170c90aa9f7d"]]
+#: src/main.qml:233 src/main.qml:242
+msgid "Password"
+msgstr "密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3c840595d71c1f2fbb6fe927e57df1eec77fde0103b20cecb0aa61abe5b86986",
+# "contextual:f6fd2df9f00afb488feb63237d278c6300a414cf52c638f11b8cea8b129e46f3"]]
+#: src/widgets/views/SettingsDialog.qml:556
+msgid "Passwords are stored in the system Secret Service."
+msgstr "密码存储在系统的秘密服务中。"
+
+#: src/widgets/views/Browser.qml:118 src/widgets/views/FileMenu.qml:155
+msgid "Paste"
+msgstr "粘贴"
+
+#: src/widgets/views/ShortcutsDialog.qml:86
+msgid "Path Edit"
+msgstr "路径编辑"
+
+#: src/widgets/previewer/FileProperties.qml:60
+msgid "Permissions"
+msgstr "权限"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d24c10d37db0feea7bd73498118e280e6b33ca93f53f34d5e1cca1ba3e83730d",
+# "contextual:eb6b689935a99b1a8c7bdaa7028c710d74a43997186a78242a36bb543089a7a1"]]
+#: src/widgets/views/PlacesSection.qml:55
+msgid "Pictures"
+msgstr "图片"
+
+#: src/widgets/views/PlacesSection.qml:19
+msgid "Places"
+msgstr "位置"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9b26facc8b06ae0a9ead09f3e9e47f9abe5e0ad62f212741bcc8aef3cbf0845d",
+# "contextual:0e3aacc7e7b39db6ddd8a608f44cb1d6fdfdbd54627cb705a9002c2357a72eb1"]]
+#: src/widgets/views/SettingsDialog.qml:183
+msgid "Prefer Preview"
+msgstr "优先使用预览模式"
+
+#: src/widgets/previewer/MillerPreview.qml:77
+#: src/widgets/views/ShortcutsDialog.qml:168
+msgid "Preview"
+msgstr "预览"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e6d4da28a9f4636b0d445a7f31852d4ed856ac79de60ea6023cc5bd96195dc57",
+# "contextual:b6b4c2e4ac833c1b6275450c948cc5e36976e8b7b05a1be9b0ccc3805f68935d"]]
+#: src/widgets/views/FileMenu.qml:104
+msgid "Preview and Info"
+msgstr "预览和信息"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["82f7e529303d7da637d35b478df872754b9f3f37653b4bde5272c5203395581e",
+# "contextual:c1a0fbaaba19df0c1dfc15d7d1cecea252913dced4d6a2322158a1e51f7d7e9a"]]
+#: src/widgets/views/SettingsDialog.qml:166
+msgid "Previews"
+msgstr "预览模式"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ab2f31f30acf7fdaf2cabc1bc4d5df9ffcb1b3b25575727b1617c42ea2ae0a3a",
+# "contextual:f053642aefd3f730b77dd5290a6d65474ca3a305d8607222a02d9d176fa051c6"]]
+#: src/main.qml:175
+msgid "Protocol"
+msgstr "协议"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["bd4efd14ff2d6504fd6504b9d19bf64fef42cf4c665070aaeabcfc2fba4879c6",
+# "contextual:91c3d7d1005ae6e58f6d1eb4775dd12b455b0f14dd53c9541b4a4cbf921fa78a"]]
+#: src/index.cpp:356
+msgid "Public"
+msgstr "公共文件夹"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["54253453d27df91cbf6ccac78fd5006d8469177d50ee9ce7982dc7af4d089df2",
+# "contextual:70c729a11500b92af3433c67d3da0aae4f0357bd9251b37967fbb0b97c4c1714"]]
+#: src/widgets/views/PlacesSection.qml:20
+msgid "Quick access to common places."
+msgstr "快速访问常用位置"
+
+#: src/widgets/previewer/FileProperties.qml:86
+#: src/widgets/previewer/FileProperties.qml:121
+#: src/widgets/previewer/FileProperties.qml:155
+msgid "Read"
+msgstr "读取"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6d1d717a83e18f51c1889efbb821935e1ef9790f83eb239f5301bb0d591d045b",
+# "contextual:03ab31cc19bfe511b079bbc94091f2d3f4281fd707defa8969351b19987cbd38"]]
+#: src/main.qml:255
+msgid "Remember password"
+msgstr "记住密码"
+
+#: src/widgets/views/SettingsDialog.qml:434
+msgid "Remote"
+msgstr "远程"
+
+#: src/widgets/views/SettingsDialog.qml:450
+msgid "Removable"
+msgstr "可移动"
+
+#: src/main.qml:296 src/widgets/views/Browser.qml:96
+#: src/widgets/views/Browser.qml:179 src/widgets/views/PlacesSideBar.qml:120
+#: src/widgets/views/SettingsDialog.qml:590
+msgid "Remove"
+msgstr "移除"
+
+#: src/widgets/views/Browser.qml:177
+msgid "Remove '%1'"
+msgstr "移除“%1”"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["98fbe2d66cc14db2c25a85f3cad4d00a83c940c64fa3440152e0cd0bf7136ff7",
+# "contextual:08dddd5c095bcadae977b3bcc33523965a6ea3d1e5caeaf5bc31067e8149af96"]]
+#: src/main.qml:293 src/widgets/views/Browser.qml:339
+msgid "Remove Server"
+msgstr "删除服务器"
+
+#: src/widgets/views/BrowserView.qml:88 src/widgets/views/FileMenu.qml:117
+msgid "Rename"
+msgstr "重命名"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ec5b1ca9f1c29656d0590d587ce88da4e7274b8626242c0f447b644184964a3e",
+# "contextual:d3e056e2732f72d8a761f29d023625f6b111899bcc450ae2b2c3b58080f5fb0f"]]
+#: src/widgets/views/SettingsDialog.qml:133
+msgid "Replace conflicting files"
+msgstr "替换冲突的文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ffd1fff045d8e092303eb19ba0870b6baaaf58dc17dce0b5dd9ac86ac41e8293",
+# "contextual:33071bb6bdb777994709ee50a18c76cf3e5bc81a0fd803894f5207992b61d8da"]]
+#: src/widgets/views/Browser.qml:313
+msgid "Retrieving the server contents."
+msgstr "正在获取服务器内容。"
+
+#: src/widgets/views/SettingsDialog.qml:346
 msgid "S"
 msgstr "小"
 
-#: src/widgets/views/SettingsDialog.qml:341
-#, kde-format
-msgid "Use overview mode as default on launch."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b07c0f4933b307b75b6432e2a004f0af3fed06d483534a812a164cff9aca2bcc",
+# "contextual:fbc4a95d60c54b9a1e84dee3b2fa49c6cf84fe390061fbd9deac8ac68189023e"]]
+#: src/main.qml:183
+msgid "SFTP"
+msgstr "SFTP"
 
-#: src/widgets/views/SettingsDialog.qml:352
-#, kde-format
-msgid "Actions Bar"
-msgstr "动作栏"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f54ab2de595965caa3678ef069b2124d9d230a7b835146e9d7ed085fd0adb020",
+# "contextual:fbc4a95d60c54b9a1e84dee3b2fa49c6cf84fe390061fbd9deac8ac68189023e"]]
+#: src/main.qml:183
+msgid "SMB"
+msgstr "SMB"
 
-#: src/widgets/views/SettingsDialog.qml:353
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a3030bf8f16dc63c6b277564c68f78a3be5abe5f2907c51826dee7184ff793fd",
+# "contextual:7e1339507c40f98f6bfc66152e8875674c5ff9f1f8103b4050809ed42c14383f"]]
+#: src/main.qml:105
+msgid "Save"
+msgstr "保存"
+
+#: src/widgets/views/SettingsDialog.qml:33
+msgid "Save Session"
+msgstr "保存会话"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8268701e3681afbf8e277e81f20b9f7b55f47765313098cb036c4ae3fa57c364",
+# "contextual:4b5cdc93ce0c2f1fd6aafdbe4bcb881254459ed58bc2c3a1f5f8007ef2f2922b"]]
+#: src/widgets/views/SettingsDialog.qml:34
+msgid "Save and restore tabs."
+msgstr "保存并恢复标签页"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b27f5aeee95861082c060964a1528df5043206008009cafcb1503f370a11a126",
+# "contextual:3cb29f8780c77d8f118695a79da8a2f8a08b2f0095ca5d9832dd8c16d1687546"]]
+#: src/widgets/views/SettingsDialog.qml:47
+msgid ""
+"Save custom preferences per directory, otherwise use the default "
+"preferences."
+msgstr "为每个目录保存自定义偏好设置，否则使用默认偏好设置。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["96f1d6ab9994f4cf0a00f9817f1be559dc939b0d196971390c6ac3a6cecb4df2",
+# "contextual:c5be1d7603cb1512c0d6c637c94bf18b1d3a1fa8ef64b1f8d1516920d7ef0ede"]]
+#: src/widgets/views/SettingsDialog.qml:564
+msgid "Saved servers"
+msgstr "已保存的服务器"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["44ce7ae909bbb28bbbe3cbbba8d617b71217869d62741b4c104dc123a6ef603d",
+# "contextual:19d3ff7b6fe6541ab6286e8ec0b3aad7e0ca8b70a71e8751df3a7f672fcdf986"]]
+#: src/main.qml:1281 src/main.qml:1474
+msgid "Search"
+msgstr "搜索"
+
+#: src/main.qml:1510
+msgid "Search for files"
+msgstr "搜索文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cea8d457567c2615944e9ab28471a7d569192cc29dd897883e10cfd9e8cf8c37",
+# "contextual:8e2bc9b30f204c22f015dd5d082a74da6be5e9687aacabbb3f7689fffac02eae"]]
+#: src/widgets/views/SettingsDialog.qml:554
+msgid "Secret Service"
+msgstr "秘密服务"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c46e4f57f641c2c8161954773d67b5f246ea86de42fb788ec0a0af3cfcd64879",
+# "contextual:78943b100fb6ab30d3fb7e8dcd1aa9374b25d89088bfe15d98935bcd20340bed"]]
+#: src/widgets/views/SettingsDialog.qml:550
+msgid "Secure storage"
+msgstr "安全存储"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c1920ea23cdcbefb254714b79d898dc730af151e7214787c8c35a6fe21550870",
+# "contextual:414c8676e1212896413d3957c88885dcdb888ad1e39ff8be5782c1f96156e605"]]
+#: src/widgets/views/SettingsDialog.qml:480
+msgid "Security"
+msgstr "安全性"
+
+#: src/widgets/views/FileMenu.qml:62 src/widgets/views/ShortcutsDialog.qml:232
+msgid "Select"
+msgstr "选择"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3a5040b68abf75f96f27ffe441fe8876250befeb6b51b0232c347e58fc42bb28",
+# "contextual:94681d7b0d3e4fc9d791a356f9c5f251dc5bcfbd74ca7d956733cc002b3022f1"]]
+#: src/widgets/views/Browser.qml:147
+msgid "Select All"
+msgstr "全选"
+
+#: src/widgets/views/ShortcutsDialog.qml:209
+msgid "Select all"
+msgstr "全部选择"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b33ff4e2c0667dba73da191798cdfd95fc43986ef48bec815f08adc15f29d0b0",
+# "contextual:472d10b32efb11f19ad0379ce9e56ef8bbebf8d0f847c8bec0a1f068aa9e3c6c"]]
+#: src/widgets/views/SettingsDialog.qml:74
+msgid ""
+"Select the view type to use globally. This overrides per-directory view "
+"types."
+msgstr "选择要在全局使用的视图类型。这将覆盖每个目录的视图类型。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e5fa819c500d901b5d564fbc34d0a15183c2292869a60588feb71114499fe452",
+# "contextual:0f14f5895dba81f3f76b7fe96e6570a407254385fe28e74b50a464c3b70fbc16"]]
+#: src/widgets/views/ShortcutsDialog.qml:260
+msgid "Selection Bar"
+msgstr "选择栏"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d3716cc5a2f5a8101526d86a1183672a7455fc548a68dc6ec1587a6c8bb213dc",
+# "contextual:53aa024a0a4436096d9be3cc24a70a59a7a9f183b8db81ee0abafc48af07f464"]]
+#: src/main.qml:193
+msgid "Server address"
+msgstr "服务器地址"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["24ad6a3d73e957be78b5cc40be8a1268e81d5a3c28d9be8add2478c556b85778",
+# "contextual:309c6a2da0087bed1866671cd90e0b98296fb1a7c4adeea1cbc1dbb076c4249b"]]
+#: src/main.qml:374
+msgid "Server error"
+msgstr "服务器错误"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["836020212f793379fa23449893652a688ff211d571b3e69ad6801658822d5638",
+# "contextual:ad6d8e3662aac0d6c7f10c707716b45ed6af106e8490fe95a28cb86d42f1c896"]]
+#: src/widgets/previewer/FileProperties.qml:197
+msgid "Set file ownership."
+msgstr "设置文件所有权。"
+
+#: src/widgets/previewer/FileProperties.qml:61
+msgid "Set file permissions to access this file"
+msgstr "设置访问此文件的权限"
+
+#: src/main.qml:1303
+msgid "Settings"
+msgstr "设置"
+
+#: src/widgets/views/HomeView.qml:48
+msgid "Share"
+msgstr "分享"
+
+#: src/main.qml:1292 src/widgets/views/ShortcutsDialog.qml:26
+msgid "Shortcuts"
+msgstr "快捷键"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ddc6575a723d4762265ed7937241325366171da429261f8576dfdd9bedff2191",
+# "contextual:d7f92e9b5054004d0b8f16542606545ec5253ea819226d992b7ac68469af0fc9"]]
+#: src/widgets/views/ShortcutsDialog.qml:186
+msgid "Show Hidden Files"
+msgstr "显示隐藏文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ab96a97c44ce1b7a1b02f47b325abe20955582337598bdc953bbbcb035b4936d",
+# "contextual:794e649e68eff45d99f92d11b814ea371686cfff4ef4f6de265dd96f2ea0cd5f"]]
+#: src/main.qml:1367
+msgid "Show Tabs"
+msgstr "显示标签页"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3bafc0a22d498aa1838205f2365d65ecfe95b958e01173c3f65c81381409c69b",
+# "contextual:45c4ce66ab342b4ff7436b3677d5f86c87699abcf37f16f48b24e87a3ceadddf"]]
+#: src/widgets/views/SettingsDialog.qml:264
+msgid "Show folders before files when sorting."
+msgstr "在排序时，在文件之前显示文件夹。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5dbbbb17cad29941713ccbf7b71eecb7eb77e9e91569f8f6ef9a1c0e78c9e5e2",
+# "contextual:83cefec6a4e40c7283e088713ab8da47188769a6a8afe90c0769eeeec580a031"]]
+#: src/widgets/views/SettingsDialog.qml:467
+msgid "Show partitions under Storage in the sidebar."
+msgstr "在侧边栏的“存储”下显示分区"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b4a604fb869f85ae95ee0ef780aabc4b6b4b85d0035445c72398f43999cd031a",
+# "contextual:46e4fb02ac28c5c3cb075f177ab6bc2ee1ff53f46674fb7c88d707baddf880b7"]]
+#: src/widgets/views/SettingsDialog.qml:202
+msgid "Show previews of images, videos and PDF files."
+msgstr "显示图片、视频和PDF文件的预览。"
+
+#: src/widgets/views/SettingsDialog.qml:389
 msgid ""
 "Show the actions bar in the main view. Otherwise it will be shown in the "
 "application menu."
 msgstr "在主视图中显示动作栏，否则，将在程序菜单中显示。"
 
-#: src/widgets/views/SettingsDialog.qml:366
-#, kde-format
-msgid "Embedded terminal options."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["23e7fcbc6cb73786175dfc811ba849a9fff9cc111810d0f2e76b9f0128aa9fef",
+# "contextual:502db6a206f068b00c882ac9bb72944f4f27e33dfcaa4750a356ba385409a4bc"]]
+#: src/widgets/views/SettingsDialog.qml:401
+msgid "Sidebar"
+msgstr "侧边栏"
 
-#: src/widgets/views/SettingsDialog.qml:371
-#, kde-format
-msgid "Sync Terminal"
-msgstr ""
+#: src/main.qml:1252 src/widgets/views/SettingsDialog.qml:224
+msgid "Size"
+msgstr "大小"
 
-#: src/widgets/views/SettingsDialog.qml:372
-#, kde-format
-msgid "Sync the terminal current working directory to the browser location."
-msgstr ""
+#: src/widgets/views/SettingsDialog.qml:295
+msgid "Size of the grid view."
+msgstr "网格视图的尺寸。"
 
-#: src/widgets/views/SettingsDialog.qml:384
-#, kde-format
-msgid "Adaptive Color Scheme"
-msgstr ""
+#: src/widgets/views/SettingsDialog.qml:336
+msgid "Size of the list view."
+msgstr "列表视图的尺寸。"
 
-#: src/widgets/views/SettingsDialog.qml:385
-#, kde-format
-msgid "Colors based on the current style."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a96c9a854190874dc5d97322bb9a1a2275997a594fca13b7f47ae6a90fdcfa7c",
+# "contextual:2bf3e562226e973b27d675a6e11f6a4206f5405a6b2c49929a59a2c58961c48a"]]
+#: src/main.qml:1201 src/widgets/views/SettingsDialog.qml:214
+msgid "Sort"
+msgstr "排序"
 
-#: src/widgets/views/SettingsDialog.qml:396
-#, kde-format
-msgid "Color Scheme"
-msgstr ""
-
-#: src/widgets/views/SettingsDialog.qml:397
-#, kde-format
-msgid "Change the color scheme of the terminal."
-msgstr ""
-
-#: src/widgets/views/SettingsDialog.qml:416
-#: src/widgets/views/SettingsDialog.qml:443
-#, kde-format
-msgid "Quick places"
-msgstr "快速位置"
-
-#: src/widgets/views/SettingsDialog.qml:417
-#: src/widgets/views/SettingsDialog.qml:444
-#: src/widgets/views/SettingsDialog.qml:457
-#, kde-format
-msgid "Access to standard locations."
-msgstr "访问标准位置。"
-
-#: src/widgets/views/SettingsDialog.qml:472
-#, kde-format
-msgid "Remote"
-msgstr "远程"
-
-#: src/widgets/views/SettingsDialog.qml:473
-#, kde-format
-msgid "Access to network locations."
-msgstr "访问网络位置。"
-
-#: src/widgets/views/SettingsDialog.qml:488
-#, kde-format
-msgid "Removable"
-msgstr "可移动"
-
-#: src/widgets/views/SettingsDialog.qml:489
-#, kde-format
-msgid "Access to USB sticks and SD Cards."
-msgstr "访问 U 盘和 SD 卡。"
-
-#: src/widgets/views/SettingsDialog.qml:504
-#, kde-format
-msgid "Devices"
-msgstr "设备"
-
-#: src/widgets/views/SettingsDialog.qml:505
-#, kde-format
-msgid "Access drives."
-msgstr "访问驱动器。"
-
-#: src/widgets/views/ShortcutsDialog.qml:13
-#, kde-format
-msgid "Navigation"
-msgstr "导航"
-
-#: src/widgets/views/ShortcutsDialog.qml:14
-#, kde-format
-msgid "Browser navigation with keyboard."
-msgstr "使用键盘进行浏览器导航。"
-
-#: src/widgets/views/ShortcutsDialog.qml:18
-#, kde-format
-msgid "New Tab"
-msgstr "新建标签页"
-
-#: src/widgets/views/ShortcutsDialog.qml:38
-#, kde-format
-msgid "Close Tab"
-msgstr "关闭标签页"
-
-#: src/widgets/views/ShortcutsDialog.qml:58
-#, kde-format
-msgid "Path Edit"
-msgstr "路径编辑"
-
-#: src/widgets/views/ShortcutsDialog.qml:93
-#, kde-format
+#: src/widgets/views/ShortcutsDialog.qml:127
 msgid "Split"
 msgstr "拆分"
 
-#: src/widgets/views/ShortcutsDialog.qml:108
-#, kde-format
-msgid "New File"
-msgstr "新文件"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6d57d442f6c838eb6a0bdc9e06d3ee930ed49d421614b2d8987ab50b9e5b17ce",
+# "contextual:5f449e42e5850057d9e3961679680786af04a563a295dc52a10a7a756c20f569"]]
+#: src/main.qml:631
+msgid "Split View"
+msgstr "分割视图"
 
-#: src/widgets/views/ShortcutsDialog.qml:128
-#, kde-format
-msgid "Preview"
-msgstr "预览"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a69c4dece144a46e40d430726395533d8f335a7d601d8ca292220b3a4a7faca4",
+# "contextual:42fcd872e90e2a45551077add2916b4baf83852c677e8dca3b676bbe564c84ec"]]
+#: src/models/storagemodel.cpp:126 src/widgets/views/DisksSection.qml:20
+#: src/widgets/views/PlacesSideBar.qml:61
+msgid "Storage"
+msgstr "Storage"
 
-#: src/widgets/views/ShortcutsDialog.qml:143
-#, kde-format
-msgid "Find Tab"
-msgstr "查找标签页"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c8c66263f71df7e5e633806eea262c3ca58b7bb58dd3518a4dfab410e79c463d",
+# "contextual:9a155246518ab2c88297504a33f339a0930e3c6ffe224e6f63194fe827c32f32"]]
+#: src/widgets/views/SettingsDialog.qml:466
+msgid "Storage Partitions"
+msgstr "存储分区"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["98e7ccef03728b55c4123c3e5784f9e4116c3f25cff3741ef0254da205991546",
+# "contextual:50750e57fa4afd79246485121bbef12e6251c82c2ef33d9a7acd8459187d8984"]]
+#: src/main.qml:256
+msgid "Store this server password in the system Secret Service."
+msgstr "将此服务器密码存储在系统的秘密服务中"
+
+#: src/widgets/views/Terminal.qml:31
+msgid "Sync"
+msgstr "同步"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["94d0540a389906191e158f1324fd0850e941f930bbe81686fe5c06df56a736f3",
+# "contextual:0288640752eeaa53b12b554cb2c196fa2d7493cd35d1bb6bb7ea8b12e9ddee1e"]]
+#: src/widgets/views/SettingsDialog.qml:502
+msgid "Sync Work Directory"
+msgstr "同步工作目录"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a",
+# "contextual:489fc5ae2c09baad661e5f1304d9260fbe848d889385c398ca06f440e063924c"]]
+#: src/models/storagemodel.cpp:110
+msgid "System"
+msgstr "System"
+
+#: src/main.qml:661
+msgid "Tagged"
+msgstr "已标记"
 
 #: src/widgets/views/TagsSection.qml:21
-#, kde-format
 msgid "Tagged files for quick access"
 msgstr "带标签文件供快速访问"
 
-#: src/widgets/views/Terminal.qml:30
+#: src/index.cpp:337 src/widgets/views/BrowserView.qml:110
+#: src/widgets/views/TagsSection.qml:20
+msgid "Tags"
+msgstr "标签"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b825452b65f4f53539f7312f31349d0d6686ab5a74aad3c406b2cc2c08c16857",
+# "contextual:ca3d919ebd35dae95fb6754d81c48f2365799819ca7d3392280c41823409d62f"]]
+#: src/index.cpp:350
+msgid "Templates"
+msgstr "模板文件夹"
+
+#: src/main.qml:642 src/widgets/views/Browser.qml:640
+#: src/widgets/views/ShortcutsDialog.qml:109
+msgid "Terminal"
+msgstr "终端"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cd1a4356f4d8086f8b53454a7f5ac60d550f239293ea6dd2533c79fe0a28848d",
+# "contextual:14fd912f0b206788e03cec5d01972cd1dbbff4db1d1cefba58f844b53e684f6f"]]
+#: src/widgets/views/SettingsDialog.qml:147
+msgid "Terminal Executable"
+msgstr "终端可执行文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["91411c96eed3bf21d47c5b66d9396ee4010d564302ead986d85ef5d716717548",
+# "contextual:30cf5d4dd94142f130f4154269f37a9170c73eb4438544603da70436ea86fa28"]]
+#: src/widgets/views/SettingsDialog.qml:515
+msgid "Terminal Font"
+msgstr "终端字体"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5a803cab294adab865b82dbc04b7495005014e31e97136c70fbf0e3447bb6a19",
+# "contextual:e0c6e2ce2cd8363500d67cccd2e7895516f90dbd0442c69a589a6e8e74255ad8"]]
+#: src/main.qml:340
+msgid "The server rejected the credentials or could not be reached."
+msgstr "服务器拒绝了凭据或无法访问"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["898baca7aa4288427142290b14f3fc77bf1124af0e119c1571390d34459ac7e6",
+# "contextual:5cec758d93203d9cd66eeee804f31efe899aa2ca88cbcefb52756a045711f854"]]
+#: src/main.qml:363
+msgid "The server rejected the password."
+msgstr "服务器拒绝了密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["511d100a73678a2e3b5ce2e783f3bd4741e3f414050fb7e21de3a24d61f009c6",
+# "contextual:8348464e96ceb68e5c39565e445b976e467bc1c6d2e3b91528ab4d7a59fb2fac"]]
+#: src/widgets/views/PlacesSideBar.qml:60
+msgid "The storage operation failed."
+msgstr "存储操作失败。"
+
+#: src/widgets/views/SettingsDialog.qml:201
+msgid "Thumbnails"
+msgstr "缩略图"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["83d7141f672eecfee619f2e58226ba6139813498fdcd162705936d0a995bc96c",
+# "contextual:3387e301c19f65bf548e4431154b162a308258525293c0db8b83e505f473c5bf"]]
+#: src/main.qml:979
+msgid "Toggle Sidebar"
+msgstr "切换侧边栏"
+
+#: src/main.qml:1214 src/widgets/views/SettingsDialog.qml:221
+msgid "Type"
+msgstr "类型"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b02f34e6170757ba3169dd3e09453be505875fe09bd9b81b072b3d3e8fac96b1",
+# "contextual:da7a581d2cd249ab5f42a4424bc994e23023257778526419691183c3fc9a0a9e"]]
+#: src/widgets/views/PlacesSideBar.qml:64
+msgid "Unmounting device..."
+msgstr "正在卸载设备..."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["af7ab9ebbde3fbd832c0b5fe2ebaa84090208950d10f29bb3211ccc8adb8aca7",
+# "contextual:2901ab06db0f3557a137492104ec94bfacd028dc429b0e8f3cf728ac951bc0ba"]]
+#: src/widgets/views/SettingsDialog.qml:134
+msgid "Use Replace instead of Rename when a copied item already exists."
+msgstr "当复制的项已存在时，使用‘替换’而不是‘重命名’"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["712908fab7ea8e98cd8d6ed2fbca2f8ff7f3d6f15505c1bc2dce9595247b6852",
+# "contextual:0eadc0dfad46bc35c434606ee4d1fc5695e149d88798aed73a346b9e1ede84cf"]]
+#: src/widgets/views/SettingsDialog.qml:377
+msgid "Use overview mode as default on launch."
+msgstr "在启动时默认使用概览模式"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9c5544bd53fb2d52a6f6ac0596c71ddc609cf9e30ece2ec40aeaf41128f1ce8f",
+# "contextual:5dd795b100ddd67ff4cdabfde9c3528b69c78590ede8570111f2a025cbfc3f49"]]
+#: src/widgets/views/Browser.qml:313 src/widgets/views/Browser.qml:680
+msgid "Use the Connect to a server button to browse a network location."
+msgstr "使用“连接服务器”按钮来浏览网络位置。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cbb17426bf835c59b382f285f91ff788c3130be15a7c0581a4480119eff66868",
+# "contextual:005269197c7549e56fb6401b9383ee2d092913839ce9c6c77c37bcd66c82aef8"]]
+#: src/widgets/views/SettingsDialog.qml:121
+msgid "Use the Trash action instead of permanently deleting items."
+msgstr "使用回收站功能，而不是永久删除文件。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["32ce13244e32436612b7f6df79fc1c926b5efa797ef869963c0f38633ba6e642",
+# "contextual:69e44f0a95801f68e971ec5ca7fb1368c16adf98e60f22bbd4cad06655de10fa"]]
+#: src/widgets/views/SettingsDialog.qml:405
+msgid "User Directories"
+msgstr "用户目录"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1a3f0617d6de8e52b118615b380a998dcf5b35642b485c26a44d2fc3e87a50ba",
+# "contextual:cc394fd799cf011d2d6ef45f79f581b84a1c15dad3ee97bebc0c84b218fcfca0"]]
+#: src/main.qml:214 src/main.qml:223
+msgid "Username"
+msgstr "用户名"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c20f7618d330a854e70c918789c8028a6ef3e642e7e6abac8e337aba741b3716",
+# "contextual:28a34782a4fb2c7fa6935022ad928b7e4b0dbf324393e5b79a081fc5d8d13708"]]
+#: src/widgets/views/PlacesSection.qml:56
+msgid "Videos"
+msgstr "视频"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ddc6575a723d4762265ed7937241325366171da429261f8576dfdd9bedff2191",
+# "contextual:5eb5b2e2112d7352dea30ef398f9c5a648d16b6a461db8122654f975bbd88fb4"]]
+#: src/main.qml:622
+msgid "View Hidden"
+msgstr "显示隐藏文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["27b77b59be312a45c02c525087644cd589049afe7aa8f6f54da23f3d7dc6dbc0",
+# "contextual:57f0fa4d1c28579c7d9e5b7651427a9b230e894ab9418e17fcbf1e7cd99b0db0"]]
+#: src/widgets/views/SettingsDialog.qml:73
+msgid "View Type"
+msgstr "视图类型"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d92634e4f8a25c9eda4b4bd99563df5d5b29654e024b6398cbcf7da5b116c202",
+# "contextual:fbc4a95d60c54b9a1e84dee3b2fa49c6cf84fe390061fbd9deac8ac68189023e"]]
+#: src/main.qml:183
+msgid "WebDAV"
+msgstr "WebDAV"
+
+#: src/widgets/previewer/FileProperties.qml:93
+#: src/widgets/previewer/FileProperties.qml:127
+#: src/widgets/previewer/FileProperties.qml:161
+msgid "Write"
+msgstr "写入"
+
+#: src/widgets/views/SettingsDialog.qml:319
+#: src/widgets/views/SettingsDialog.qml:367
+msgid "X"
+msgstr "特大"
+
+#: src/widgets/views/SettingsDialog.qml:326
+msgid "XL"
+msgstr "超大"
+
+#: src/widgets/views/FavoritesSection.qml:21
+msgid "Your files marked as favorites"
+msgstr "已标记收藏的文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["074b96037fe922e689cd11fb74c39fe4b1c5af1b7b0c4f30bd34bc2eacc755eb",
+# "contextual:44e7785b5f80bf9703e86547a3fee8a8898b2647c2da0347757403d6e7ed2ba2"]]
+#: src/widgets/views/HomeView.qml:99
+msgid "Your most recent document files."
+msgstr "您最近的文档文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e257eaae522dcbcff735a15428ecd48cb156c9591f12cdba216768e03ae077b5",
+# "contextual:d40625598dfe112ab8c39c22bcddd3325bfe6f1f9606969b92c2e51c662fd1d6"]]
+#: src/widgets/views/HomeView.qml:140
+msgid "Your most recent downloaded files."
+msgstr "您最近下载的文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0910779d0b1f3d93aa9643295956b82f22b3205debd5030759dff137ae10e8e6",
+# "contextual:c9f4d521737b3a6428c5a7eefdab474224826c5aa2e852c6e2583ae06cac860f"]]
+#: src/widgets/views/HomeView.qml:224
+msgid "Your most recent image files."
+msgstr "您最近的图片文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["affc2237f653a23f7f33ed5faa69ae59044e7900a511614adb0cdc62c7518147",
+# "contextual:21c5ed0b8a2a2a53d8593bac6cfb75e6c382dd2698b3a19cf6875fc50c7a5db8"]]
+#: src/widgets/views/HomeView.qml:182
+msgid "Your most recent music files."
+msgstr "您最近的音乐文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["70cab5cc24bd721d81e44bbc2587039d726dbeec5d36e668600fc3dfbcc44893",
+# "contextual:1466dd18f5ac87e5eebc1c5a666d5ea98a8754c40ad3d0ad93c0f4ff11e9bdc3"]]
+#: src/main.qml:203
+msgid "server.example.com/share"
+msgstr "server.example.com/share"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["28073630223f53dbf6f701f4c3ad4ae2ebf13996161e5695809b235b1b04f488",
+# "contextual:540f5ae8559d5f80f2c106b1c55c04efd4ff6ca8e1f4561c7ba160de2281d7ae"]]
+#: src/main.cpp:58
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr "© %1 由 Nitrux 制作 | 使用 MauiKit 构建"
+
 #, kde-format
-msgid "Sync"
-msgstr "同步"
+#~ msgid "Favorite"
+#~ msgstr "喜欢"
+
+#, kde-format
+#~ msgid "Toggle sidebar"
+#~ msgstr "显示/隐藏侧边栏"
+
+#, fuzzy, kde-format
+#~ msgid "Open in new tab"
+#~ msgstr "在新标签页中打开"
+
+#, kde-format
+#~ msgid "Create new"
+#~ msgstr "新建"
+
+#, kde-format
+#~ msgid "Devices and Remote"
+#~ msgstr "设备和远程位置"
+
+#, kde-format
+#~ msgid "Remote locations and devices like disks, phones and cameras"
+#~ msgstr "远程位置和设备，例如磁盘、手机和数码相机等"
+
+#, kde-format
+#~ msgid "Open with"
+#~ msgstr "打开方式"
+
+#, fuzzy, kde-format
+#~ msgid "Preview and info"
+#~ msgstr "预览和信息"
+
+#, kde-format
+#~ msgid "Add to '%1'"
+#~ msgstr "添加到“%1”"
+
+#, kde-format
+#~ msgid "Add Tag"
+#~ msgstr "添加标签"
+
+#, kde-format
+#~ msgid "UnFav"
+#~ msgstr "取消收藏"
+
+#, kde-format
+#~ msgid "Fav"
+#~ msgstr "收藏"
+
+#, fuzzy, kde-format
+#~ msgid "Open in new window"
+#~ msgstr "在新窗口中打开"
+
+#, kde-format
+#~ msgid "Open folder"
+#~ msgstr "打开文件夹"
+
+#, kde-format
+#~ msgid "Browser"
+#~ msgstr "浏览器"
+
+#, kde-format
+#~ msgid "Your bookmarks will be listed here"
+#~ msgstr "您的书签将显示在此处"
+
+#, kde-format
+#~ msgid ""
+#~ "This device needs to be mounted before accessing it. Do you want to set up "
+#~ "this device?"
+#~ msgstr "此设备需要先进行挂载才能访问。您想要安装此设备吗？"
+
+#, kde-format
+#~ msgid "Show Folders First"
+#~ msgstr "文件夹靠前显示"
+
+#, kde-format
+#~ msgid "Quick places"
+#~ msgstr "快速位置"
+
+#, kde-format
+#~ msgid "Access to standard locations."
+#~ msgstr "访问标准位置。"
+
+#, kde-format
+#~ msgid "Access to network locations."
+#~ msgstr "访问网络位置。"
+
+#, kde-format
+#~ msgid "Access to USB sticks and SD Cards."
+#~ msgstr "访问 U 盘和 SD 卡。"
+
+#, kde-format
+#~ msgid "Devices"
+#~ msgstr "设备"
+
+#, kde-format
+#~ msgid "Access drives."
+#~ msgstr "访问驱动器。"
+
+#, kde-format
+#~ msgid "Browser navigation with keyboard."
+#~ msgstr "使用键盘进行浏览器导航。"
+
+#, kde-format
+#~ msgid "Find Tab"
+#~ msgstr "查找标签页"
