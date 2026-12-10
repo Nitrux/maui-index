@@ -20,18 +20,18 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["aff2dbabb7140b8f804939f881b55f83d7eb80625bf013827a0d03983d585ecc",
-# "contextual:75d98d8ea6516813090af89d6e65051467d80daccba3be4defe5f37eb1cda303"]]
+# "contextual:51920babc8f71c5f5921c80e087b7a76a6bfc95aa4cb143c147d62ffbb3126c7"]]
 #: src/models/storagemodel.cpp:70
 msgid "%1 free"
 msgstr "%1 disponibile"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["555b463dee9b70a698d2ff4d38d563b6733f225d7c1113492ed447e220fb473d",
-# "contextual:674a0af86060e1b9ffe747d91290cdfca687200ff743cd4eb7988dd593caa55b"]]
+# [["23901892819eeabab342e0bf53baa9480fb78b7086a0bfc7b305e351a60487aa",
+# "contextual:1229d51aef47c297c5ff0a950f38468273028293addc4411418a7dfaa6ec77f7"]]
 #: src/models/storagemodel.cpp:69
 msgid "%1 used of %2"
-msgstr "%1 utilizzato su un totale di %2"
+msgstr "%1 utilizzato su %2"
 
 #: src/main.qml:1310
 msgid "About"
@@ -39,16 +39,16 @@ msgstr "Informazioni"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["343d7ac972c9166b3299d5ac5e8e7716cfb3a5a7148dba67169f39aac7d6d975",
-# "contextual:2eb4ed9bf2495716df58623767ec275837139e57ad8ea0a428d217ddcf9686fe"]]
+# [["f6c2eb5e7f8a7c1499b2821393bb213aa32f3609b11db0234106fd7b69039e1a",
+# "contextual:e10ac6507a63ac9f8d2d2997b50951f61c8a635ff50dda7de2bca7f2aa154969"]]
 #: src/widgets/views/SettingsDialog.qml:451
 msgid "Access to external storage, such as USB drives."
-msgstr "Accesso allo storage esterno, come le unità USB."
+msgstr "Accesso alla memoria di archiviazione esterna, come le unità USB."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["34851ea994f0df30ba69e637ddf95ee82b3551bba3388293a45656b497982dcb",
-# "contextual:9b1e4803efa05c1d21d2e6a908e977927d8592eb8166a3c10e0445c9513e3665"]]
+# "contextual:4afced5d3b13e33823a8b5e535d9c40a7626b821d474d3bc181f0bda7a7eae61"]]
 #: src/widgets/views/SettingsDialog.qml:435
 msgid "Access to network directories."
 msgstr "Accesso ai directory di rete."
@@ -56,18 +56,18 @@ msgstr "Accesso ai directory di rete."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["fb2df8220e56beb54787982f63de20fa92100af9e4338ff5fc6ad83269094f33",
-# "contextual:9d136031b97254b3c2ab97412f46947e1a8971102b4f3c581b355f8bf4ba658a"]]
+# "contextual:8dd71ca1bbf50a8a1f393dcffa3787f0d9196dff5b33aed977a7f492c6171306"]]
 #: src/widgets/views/SettingsDialog.qml:419
 msgid "Access to saved directories."
 msgstr "Accesso ai directory salvati."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ecd8557f03267602caa1e58fcf139006a5157cbf4e22b4a9737f7ec574f61024",
-# "contextual:0e9d3e26b13e5125c998c65aa842495b09fbc637645dccdf35f1341581004bba"]]
+# [["391c0c4dc3dbf7234b55974ed96bbf36d647c643a82073e18590ac8565ed7257",
+# "contextual:6cd13b52c55a5b13a6d9a7ad067c31e89320cf2a0744e339bb342bddcd5e43df"]]
 #: src/widgets/views/SettingsDialog.qml:406
 msgid "Access to user directories from the sidebar."
-msgstr "Accesso ai directory degli utenti dalla barra laterale."
+msgstr "Accesso ai directory utente dalla barra laterale."
 
 #: src/widgets/views/SettingsDialog.qml:388
 msgid "Actions Bar"
@@ -76,7 +76,7 @@ msgstr "Barra delle azioni"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9c3f1baf660dfcbaa3dc5b812ca4ab66b2fe105a25dc8be8c6a68fd387b72d56",
-# "contextual:973e8bb9b42e464d0eefa7ad9b29a2b15796dcd095ce617476236b0c2f177646"]]
+# "contextual:74e370f2106485b335a6f4c08c38b6934df6d0440f318b57f3eacbb6d2df1f03"]]
 #: src/widgets/views/FileMenu.qml:183
 msgid "Add Bookmark"
 msgstr "Aggiungi segnalibro"
@@ -84,7 +84,7 @@ msgstr "Aggiungi segnalibro"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b2e11cbedd2a388e43b2b552d6d8e0cff9a3856cdc554156a6ec921c159d2087",
-# "contextual:0eaef2a417b116498bfa5286abe478cd47f179f6986afddf12a066726fb192b4"]]
+# "contextual:9907797c1b5ca4a6cadccd4817aaffcd2667ed901bbdb1804680206091053649"]]
 #: src/index.cpp:330
 msgid "Applications"
 msgstr "Applicazioni"
@@ -99,7 +99,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0dab37f9ada7b3e2865cf5d844355296cc8008634c5e7459bece66f7e3729c4b",
-# "contextual:20db22ffb80af78fea524a74956a8956cc70848eda9d3492b688085f58441ac3"]]
+# "contextual:3425f269e474428cbca7761b6fb9d234e74d76f6c3adeaf617d738a5830f2e3d"]]
 #: src/main.qml:363
 msgid "Authentication failed"
 msgstr "Autenticazione fallita"
@@ -127,19 +127,19 @@ msgstr "Sfoglia, organizza e visualizza anteprime dei tuoi file."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e9d15b52c07be498faeec9b640d09066ce0633d7621bd4b3e99bb3ae4d03571e",
-# "contextual:a505755e51b42f6bbfcfea1215c04ac99696c2124559b50bbee76f3334fa7f8e"]]
+# [["339cfd3472381e700d1c7874332c18827f252c588671c08de8c4303df1b8e401",
+# "contextual:e9a75e891043ef6d392bb6d0001d6b39b3491777c93a5a2a7b4cd4d2a0636f43"]]
 #: src/widgets/views/SettingsDialog.qml:197
 msgid "Browsing and Navigation"
-msgstr "Navigazione e visualizzazione dei file."
+msgstr "Navigazione e visualizzazione"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d59b6d90b9883f43fe871a6e9c766f4c9311ad3f8fc04598ee4255546add252f",
-# "contextual:6b286daa26eebf9381b65ae7bc1bd08967341aaee85001b428e96e8e58a62779"]]
+# [["ed3660e050db64e63d9bab8e249cb5ad685628233dc7a09b32adf4da409d5402",
+# "contextual:cada388879c4f4c1d3f784b68e1008de7fe725ce4eca4245c7b323459d7a5de3"]]
 #: src/widgets/views/SettingsDialog.qml:529
 msgid "Change the color scheme of the embedded terminal."
-msgstr "Modifica dello schema di colori del terminale integrato."
+msgstr "Cambia lo schema di colore del terminale integrato."
 
 #: src/widgets/views/home/SectionGroup.qml:81
 msgid "Check back later."
@@ -148,7 +148,7 @@ msgstr "Controlla più tardi."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3f24855d49c40687c4f5beb4f54a0a07bc23e43924035e8a65d9dcfebbf165c3",
-# "contextual:fcf5df4d28e6f4d136eddfdba6535c20b94e72eae391105e8471ee9956ec516d"]]
+# "contextual:c98362e209d3df9b1fba59de505ea4f00117d270fe887ca61995dffc9aff8a96"]]
 #: src/main.qml:176
 msgid "Choose how to access the server."
 msgstr "Scegli come accedere al server."
@@ -159,11 +159,11 @@ msgstr "Chiudi scheda"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["dd9940b61bb6b149fadde8233efca551ae4bf59868ae5d7b8893fe8d2ebf97d4",
-# "contextual:7d578555ce580264c5e6afac4b7b3b4aea9e35aab6aa2c697b352534db58138d"]]
+# [["9114c4bf166f53f959f92cf93ff17de0ef29b6ffe5d39f25b7a1d720a7c27194",
+# "contextual:82199b4055cc7d2b83b5007b0322b64ffaf7b49af2270a8a72724ed1995d002d"]]
 #: src/widgets/views/DisksSection.qml:29
 msgid "Collapse"
-msgstr "Riassumere"
+msgstr "Riduci"
 
 #: src/widgets/views/SettingsDialog.qml:528
 msgid "Color Scheme"
@@ -176,31 +176,31 @@ msgstr "Comprimi"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["112975e54c821fdf626fff39b5ea338e321ea29eb01f25320a535484e7bb1202",
-# "contextual:d058b671afcd38b332c4ab3cbfb874fe1555bfec2385a52629db1775d5ba1cc6"]]
+# "contextual:8db42a5f4c48ce7b2d60019e6fb4c627ed420b08bf77f1187c57b0f26d83d488"]]
 #: src/main.qml:105
 msgid "Connect"
 msgstr "Connetti"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["8cf868aac0c1d0815b482f0513384926fece9aff70a88deed2f34bbc0eafe9d3",
-# "contextual:3598937116861bcd9522490f9d85fc90032619ad8ed36ae08c49b61485f2ab48"]]
+# [["02cf608977fa466a62aebc85a70a463c18f423b7a48a8326b50552541ce0a24b",
+# "contextual:0ba83b0b83c3a51d0532a6f039f8fc5f36a4b815d53eee21bed0a3d5625f210a"]]
 #: src/main.qml:100
 msgid "Connect to Server"
-msgstr "Connetti al server"
+msgstr "Connettersi al server"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["cfd924479c98cbd3520626f520c09c88a41b6294ce371944f91aa9bba19991a7",
-# "contextual:93ea926ebdce3afe8c9e746c729ff1c9da20d2ba592a2ef57f4bbf73a0c6a521"]]
+# [["029e1e8b45c77411f585fa6eb1ce895b34b324877ceb68681bdfb65c692abf5e",
+# "contextual:9ad4c6cae299ab2f68a9b804f6f59623da9ab608d595f9b85cea89dd68921f04"]]
 #: src/main.qml:1136
 msgid "Connect to a Server"
-msgstr "Connetti a un server"
+msgstr "Connettersi a un server"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b1815fe34325f59df6525b5a43be4f202ce362db36932f137f8b0d03a770e29a",
-# "contextual:21b25acd69a1c4a73dfac40cc8e142ca24f458458159aa53f42c9819add25c84"]]
+# "contextual:102b7ed538461024040348427823ea1655eb4d953e7bcd273b7431e5eb47054e"]]
 #: src/main.qml:340
 msgid "Connection failed"
 msgstr "Connessione fallita"
@@ -224,7 +224,7 @@ msgstr "Valore di ordinamento predefinito."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7efe336bd548c1eb2ddfa0bd4cb809ee7210f0896649795e33cfe51d34e0d8b5",
-# "contextual:d56532b829993dff02b00e59a2b538510b8ebdd610c4d805c3f1ba462f8bad06"]]
+# "contextual:f4a2db4a01b7fd493b929f6e03c50227bb259a980b9c2a9746a8bcbbbe39fdae"]]
 #: src/widgets/views/FileMenu.qml:163
 msgid "Delete"
 msgstr "Elimina"
@@ -232,7 +232,7 @@ msgstr "Elimina"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9bd88f2485acbb9426ad3dd9e06842ede8c7516d0ba8559298675f09419681fa",
-# "contextual:cd9fbc870b0d479ffed39e57578cd97e6310e17c217c510d18a5175be48ea09d"]]
+# "contextual:6166a04c8e615cea597d2425517cf7dbc768861bae05d278201cda8fc2af5e76"]]
 #: src/widgets/views/PlacesSection.qml:51
 msgid "Desktop"
 msgstr "Desktop"
@@ -252,24 +252,24 @@ msgstr "Sviluppatore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["160c65c2c6603786c1985f72451cedcbf652d34d50adb5bb01acf961086b4531",
-# "contextual:cfdfcac31db4a715385c003a991ab4c56e5534c44b6783b27d4a6030df955788"]]
+# [["e44408c9a0d03fd817d6e1cc713c6c32b7fc4f055936be136ed7f8dab1e4f0b6",
+# "contextual:2f8c7becad721c62e4172edb257d2911c98e4b1b38ae7d991cc9863fdb406958"]]
 #: src/main.qml:296
 msgid "Disconnect"
-msgstr "Disconnetti"
+msgstr "Disconnettersi"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5913588c7d36b5caeca56be58b624a94d9e89ad56d49514bc579cf185f4a2911",
-# "contextual:93ea926ebdce3afe8c9e746c729ff1c9da20d2ba592a2ef57f4bbf73a0c6a521"]]
+# [["04e8c8c93975f4cd3691d2bc048b5a99a6b434d990e1aecbad34f889bf212b02",
+# "contextual:9ad4c6cae299ab2f68a9b804f6f59623da9ab608d595f9b85cea89dd68921f04"]]
 #: src/main.qml:293 src/main.qml:1136
 msgid "Disconnect from Server"
-msgstr "Disconnetti dal server"
+msgstr "Disconnettersi dal server"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ec9fd63fd722d742e5974331eb5b3613dd4033436b894307fcfd683fda417f92",
-# "contextual:741e4e2d7aacc8d62a046b6f650e65e0a7f913530676ff8f300d06e54554f9d9"]]
+# "contextual:243fe661666ac366ee6e4269a8709b90e7655c808e8a080e55182470e775504b"]]
 #: src/main.qml:294
 msgid "Do you want to disconnect from this server?"
 msgstr "Vuoi disconnetterti da questo server?"
@@ -277,7 +277,7 @@ msgstr "Vuoi disconnetterti da questo server?"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f1eba7d1764b9a7331aff966e982a2570f48f40f1c91d020d9b4191d96014bbf",
-# "contextual:741e4e2d7aacc8d62a046b6f650e65e0a7f913530676ff8f300d06e54554f9d9"]]
+# "contextual:243fe661666ac366ee6e4269a8709b90e7655c808e8a080e55182470e775504b"]]
 #: src/main.qml:294
 msgid "Do you want to remove this server from the Network view?"
 msgstr "Vuoi rimuovere questo server dalla vista Rete?"
@@ -285,7 +285,7 @@ msgstr "Vuoi rimuovere questo server dalla vista Rete?"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f7ac8562de3a86adec7cd2f4f5548bd7e2f23845f988dfe820e023776a37889a",
-# "contextual:a396622692f3e7abb18d631a92dd8e22b51813b7b375e218fa57b2c6aaf01565"]]
+# "contextual:c53b8930e3c5c4c854b16ca7e90cac81b4e5af9e74b3b0e57934c7222dee5d54"]]
 #: src/widgets/views/HomeView.qml:98 src/widgets/views/PlacesSection.qml:52
 msgid "Documents"
 msgstr "Documenti"
@@ -293,7 +293,7 @@ msgstr "Documenti"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["723d32f77a1d7e1dd21f7dc86cdda3839aae319313773f0d701ce510bd316548",
-# "contextual:0ad857152e85cd3b7e407ffd0d3ff8581b1320afadc2fd34a23126c0f57a4238"]]
+# "contextual:b7c77869d4db24b157c6c2f24e5896a6528773ed83f17c8bef18e01d32810792"]]
 #: src/widgets/views/FileMenu.qml:90
 msgid "Download"
 msgstr "Scarica"
@@ -312,69 +312,69 @@ msgstr "Modifica"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["1025548c6b78f46b081161a1f96eaff234cdd065ebb4ba290851388b5bba8e51",
-# "contextual:1ad232fb0d00af773d3ce5ec68932f478a8834a380d6cbc5d7bc1ddc38ca399a"]]
+# [["74d428f85adbf2df8bad8ee13f6b91e017c423e2ab77c468d06782fcc81c4b5d",
+# "contextual:9b9109f75081cc55b44ba1707de3f137c94fdd188d6070835e7a432d6822f44b"]]
 #: src/main.qml:1435
 msgid "Edit Path"
-msgstr "Modifica percorso"
+msgstr "Modifica Percorso"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a815f25e80a596803b6a255bce5990691b3afceab766531d8b887bc86d6e9ee5",
-# "contextual:3598937116861bcd9522490f9d85fc90032619ad8ed36ae08c49b61485f2ab48"]]
+# [["fe27e23e969a7551d8ba1d0adac87e990f28f0ef3804baa43ce357be3a28d163",
+# "contextual:0ba83b0b83c3a51d0532a6f039f8fc5f36a4b815d53eee21bed0a3d5625f210a"]]
 #: src/main.qml:100
 msgid "Edit Server"
-msgstr "Modifica server"
+msgstr "Modifica Server"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["3237bdca563ec65faa9554d6edc47bb6534e77c3b62162809128e586645764e8",
-# "contextual:36c505af4838bbce7dee13ebbcda92a3b81ead70a89cbfa9ee7c53af53994675"]]
+# [["9a2261eac87476911ccf5ebf57af938b42ded7bab346c437ea4a90bcecd24888",
+# "contextual:32c14e492e47f2e284ac21e85368f739a4a1e9008826c5605cbad4bc08af5ae5"]]
 #: src/widgets/views/SettingsDialog.qml:498
 msgid "Embedded Terminal"
-msgstr "Terminale integrato."
+msgstr "Terminale integrato"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c1cb6405a3c776457e2f7e8b5dd79f58619debc2373e70d4d8d0cd948392ceda",
-# "contextual:c58936a6fc83a750a4a6ebad0d3cf8692108500265ef6fcd6a6d98d48a4ebef5"]]
+# "contextual:8a31175f87beaad3a1dd4b489b218d847264f8a6ef3a0ada352e23d80e3f5584"]]
 #: src/widgets/views/Browser.qml:200
 msgid "Empty Trash"
 msgstr "Svuota Cestino"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["4ef6e1e46f938c0618a8d0d9eb8bebbf5fd77eee3b880341181aea3ac1da8b4e",
-# "contextual:aaa9c3150a1c1d60e01966e6578a826feca7d241ba84b16e6b6a444aee0f72f4"]]
+# [["3aaa291992c6f8995ea18e792c743287743e754cd06b19b78e0b6f63ec63033f",
+# "contextual:bafc338217c4056368aa09e6b585227f5571b7bee2370992401e40ab94a9e9c2"]]
 #: src/widgets/views/SettingsDialog.qml:60
 msgid "Enable to use the selected view type for every directory."
 msgstr ""
-"Abilita l’utilizzo dello schema di visualizzazione selezionato per tutti i "
+"Abilita l’utilizzo del tipo di visualizzazione selezionato in ogni "
 "directory."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["415ec3fcf3be70e413737b78d3807902f051db40c1639cdf04e8b0799afe0efc",
-# "contextual:3598937116861bcd9522490f9d85fc90032619ad8ed36ae08c49b61485f2ab48"]]
+# "contextual:0ba83b0b83c3a51d0532a6f039f8fc5f36a4b815d53eee21bed0a3d5625f210a"]]
 #: src/main.qml:100
 msgid "Enter Server Credentials"
 msgstr "Inserisci le credenziali del server"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["23e0d7e433e20613238d4c6d6a28e50707f82068cb40d157d87e4728703449cc",
-# "contextual:e387b9e6e9737c70d17813edabd26b6f2aecf07ba234fda1bc58665aa31e2ec5"]]
+# [["9d2017298b74d2fee09dee346ba85d62b17c7ce73b2dd02755be9d7109a1ca5f",
+# "contextual:05e414839aa883b77b7e22d45be2ebe0be6496f135f1f83d4ce1d7c9ef5f7988"]]
 #: src/main.qml:201
 msgid "Enter a server address."
-msgstr "Inserisci un indirizzo server"
+msgstr "Inserisci un indirizzo di server."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["68c0ccf8f797fe9af85900597ba25026fa5513adb97cacd02c04ec37f57f3933",
-# "contextual:dcba5fec6dd4adc252c73772f278a1297ab498e7a59a22de383d8d6885664a97"]]
+# [["edc24d9bc723c6f9c9743ba5745e233ec01729e594e4954a43f928bc7bb52828",
+# "contextual:35d7d6275ecaf90b2bc5b2a165fddb1cdff27bab1ca9e89ac4cefcbcb90897d6"]]
 #: src/main.qml:234
 msgid "Enter the password for this account."
-msgstr "Inserisci la password di questo account"
+msgstr "Inserisci la password per questo account."
 
 #: src/widgets/previewer/FileProperties.qml:144
 msgid "Everyone"
@@ -382,12 +382,11 @@ msgstr "Tutti"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["c1cfcff9180148f87df02abc98d6b78c2c4878055430699e27be2e4578b4759e",
-# "contextual:0693418f476e19f832c503a03cf73c7205921c7da4b9747b68c1851d3e645fa6"]]
+# [["5620c29f0b80515517e05562be91a2d843426f662afa59db54da815befa9926c",
+# "contextual:c0339429ec1c10b1e155ddc446e0035fadbc2ae4a1b1acee68aaf2376bc4178f"]]
 #: src/widgets/views/SettingsDialog.qml:148
 msgid "Executable used for the external 'Open Terminal Here' action."
-msgstr ""
-"Il programma eseguibile utilizzato per l’azione esterna ‘Apri Terminal Qui’."
+msgstr "Esecutivo utilizzato per l’azione esterna ‘Apri Terminal Qui’."
 
 #: src/widgets/previewer/FileProperties.qml:99
 #: src/widgets/previewer/FileProperties.qml:133
@@ -397,27 +396,27 @@ msgstr "Esecuzione"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["145f57f62312822086346873a3060a6b47ceab628bb6aa90233c7877b4243898",
-# "contextual:7d578555ce580264c5e6afac4b7b3b4aea9e35aab6aa2c697b352534db58138d"]]
+# [["e8784a0877e9be70d759f56113e9768954c58f8dd1bfea41b9894eb99d3af952",
+# "contextual:82199b4055cc7d2b83b5007b0322b64ffaf7b49af2270a8a72724ed1995d002d"]]
 #: src/widgets/views/DisksSection.qml:29
 msgid "Expand"
-msgstr "Espandere"
+msgstr "Espandi"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7107b114487556ea581f24bcb4ddb919abc3d4ed7bf0b340c45e19f7e0a45d05",
-# "contextual:3ac9f154328aac764084db8a13bdbc2ac2670038caf69a2d0f4f57ba3a2cdebc"]]
+# "contextual:feb50fc9a1113719463ef5b6930826db350225b371c9c75a68aee2dbb09ccaf2"]]
 #: src/widgets/views/RecentSection.qml:26
 msgid "Explore"
 msgstr "Esplora"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2346979b499adc65b8577213ded38d8111b30da1bedbf0db3bffb9b0bacdabfb",
-# "contextual:bf8ac185c9e028ef2841004f09a210cfde2bbc93ee35ed882c6c62397052fff1"]]
+# [["c9f075a47ad9a2473c1e24c593772a636b8fb1329a85f7045044074b6e204de1",
+# "contextual:5096a90ba67bbc2131d9dfc46fe3274cb680543ea4c2082b511ed85f5c3affeb"]]
 #: src/models/storagemodel.cpp:124
 msgid "External storage"
-msgstr "Archiviazione esterna"
+msgstr "Storaggio esterno"
 
 #: src/widgets/views/FileMenu.qml:232
 msgid "Extract"
@@ -426,7 +425,7 @@ msgstr "Estrai"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e3a3425dc9db0e88eaf42607d522924bad10d3d4ad5601356d2024b57b6c5e3f",
-# "contextual:b0e8419cb8805b9a68b3d321852778e6016b6db672e0106bd1a07326a08cdced"]]
+# "contextual:db788c070b765968f273ed10f14e28825a358f00b7e08f4e72f4e3d723d3b80c"]]
 #: src/main.qml:183
 msgid "FTP"
 msgstr "FTP"
@@ -443,7 +442,7 @@ msgstr "Informazioni sul file"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["316ad2e8d62e957c4833d9b46476715dc6bfe5750c2e09587a6a9532448d6c84",
-# "contextual:163f46f988d0ace9a4af0490b5d2445111ca20c7c37839a403288bbe56cd5594"]]
+# "contextual:903f004efcf96a71ea0efc2de636257e30158774d83188a45745dcc47c7680f9"]]
 #: src/widgets/previewer/MillerPreview.qml:50
 msgid "File preview"
 msgstr "Previsualizzazione file"
@@ -454,59 +453,59 @@ msgstr "Il file è stato etichettato correttamente"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d197fa312fa53b91c9de62ef1440a2b2eb8fbe75d5eb43690b33f1a8309ef6f4",
-# "contextual:9b7b7570985eb2e9e8dcd57750fd95adbafc397dcadae5ae58c1c91122ec5618"]]
+# [["28abbd6bc372d1ed469314771edda2635b1a7fea6e0c3b31068aa509e0343cfb",
+# "contextual:b50a71359ca36af2f97cd87d427cc88dfabf7cd276fa45c5b80fb56b32822817"]]
 #: src/widgets/views/SettingsDialog.qml:263
 msgid "Folders First"
-msgstr "Mostra le cartelle prima dei file durante la ordinamento."
+msgstr "Prima le cartelle"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["64d0b3adcd2dbe33500fe9b96d2bc048601b19f4dc9db0d30f8648e156b583ad",
+# "contextual:ca28c13d7a08d40fbf0f1b45e60048dd43ca047cf293462cd72ae3b1449b51ba"]]
+#: src/widgets/views/SettingsDialog.qml:620
+msgid "Font"
+msgstr "Font"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["56f6ef5e67345cfc5e90f10dc8b30bd71048f1831ff2b2983f84bdea9c6804b1",
-# "contextual:c00bc30eee73825359dea1c7f8f6b77a27b1d3d4814b6008516942f99a77cf32"]]
-#: src/widgets/views/SettingsDialog.qml:620
-msgid "Font"
+# "contextual:4163cc5a8860e3d5041726cd6a6d0a5fe0c9612dcb5de712aaf2359802335888"]]
+#: src/widgets/views/SettingsDialog.qml:516
+msgid "Font family and size."
 msgstr "Famiglia e dimensione della font."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["8ae0f9e875c31f5743ed790d9a43c8d33d5692e3192c5a8c3f2dcc43897d4092",
-# "contextual:b136ebf4153c46391d7de0e56e46ded2295c265b8e165d5e522101911f10a29f"]]
-#: src/widgets/views/SettingsDialog.qml:516
-msgid "Font family and size."
-msgstr "Ordina gli elementi secondo il metodo di ordinamento selezionato."
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["0f9fb2c721b3b868ba30ceaec480164f96815a00d5d78537d0b2a31de96643aa",
-# "contextual:bb8999e0631ed06b529300666d5c608d4f66d8d9102c29327dbc0eef0636cd0a"]]
+# [["64ea7f1eee66b4fd5e44bda741789092e12189cabae55c3bdd0ec9eca3595039",
+# "contextual:946064c04d63a2f1a38db579bb1dfb18b2378478738e2f7a99c6f4d0d5fdd2ac"]]
 #: src/widgets/views/SettingsDialog.qml:590
 msgid "Forget"
-msgstr "Dimentica la password."
+msgstr "Dimentica"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d434224e3d62f04919462f425bd7448dccd8a68fa89f6c4555a4c9c4f485e1cd",
-# "contextual:3ecba6ddf93902d63f0b4aae37cb71d20d166d67972e9ea2d374364839c191d5"]]
+# [["0e1bb76be12b39ee0afe7b0800f5b2a3f22e4896ac262a1e399720314b525cb0",
+# "contextual:7613bf65dbd8d1c39d165d16e050e3348eed96ecfcd3cb57fb8ded72b5ae5611"]]
 #: src/widgets/views/SettingsDialog.qml:29
 msgid "General"
-msgstr "Impostazioni generali."
+msgstr "Generale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["9c8e73d3fb960ecc9b47c02fa34fbffc64da73313f2a7cafd256004d3e3153c9",
-# "contextual:971a9ed8ba7b745496a22a917a7f9f850c681c888f92df3e0c1b9946415939ed"]]
+# [["cad5196b6d9e41ef2a5f37b363f4f1c9d5dc4e849bcb6e6c10331f4d4025d3f0",
+# "contextual:e23b30c5ea082312a34ccdc4a17dac92025be8e35ba4f328cf8d92ff2ff89b32"]]
 #: src/widgets/views/SettingsDialog.qml:59
 msgid "Global View Type"
-msgstr "Tipo di visualizzazione globale."
+msgstr "Tipo di visualizzazione globale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["303285c6a549fd2583ef8cdc21d70edc457c645f14670f1fd24ec2caa9b44c2e",
-# "contextual:d05190ed8ab425113ea0a9f7214b39d1537bf69dc6c4916c890a91cea9ce8505"]]
+# [["7317a5ff5b803433239298d9fa9a1a8bdd5b7eaff91eddad332d0b0d4ce8efa2",
+# "contextual:c6486973df73e8400823300831e8b9fae393cf4124eab8cad1e53c1f52028bb8"]]
 #: src/main.qml:932
 msgid "Go Up"
-msgstr "Vai su"
+msgstr "Vai Su"
 
 #: src/main.qml:1049 src/widgets/views/SettingsDialog.qml:94
 msgid "Grid"
@@ -524,11 +523,12 @@ msgstr "Gruppo"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ced3005ecd9f141286253913a2c9e5c3d938a545343ef6ab4e8d57d4a179fad2",
-# "contextual:9a2b27c121922e1b7fcf1751243f774186943cae3ccec76ce53f3a4d18d8d59e"]]
+# [["06507f0e3f9ff1e79d4ba2686d570f42b3077abb9e9b434c9a10f4b136619ee1",
+# "contextual:fea8b9cc81f6aa1ff6278e506b159e8e6e1ecf828e606cc8e08417005fc23455"]]
 #: src/widgets/views/SettingsDialog.qml:277
 msgid "Group items by the selected sorting mode."
-msgstr "Ordina gli elementi in base al metodo di ordinamento scelto."
+msgstr ""
+"Ordina gli elementi del gruppo secondo il modo di ordinamento selezionato."
 
 #: src/widgets/views/HomeView.qml:223
 msgid "Images"
@@ -537,7 +537,7 @@ msgstr "Immagini"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f84eb1f373a2f56afb3c7d6af7aeb98d0c9d239d37dc72e503e91f37dfdcc136",
-# "contextual:c8c1abacc8e1530298e9e2795ddf492d9c8cd5068289f8bda095119122c90d44"]]
+# "contextual:7449cb5bf39ad014c3d38978b4bfe6b823043472059694222e02b590209729a0"]]
 #: src/main.qml:194
 msgid "Include a shared folder or path when needed."
 msgstr "Includi una cartella condivisa o una path quando necessario."
@@ -556,14 +556,14 @@ msgstr "Interfaccia"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["46fb993251e20fe5fffef860a911063885bcff4a2d245a568a344e4f4557fcce",
-# "contextual:aa4fefaf094601bcbe0165c5f1082a207dbe85cf45f8b97ccc44cd4bd0315aca"]]
+# [["45f0d8fa4c50b0c343bc9237a2205bb547b360ad5955ed1b21cfd095b37345cc",
+# "contextual:02627211702f167f7521cf18d0830ee07e19b226fb2fe2758354b5d9252bd1d3"]]
 #: src/widgets/views/SettingsDialog.qml:503
 msgid ""
 "Keep the embedded terminal working directory synced with the browser "
 "location."
 msgstr ""
-"Mantiene sincronizzato il directory di lavoro del terminale integrato con la"
+"Mantieni la directory di lavoro del terminale integrato sincronizzata con la"
 " posizione del browser."
 
 #: src/widgets/views/SettingsDialog.qml:312
@@ -573,19 +573,19 @@ msgstr "L"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ce4283e9c5d92553ead48820ab87e984e9f01d93e88a5cd79e8ebe3e6afdc191",
-# "contextual:96e7f31e2579cf70da4f0640300d5285094b45399174cc1e66e95f3464fb6413"]]
+# [["0a051e6b29431403c18cfb7e6fb2e588a7a5f2ca9e9986b177b3d622f13b1d62",
+# "contextual:296994ce67171be8497a4f05dd959c2164eaa803c36c586c7ccfa516c3e591ac"]]
 #: src/main.qml:215
 msgid "Leave blank if the server allows anonymous access."
-msgstr "Lascia vuoto se il server consente l’accesso anonimo."
+msgstr "Lasciare vuoto se il server consente l’accesso anonimo."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["90e78b394341c08d6024908c9db6ee1bd832963dc10cb78e700047fa8ff54658",
-# "contextual:6def8f69228c8e2c2e8596fd36ed7858c896960f2cff8170d8504f0ed840aecb"]]
+# [["abfa4863ffbc32372db301a68e6668f5075a0060715e31e5693684b946339cb7",
+# "contextual:bd098e414ec3a23911abb0448242380340ed41c5d43bc0e77ecf7bd2fd38fa52"]]
 #: src/widgets/views/ShortcutsDialog.qml:273
 msgid "Left-click"
-msgstr "Cliccio sinistro"
+msgstr "Cliccata con il tasto sinistro"
 
 #: src/main.qml:1034 src/widgets/views/SettingsDialog.qml:85
 msgid "List"
@@ -597,11 +597,11 @@ msgstr "Dimensione degli elementi dell'elenco"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["212193190b0faf0d87052ca347e58d0233f159cb1903add47c5857ba7b7d5c71",
-# "contextual:6b7198c0db08b56b9db4a6b5d376c9d07cf81780d9e0e11b7dce1314ca38f3a7"]]
+# [["a00a77ded26f71bd23e8376169e546c66ba91217aebb86da4eba8ec34f89b596",
+# "contextual:11f414ed475b0f54feae2ab80a7681793518e77457bbe0e1d4e52b5af13056fe"]]
 #: src/widgets/views/Browser.qml:312
 msgid "Loading server contents…"
-msgstr "Caricando i contenuti del server…"
+msgstr "Caricando i contenuti del server..."
 
 #: src/widgets/views/SettingsDialog.qml:305
 #: src/widgets/views/SettingsDialog.qml:353
@@ -611,7 +611,7 @@ msgstr "M"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f0f832c7bc7a9b94044a24dfd3bfcd97779010e6091c57a66dc00c72b9351efe",
-# "contextual:8fd60ff32c2186afa00c8ce2111f9252045a273977b9e08b8dc3fe9121f3e976"]]
+# "contextual:6da47ef2629899552deb396bf1f52fa1f23706310f24517d58d6b8da73610379"]]
 #: src/widgets/views/SettingsDialog.qml:485
 msgid "Manage saved server passwords."
 msgstr "Gestisci le password salvate dei server."
@@ -630,16 +630,16 @@ msgstr "Altro"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a7c2435511b95346ed694339b326d2e58bacac48d726c91176fec6e8440e2a04",
-# "contextual:1562f49a95a90687290e202f4c7c94184446476d62ba2abe846016880052e27d"]]
+# [["f0fef4a4b4fdca46698481ad91cf06f62e09c7d6d4e86dd5c2c20b00f8b10e66",
+# "contextual:6c54d4b747a665949019d87ab6b3dfd4e4c5e351dbce58f3e9f464644637bd21"]]
 #: src/widgets/views/DisksSection.qml:21
 msgid "Mounted drives with their used and free space."
-msgstr "Unità montate con lo spazio utilizzato e libero"
+msgstr "Unità montate con lo spazio utilizzato e libero."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a01c5015255664a85831004d9cef9b8c8a056dd8e9bc2388cff1d2a3ef47d92e",
-# "contextual:24c2459e1a6685c00c4738c0d6d8781fcb1ed51656387d76c5e8b5c3e626b24c"]]
+# "contextual:654a8c3e439eb19a7ae9677c5d5d80f6c6011a8a253bd47cecda3e92dba26dc9"]]
 #: src/widgets/views/BrowserView.qml:226
 msgid "Move Left"
 msgstr "Muovi a sinistra"
@@ -647,20 +647,18 @@ msgstr "Muovi a sinistra"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f76a5c4d4c3a887a51f79b95e3b9a7ca3063aa30413be205609b134a8e9c09ee",
-# "contextual:6192fb1ec48e54023fa34a3d958a1adf68a4742312c0669fdab52a84ab9307b8"]]
+# "contextual:40ac02ffefa3d529b83cd35508dc93b4fa7feeeb5c7064af2cdfcf5223a1626d"]]
 #: src/widgets/views/BrowserView.qml:239
 msgid "Move Right"
 msgstr "Muovi a destra"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["beabc6a037b7cd21b4189e88552004cd39c39606e0cf895f261aac56a1c94b85",
-# "contextual:c24df9f14819398d3f7ff87fd91d0ebcd2095dab4dee0b6cfccab0243c11607a"]]
+# [["f190ce99f293b35a75be8a09f59d62c2fad653610d8926880add39b2b765af2d",
+# "contextual:8db7e73d1b1b83958eaa288c3ea3d04c4a95b7305ad737c92dc86d924fa42745"]]
 #: src/widgets/views/SettingsDialog.qml:120
 msgid "Move deleted items to Trash"
-msgstr ""
-"Muovi gli elementi eliminati nella Spazzatura invece di eliminarli "
-"permanentemente."
+msgstr "Metti gli elementi eliminati nella Spazzatura"
 
 #: src/widgets/views/HomeView.qml:181 src/widgets/views/PlacesSection.qml:54
 msgid "Music"
@@ -677,7 +675,7 @@ msgstr "Navigazione"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4436de74248b043375869db0f0eeff56b342d74d79562bde3c8eae8c7a380eb7",
-# "contextual:9cdfc74b534770081ff193d047479664b2920a382029f0c17cd47ee3dab89d65"]]
+# "contextual:3077cc634104c9cfdabedf2ddc20f914421269f08e875560ecd59b332ecd9f3c"]]
 #: src/widgets/views/SettingsDialog.qml:484
 #: src/widgets/views/SettingsDialog.qml:546
 msgid "Network credentials"
@@ -699,20 +697,20 @@ msgstr "Nuova scheda"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9fe0346fee53cac7f5624e7e0b0ae432d75b881a8b72a25b8d0bbe057e64b2b8",
-# "contextual:da90eca2a4dd57fb20c9b684d11e86a964d6f6f13369a589719eb2c0c0a5f2fc"]]
+# "contextual:49b5843aaad4651995e761b8e968310164f3e2db9381df9a5051de4bd6e58ab2"]]
 #: src/widgets/views/Browser.qml:312 src/widgets/views/Browser.qml:679
 msgid "No server connected"
 msgstr "Nessun server connesso"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["53aaf34961f74cb6a3d5de82c5564e8aa22862f7f64b088ac1a55cd0aab2338c",
-# "contextual:e5d437c314a38f69eafde756e4b84d6d0544310627e60dea77e8c97662b5df93"]]
+# [["cb17817f7188fb42b82de7d7be99cdb1ac95e1b0e0a3b798612be52e39f85591",
+# "contextual:01de681a87bf669dd49722a6f894e8a1146f226e8c93fb0fbb8960ec8657a3aa"]]
 #: src/widgets/views/SettingsDialog.qml:557
 msgid "No system Secret Service is available; passwords cannot be stored."
 msgstr ""
-"Non è disponibile il servizio Secret Service del sistema; le password non "
-"possono essere salvate."
+"Non è disponibile alcun servizio Secret Service del sistema; quindi i "
+"password non possono essere salvati."
 
 #: src/widgets/views/home/SectionGroup.qml:80
 msgid "Nothing in here yet."
@@ -726,7 +724,7 @@ msgstr "Apri"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["56b8155a37d3d1768f2837b11a2768e6a1c050f6a8a19e32a8605bd0a5d76135",
-# "contextual:6b4cdc7c1a8be7cd4d69876da2cb1516d593a221af465d243ba630799eb88c20"]]
+# "contextual:aa7cca6b3910e128ac61b673877803f3cced3b0f8bfb3307a1ca92566deb8ddc"]]
 #: src/widgets/views/HomeView.qml:54
 msgid "Open Folder"
 msgstr "Apri Cartella"
@@ -738,7 +736,7 @@ msgstr "Apri il terminale qui"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["531e1d9162cf5e9231f0c6794c9a2d54d6c576febba3f8ab19050d0d60c2f810",
-# "contextual:7a7e5319356107c47738278cbf0a507fba58554b3232aad3cd93ca6611d062c8"]]
+# "contextual:d067ee0ceee3b0f1c22c4c66be99000d8285654daf7db7ec81e021a769bb33e9"]]
 #: src/widgets/views/FileMenu.qml:76 src/widgets/views/HomeView.qml:42
 msgid "Open With"
 msgstr "Apri con"
@@ -753,17 +751,17 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["8535bddda63de715a5a18e33d0bc5ccbfacc7051638a7b989af244958bb2f9ca",
-# "contextual:89de4394ce9ee8f351fdd259ae1a27833955b826228d5f32906f7ba3168f4860"]]
+# [["1754095d621503331970aafd42ad8e1cbf8786eb348a5ae30d2fa158563759ed",
+# "contextual:b7760e3a2d3d5ded8a588e55146bc2bd0f64fe8949284b20ed96623b0bafb22c"]]
 #: src/main.qml:1449 src/widgets/views/Browser.qml:323
 #: src/widgets/views/FileMenu.qml:202 src/widgets/views/PlacesSideBar.qml:98
 msgid "Open in New Tab"
-msgstr "Apri in nuova finestra"
+msgstr "Apri in nuova scheda"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["33d7e1ee540b977ee16bc9e36a42dd7e4f448f6c9214d8c47265427fadf4021b",
-# "contextual:1cca044dada2af5c26903670a0341e1eb082b5f8e44d8279e8da961c18055e25"]]
+# "contextual:d7f63a77254b4a03fb6898317ccd4caa632dc41d5ad1739726fd06bc29483c35"]]
 #: src/widgets/views/Browser.qml:330 src/widgets/views/FileMenu.qml:212
 #: src/widgets/views/PlacesSideBar.qml:105
 msgid "Open in New Window"
@@ -794,18 +792,18 @@ msgstr "Proprietà"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
-# "contextual:d960e51fc2980c89d3ee22611f99c709ca24df3cb6bd10e20f71fe2d095a9743"]]
+# "contextual:01922c8e1c9c811a349f018dc382e4311f8c6d311b4f078952c088435b8d4df7"]]
 #: src/main.qml:233 src/main.qml:242
 msgid "Password"
 msgstr "Password"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["1a8db58fd96c6bbca0b209c00d042935ade658f5582b1cf984e6a08c7bf68417",
-# "contextual:c13b37941ccf41b2859391287c87ff92aec350478782949b372d8c0c21ac9096"]]
+# [["c364805341888319b02ab93d38457bd557eb2312ed45b5bea11085f36146cb2c",
+# "contextual:d763a68000f8048c5d670470ded3ba3fe29a54f4cec9464751790ee759a593ca"]]
 #: src/widgets/views/SettingsDialog.qml:556
 msgid "Passwords are stored in the system Secret Service."
-msgstr "Le password sono salvate nel servizio Secret Service del sistema."
+msgstr "I password vengono memorizzati nel servizio segreto del sistema."
 
 #: src/widgets/views/Browser.qml:118 src/widgets/views/FileMenu.qml:155
 msgid "Paste"
@@ -838,11 +836,11 @@ msgstr "Anteprima"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["72eab1c77b86dfb33a8e5df221f6de7d4111213bf8bda3e2f5b83177cd4385bc",
-# "contextual:6e2bed327ab7f078d2eea5829585ec9024abdd8bc38f56472837def7fba9b594"]]
+# [["e4c62465f74268d716a70218e456db51ecd18971448f53d12f5fb250de0435f7",
+# "contextual:df96ec36622144531bc29103db596c128fa1aa628eab8b865f2c2f1d70ba23e8"]]
 #: src/widgets/views/FileMenu.qml:104
 msgid "Preview and Info"
-msgstr "Previsualizza e informazioni"
+msgstr "Previsualizzazione e informazioni"
 
 #: src/widgets/views/SettingsDialog.qml:166
 msgid "Previews"
@@ -851,7 +849,7 @@ msgstr "Anteprime"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["2bf99bb061d225169bf27f351ec492012c5f44ffba701bb87fe92a8cf237018b",
-# "contextual:b5aa13967d742da26729120ec8ac69a22af66367fb2afed0e344b59e8db9219e"]]
+# "contextual:f676673540fcbf549c2a8d5cb947e8db64ec9d9a62cbc0a5aefde2dd06152d33"]]
 #: src/main.qml:175
 msgid "Protocol"
 msgstr "Protocollo"
@@ -859,7 +857,7 @@ msgstr "Protocollo"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["967bbcae15a25871e4da56d50d85b3dae7c575a318785b0df97bef3c80a58d7b",
-# "contextual:28561029f3a4468fee0b6655b9de7272e40dac2099134069d472e5d491c3a559"]]
+# "contextual:211b9f9f7418a1597c911a70a5745c40d818f7658130e83a99535e85bb04fcea"]]
 #: src/index.cpp:356
 msgid "Public"
 msgstr "Pubblico"
@@ -876,11 +874,11 @@ msgstr "Lettura"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["257d4b47774fc9fe2c607648ceba05739ee92543c3cc96bd69e5ea866b7cb916",
-# "contextual:c85aedc8cc0bd0c040677169143398e0d0794616edf1f7dd39acc7a52ab96ff3"]]
+# [["1d7f9e75bb222efd3d15b03c631faf59b305996b5ccb3e0c4567a185f8fb52a7",
+# "contextual:d83da7890968dd4ece1a520fd216d5f14a9533938089794bcd3b76b9709c74b8"]]
 #: src/main.qml:255
 msgid "Remember password"
-msgstr "Memorizza la password"
+msgstr "Ricorda la password"
 
 #: src/widgets/views/SettingsDialog.qml:434
 msgid "Remote"
@@ -902,11 +900,11 @@ msgstr "Rimuovi «%1»"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["696c61f6f972c452b23cf1ef5fc0011b83852480bb347c8e363bd5ac54a86797",
-# "contextual:991b402db84e6e63ae5163aa28fcd689f05891b2704a4a7adab24a033e172213"]]
+# [["e8d2a96b525ea85c98a6ed9694618d26a6846b964f370ae1473b25d6d0ba863e",
+# "contextual:d2d7f3361ce8422c62d63c34097ac92ebc37508bfdeec3e7eaf6cffba47cd8f6"]]
 #: src/main.qml:293 src/widgets/views/Browser.qml:339
 msgid "Remove Server"
-msgstr "Rimuovi il server"
+msgstr "Rimuovere server"
 
 #: src/widgets/views/BrowserView.qml:88 src/widgets/views/FileMenu.qml:117
 msgid "Rename"
@@ -914,16 +912,16 @@ msgstr "Rinomina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["35bd5440c57cc007d6af202d44a2234cf7aa798fd86f8e46d6881aac93001f48",
-# "contextual:01dbeaa0cc01c0d5a5b69d8f7c6255e424d345fac4cae8677044bdd98da61744"]]
+# [["6af5709c0d815776e5dd508245c3c45496b265c1f99ffa5216729b84f084018b",
+# "contextual:a06def17259329fa93940c338af1ea3c3b717c26f6f9144d0774024036c90fdb"]]
 #: src/widgets/views/SettingsDialog.qml:133
 msgid "Replace conflicting files"
-msgstr "Sostituisci i file in conflitto"
+msgstr "Sostituire i file in conflitto"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["fd1240b9024ba2c222d185128c24c4b3e67c0e8815ba09c0d074f7120625406b",
-# "contextual:96f2ebe272f80789a361f2cecf5c4ff517fd1c706b9ba2d984578157e69c91e0"]]
+# "contextual:8323c7c43bc27092d02f6b70690424f81798f7351f732bf18812141c490793fb"]]
 #: src/widgets/views/Browser.qml:313
 msgid "Retrieving the server contents."
 msgstr "Sto recuperando i contenuti del server."
@@ -935,7 +933,7 @@ msgstr "S"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b07c0f4933b307b75b6432e2a004f0af3fed06d483534a812a164cff9aca2bcc",
-# "contextual:b0e8419cb8805b9a68b3d321852778e6016b6db672e0106bd1a07326a08cdced"]]
+# "contextual:db788c070b765968f273ed10f14e28825a358f00b7e08f4e72f4e3d723d3b80c"]]
 #: src/main.qml:183
 msgid "SFTP"
 msgstr "SFTP"
@@ -943,7 +941,7 @@ msgstr "SFTP"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f54ab2de595965caa3678ef069b2124d9d230a7b835146e9d7ed085fd0adb020",
-# "contextual:b0e8419cb8805b9a68b3d321852778e6016b6db672e0106bd1a07326a08cdced"]]
+# "contextual:db788c070b765968f273ed10f14e28825a358f00b7e08f4e72f4e3d723d3b80c"]]
 #: src/main.qml:183
 msgid "SMB"
 msgstr "SMB"
@@ -951,7 +949,7 @@ msgstr "SMB"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c5997e85ae513c0789bc816b1230a6b9d097d897b5485f4e88fd79b0d1ba7333",
-# "contextual:d058b671afcd38b332c4ab3cbfb874fe1555bfec2385a52629db1775d5ba1cc6"]]
+# "contextual:8db42a5f4c48ce7b2d60019e6fb4c627ed420b08bf77f1187c57b0f26d83d488"]]
 #: src/main.qml:105
 msgid "Save"
 msgstr "Salva"
@@ -975,7 +973,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c940bed2795f7551340b1b8f1ab05c8d3b40f11c942f822108f32eaea72148db",
-# "contextual:ee3dbcf91c95a9c2998c531fc6aea033603ae1b5a33be44c096c0eca881f2edd"]]
+# "contextual:30e1532116cc15d9eb91a60fa554ba75591bad707449c5306b582f94613752c3"]]
 #: src/widgets/views/SettingsDialog.qml:564
 msgid "Saved servers"
 msgstr "Server salvati"
@@ -991,26 +989,26 @@ msgstr "Ricerca file"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["23f268a37b6294a4116cbf1be3c85632a4d63a9afdbe446fc0b032e0b31865c1",
-# "contextual:08764c73751c3584145ee5fcb1b3e85ccb91daed351bed864e13730f8c51bfa1"]]
+# "contextual:16711461613d10f5eaf307722428a23f751fe1bd556fc8ed133af3c36e2ab334"]]
 #: src/widgets/views/SettingsDialog.qml:554
 msgid "Secret Service"
 msgstr "Servizio Segreto"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["3c97e625c32282968fa3786591053a7b5875ff71498c4e4ced2018b01208b5d8",
-# "contextual:f33e4d2559280c0239d147de0aefd40a35b8c22b5c91bc1392ad6c2ee38db56a"]]
+# [["3569c85dccb9e039ae6ee97a5f8b7f2206d8ab51b84668bd54be077a4d0cae3f",
+# "contextual:372942f7397fd8ecfcbff2f7943bb4b8e2bfc768876bac43563ea9548b1a1bed"]]
 #: src/widgets/views/SettingsDialog.qml:550
 msgid "Secure storage"
-msgstr "Archiviazione Sicura"
+msgstr "Archiviazione sicura"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["820bcca0817262047e62aa9a09ece31e058cecfecb913ed456334ef368e3ab6f",
-# "contextual:9f7635ff7addccdfed209895e392f125d9f81ba9bdc69075a8e75a0f388d3759"]]
+# [["8f6fb4eb7f42c0e245e29e63f5b82cc3ba19852681d1ed9aed291f59cf75ec0e",
+# "contextual:feaca20b6b869d9ef3b50be8cd77b70fad0a5c80d00fc80ed487bc2c53291118"]]
 #: src/widgets/views/SettingsDialog.qml:480
 msgid "Security"
-msgstr "Securezza"
+msgstr "Security"
 
 #: src/widgets/views/FileMenu.qml:62 src/widgets/views/ShortcutsDialog.qml:232
 msgid "Select"
@@ -1018,11 +1016,11 @@ msgstr "Seleziona"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["25927af79a660644d4107681a1e1107ab049abfd5b40e6130f223ad199599620",
-# "contextual:3ed847d16f9130066b6a3cec77446199b92c295a0814992ffa15267795d31e1f"]]
+# [["80cc840c954337d09a6f38f582abcd0da1876d2e94a32bb40430c856cf86f8de",
+# "contextual:f599f4fa66599fa74894c234bc59c03cac846f93a861fc90af2e1e8f35588560"]]
 #: src/widgets/views/Browser.qml:147
 msgid "Select All"
-msgstr "Seleziona tutto"
+msgstr "Seleziona Tutto"
 
 #: src/widgets/views/ShortcutsDialog.qml:209
 msgid "Select all"
@@ -1030,44 +1028,44 @@ msgstr "Seleziona tutto"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["1b87a0463153bf1c2313408661c38d51f7790d63885d430e0819d7e88f7c2f44",
-# "contextual:39c46e29da3a896cade913e9604c8d0eaae95e7efe1e7d166787a9090253c8f0"]]
+# [["bd949bfc7f9b3e5c265623573407c23deaa714a693e18668b3875317b8d852de",
+# "contextual:e30332a2cac99d1077c7e2adf6b867efb102d64783b9400e5771507c8f1cd977"]]
 #: src/widgets/views/SettingsDialog.qml:74
 msgid ""
 "Select the view type to use globally. This overrides per-directory view "
 "types."
 msgstr ""
-"Scegli il tipo di visualizzazione da utilizzare globalmente. Questo "
-"sovrascrive i tipi di visualizzazione per directory"
+"Scegli il tipo di visualizzazione da utilizzare a livello globale. Questo "
+"sovrascrive i tipi di visualizzazione specifici per directory."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d4138db77c55e206c65b347eceff277fa5f3cf6f7f1b28a712095df74015ea8b",
-# "contextual:e3db2a83baadc2f962e222f92f2f12916eb09054a7d5c15812c303ec2e9b3c88"]]
+# "contextual:d5ad2732c9a69a9bbc99b8671907a272ba5a7117d8166929f7bad6e7c8d818c7"]]
 #: src/widgets/views/ShortcutsDialog.qml:260
 msgid "Selection Bar"
 msgstr "Barra di selezione"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a211f2ba7a3873cd49eddb8d3fa64bc601988ffec75aafc47ad33376097296bd",
-# "contextual:2d5c057161adc241a702df1cfafaae73b2d1783053958309c6e35362934aec7f"]]
+# [["867d7690d2ecff1748854460817bc36dbf45c9d6752f38777130a3507219f849",
+# "contextual:af2b478a3b0d7e0f2fb9b399cee990622f3a1888032bf380c9307b87b2f60f89"]]
 #: src/main.qml:193
 msgid "Server address"
-msgstr "Indirizzo server"
+msgstr "Indirizzo del server"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2c53314e2396ce5be544f4ae9ad6cf4d3b68b6bd56fc41d1919abf065d67d58e",
-# "contextual:3cb0c19f884f501a9c90b50ed76d587e94b3dc645ea7d856bb7f6c49f9df4af1"]]
+# [["9b30647e9c58635936e324905a6ce3b0be7a68d25e80b2e9b139a27645728569",
+# "contextual:975f4efaa1e701effe998a270c052114767ed601910190b9507e13edb0e17857"]]
 #: src/main.qml:374
 msgid "Server error"
-msgstr "Errore server"
+msgstr "Errore del server"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["930b88d5fa8025a3e1004b03629d353c096d1793b691ceffcabdb621b350889d",
-# "contextual:1293d907dfb3947baa12df7177de6bea86a68a8592651b8c02e61a7ff0e1db20"]]
+# "contextual:21ac11ba27bb97c27d3123eff4b14e7081275a55c494d0b08717fb5d33010695"]]
 #: src/widgets/previewer/FileProperties.qml:197
 msgid "Set file ownership."
 msgstr "Imposta la proprietà del file."
@@ -1090,35 +1088,35 @@ msgstr "Scorciatoie"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e52fc6a31255b113d6a4c10adb6ff84be5d22606ce6d4aaf7edfed365a7cd394",
-# "contextual:4e4398a589dd02e8029371578abe236826b330330d4fb52a95ee1f6b90303a10"]]
+# [["a013e2004ad6d798d1f1970044223adc4fd0298f32c71decfcf1576bdf4a01ec",
+# "contextual:d09560bab6bf6c48706c190b5ff2bf9fb7e302f9315b120e595e22287509b74f"]]
 #: src/widgets/views/ShortcutsDialog.qml:186
 msgid "Show Hidden Files"
-msgstr "Mostra file nascosti"
+msgstr "Mostra i file nascosti"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ae13cb1eb3cf6589a3d39ac22499115d18d8e7a08b6628b174d56411df434bb0",
-# "contextual:455f72f0db918c06b7e9ed2e65a3cf29efdd572761cf93c481b729c307cf1e24"]]
+# "contextual:8c86a017b022aa2cd44857b8d9e545082adfdadc0658cd2425aa018acc602ebf"]]
 #: src/main.qml:1367
 msgid "Show Tabs"
 msgstr "Mostra schede"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2138a1dcde609f76ceb483e130d5e3a7b75deaa84daf600d5632b59e89976d6c",
-# "contextual:acb11f74c99604eb913871405b316d1a3d587dcca98f9a6c2a7438aacc9a305b"]]
+# [["20753d5e9eea682257b3f172679db8aaa2fe33950f1cb2e1c562a9f703dac337",
+# "contextual:9496240705e982ee12908fb4ac16fccf65db31d95e8a7a07bc1a307025a1a84e"]]
 #: src/widgets/views/SettingsDialog.qml:264
 msgid "Show folders before files when sorting."
-msgstr "Mostra le cartelle prima dei file durante la classificazione"
+msgstr "Mostra le cartelle prima dei file durante la classificazione."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["237e9c32ef0e35d17f5e71c62a222cb9cbd8a92aa9e464c199f5f09e31fb6263",
-# "contextual:030622471ce9abc60beee19c9e6c275ba3b1da0a3b546d914fc4179f56cbf2a1"]]
+# [["6e1e04cc5d67fb7342f8c77d5338bd1ef106ba1df3242a275a26e3e1638db969",
+# "contextual:ffebbec5c88d26b051d034d35f93277b79fc35bf7d4d534e0065af4fd481462d"]]
 #: src/widgets/views/SettingsDialog.qml:467
 msgid "Show partitions under Storage in the sidebar."
-msgstr "Mostra le partizioni nell’area di navigazione laterale"
+msgstr "Mostra le partizioni sotto la sezione “Storage” nella barra laterale."
 
 #: src/widgets/views/SettingsDialog.qml:202
 msgid "Show previews of images, videos and PDF files."
@@ -1134,11 +1132,11 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["215abf55c74f7e90a82bb6fba2b903a0f5bc9ffddeb30a448a95a6fa502f133a",
-# "contextual:f524ec937be81fa386be43523ba029d7ba4da038bb80126104b9ef25ecd9e491"]]
+# [["5a1da86099b53c29078013682c59aff31e163e9d7b3a35b0eeb47289b3e4dbe7",
+# "contextual:38a3235d59b1910bd750934c76393e0ffa5af87c5781e09d9e87d1b47d7c0dd8"]]
 #: src/widgets/views/SettingsDialog.qml:401
 msgid "Sidebar"
-msgstr "Area di navigazione laterale"
+msgstr "Barra laterale"
 
 #: src/main.qml:1252 src/widgets/views/SettingsDialog.qml:224
 msgid "Size"
@@ -1167,7 +1165,7 @@ msgstr "Vista divisa"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["46f8021753ef1b6b2a838ddef3344d87b6686fb1946971c70c2248f44f10e9cb",
-# "contextual:a6507606a0d3a8dc60e6ea4dcdceafe74db1208c16cada3107bb8904869ae4d7"]]
+# "contextual:1208fdcc25ae0bb37a710b89130eb7d22824e3f12952cfaf26d061fcfb842945"]]
 #: src/models/storagemodel.cpp:126 src/widgets/views/DisksSection.qml:20
 #: src/widgets/views/PlacesSideBar.qml:61
 msgid "Storage"
@@ -1176,18 +1174,18 @@ msgstr "Archiviazione"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["6e3f88af574000cc32e91930c098480fea14f6aa1dfc9abcc0dfdc553d0a8a0e",
-# "contextual:4e4f5614626773b96e29814cf5fdd9d3689b42e8e89a7de9bdc9c02ef24d6e51"]]
+# "contextual:9d20dc50065d2c857412f7b5beea512a588e20c791f43e5ed728bce92c766276"]]
 #: src/widgets/views/SettingsDialog.qml:466
 msgid "Storage Partitions"
 msgstr "Partizioni di archiviazione"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ef535a0ab0e98f0f07fb596b17337163333d16887327d4ed83e9b3bed52c69cc",
-# "contextual:aac037e03e213d6bffd2651f7f94a6a6b79f7de1208f780208eb0637228e2438"]]
+# [["8c14adadab32d52d175c2289f4efb532efc99727e36cd83af6ce07620310843b",
+# "contextual:5c938ba75af3fe662647ac18468d8c9b5e938366c998328e0b4fd008b90f75b2"]]
 #: src/main.qml:256
 msgid "Store this server password in the system Secret Service."
-msgstr "Salva questa password del server nel servizio segreto del sistema"
+msgstr "Salva questa password del server nel servizio segreto del sistema."
 
 #: src/widgets/views/Terminal.qml:31
 msgid "Sync"
@@ -1195,16 +1193,16 @@ msgstr "Sincronizza"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f9e7976d4e67afe878d5fb5e31485ac25b1a633ee8d3df9b02f0a4def23e9c9f",
-# "contextual:e8fc99b638316a7564d38f66e85a3d716ac23f3b0193f8323e02030a10d4f049"]]
+# [["feb2656e26191e460a0ee260f3edb18bc03809a0aab14d77285167008efebd76",
+# "contextual:4afc76df8b393a886892a8bfc1cd5b54049b9e20eebfee36c21cd26d288021a1"]]
 #: src/widgets/views/SettingsDialog.qml:502
 msgid "Sync Work Directory"
-msgstr "Sincronizzare directory di lavoro"
+msgstr "Sincronizza la directory di lavoro"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f150afd3c5994d185052d4165729e1db8eae6914164b9471c3e583edfb1db020",
-# "contextual:829da84fa7b3841bfe2e3c407af69083959aad4f1066cfbc63d42c0ae8dd6ebe"]]
+# "contextual:279e9e4e7c1f2a1939af5a6cc6d18da253b86d4ecfbd90405ba98428abcb4ad9"]]
 #: src/models/storagemodel.cpp:110
 msgid "System"
 msgstr "Sistema"
@@ -1224,11 +1222,11 @@ msgstr "Etichette"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["7351fc8f354e305c861bee5af80bdbf05c572c324ca98375f106cd4c41fc454a",
-# "contextual:b3d356d61691267d63f1ebcce279899ac76cc1b39efafc599e4a067060e41cf1"]]
+# [["0575f29df888a27e85b607111bd2fca420fd47432231bab2b9de8b81204ca4f2",
+# "contextual:051bcb0cb70c5c9b3abda89c41b19f5a22fdf4e330ea79aa57c26dff4b7febda"]]
 #: src/index.cpp:350
 msgid "Templates"
-msgstr "Modelli"
+msgstr "Template"
 
 #: src/main.qml:642 src/widgets/views/Browser.qml:640
 #: src/widgets/views/ShortcutsDialog.qml:109
@@ -1237,32 +1235,32 @@ msgstr "Terminale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f1e6d96370c1f3004948f4b36e9406143e064ee98373bd1d1cf9f2bb0a1d4763",
-# "contextual:78eed0dd0788e3d095ffce6fe72d3c8183a58b1b0abff67a4f9712e1f8f46fd3"]]
+# [["ebb1ddbb4c02487a99352d387ab351fc5d003bba1a3541fded4b17f6c36c7f88",
+# "contextual:f2ca4b487529477c1f5763d4e45e776d7a9ebdd790657e31165daf3fbde51343"]]
 #: src/widgets/views/SettingsDialog.qml:147
 msgid "Terminal Executable"
-msgstr "Esecutivo del terminale"
+msgstr "Esecutivo della Terminal"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2fb48b98dc34b92184cf5a6be4e6dc0c77fceb51c98fc629c306b40c6da559f1",
-# "contextual:4ecf334f39d0c540a1b970d10dcd67d3adca9f00d60544f34c574797899bc47c"]]
+# [["0a99fba0d088495ba088124be1ca3587d2231e38b2c576c08d65ee5be28d22d7",
+# "contextual:63856771b973a5a6c3a8640a1c1dfe434c2011e7c88f862413dbad652d6ab0ea"]]
 #: src/widgets/views/SettingsDialog.qml:515
 msgid "Terminal Font"
-msgstr "Font del terminale"
+msgstr "Fonte della terminale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["0e209016939572e38ac655d5724bb0a6a5a22abc33716743082d1d428958f15a",
-# "contextual:21b25acd69a1c4a73dfac40cc8e142ca24f458458159aa53f42c9819add25c84"]]
+# [["fe02bb188019e565d240bb6401dbe69c9f3abb2570d3ce58aa88c0b1ae326404",
+# "contextual:102b7ed538461024040348427823ea1655eb4d953e7bcd273b7431e5eb47054e"]]
 #: src/main.qml:340
 msgid "The server rejected the credentials or could not be reached."
-msgstr "Il server ha rifiutato le credenziali o non è raggiungibile"
+msgstr "Il server ha rifiutato le credenziali o non è stato raggiungibile."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["6cb1f48f5ec1e6c5766dc3292bb1e10ca0a46f0ab8e4686d934a3085a6f28ec1",
-# "contextual:20db22ffb80af78fea524a74956a8956cc70848eda9d3492b688085f58441ac3"]]
+# "contextual:3425f269e474428cbca7761b6fb9d234e74d76f6c3adeaf617d738a5830f2e3d"]]
 #: src/main.qml:363
 msgid "The server rejected the password."
 msgstr "Il server ha rifiutato la password."
@@ -1270,7 +1268,7 @@ msgstr "Il server ha rifiutato la password."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9ca36defdeb0ccdcdf2c9dd5b29a7d9e51f020c2c52b10027fceaa4892602507",
-# "contextual:eb97ff50173ef79c6e7303baaee9a91e55856c588fdcea18a3ed716f7dae6817"]]
+# "contextual:bf437e6eaed56eadfe30e9fb89393e60db8f8fee845deb02fb785fb79821cd0f"]]
 #: src/widgets/views/PlacesSideBar.qml:60
 msgid "The storage operation failed."
 msgstr "L’operazione di archiviazione è fallita."
@@ -1281,11 +1279,11 @@ msgstr "Miniature"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["eed5e5830288f3e55b744f68a9e7646d4020c6605d1b6f78a0f54f80654b4d0c",
-# "contextual:7247598359837cdfde23a7a7033150d0314fb8aa88b987d21506151c5c93c826"]]
+# [["cec76008fcaff0abc125179897c5539e0d742ae932ac666ae2bf04cdfd5510a3",
+# "contextual:62a1c56a35f714b24952c9c3b76b4b158c6f7e18b722c8faba3a531f4341e89a"]]
 #: src/main.qml:979
 msgid "Toggle Sidebar"
-msgstr "Attiva/Disattiva la barra laterale"
+msgstr "Attiva/Spegni la barra laterale"
 
 #: src/main.qml:1214 src/widgets/views/SettingsDialog.qml:221
 msgid "Type"
@@ -1294,20 +1292,20 @@ msgstr "Tipo"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ff7da13380053d6de195f039eb2b6a7c7c5058c09afebdb5e52370b8e6ee0627",
-# "contextual:0cafa16503567226836b38d19cb3f2a65b996f629386ffbfa1b4de434ebc025a"]]
+# "contextual:354f06921405f4a7dc2cb061796b2298b319608269eacf0063676c3f2554baa4"]]
 #: src/widgets/views/PlacesSideBar.qml:64
 msgid "Unmounting device..."
 msgstr "Disconnessione del dispositivo..."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["1258b305b5fbc5998559a263fbbf5bdf8f9af2e0bd1d0721a9318efff1786ff7",
-# "contextual:cc2045054f85a085d6f8a6290e86702c04881d8dddb2d3fc686e4c99896b693f"]]
+# [["5396cbaf53ced0c9cd8f080762142dea57164e97791606f641e102295569af86",
+# "contextual:4b7a6f90e070b15b1361638e84d82240428584748cfed9320afad428b0609f26"]]
 #: src/widgets/views/SettingsDialog.qml:134
 msgid "Use Replace instead of Rename when a copied item already exists."
 msgstr ""
-"Usare ‘Sostituisci’ invece di ‘Rimuovi il nome’ quando un elemento già "
-"esiste"
+"Utilizza ‘Sostituisci’ invece di ‘Rimuovi il nome’ quando un elemento già "
+"esiste."
 
 #: src/widgets/views/SettingsDialog.qml:377
 msgid "Use overview mode as default on launch."
@@ -1315,46 +1313,47 @@ msgstr "Usa la modalità panoramica come predefinita all'avvio."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ee8ac7615ecd218f17d864ba2e2d482ff3d9265fa91fc2834c4cb797705ac058",
-# "contextual:01067676ab75d9ed6f57074b9840b82274564aa5a2857d1bc3285cab07acf5fc"]]
+# [["c4bc27f87a99a4ebad52532d8ad7f0b0c7e92490c942c6a2a9040b5968951598",
+# "contextual:09284757dbebb6b87b276fbd24cef69e6f3737e5f330c54d38507fd2efae4476"]]
 #: src/widgets/views/Browser.qml:313 src/widgets/views/Browser.qml:680
 msgid "Use the Connect to a server button to browse a network location."
 msgstr ""
-"Utilizza il pulsante ‘Connetti a un server’ per esplorare una posizione di "
+"Utilizza il pulsante “Connetti a un server” per esplorare una posizione di "
 "rete."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["198021a58abb16bdefe4ac84f41b68a4498e8bfd10f67b591622c52448d4c96e",
-# "contextual:7e546d31495070f1d2cd89bbbdfc820d107fed7b7208588cbda27f6de795d4b9"]]
+# [["823c948ed4cc999fca4337a9ba1bdece086d90cfcc29c64209f63c54e2a81ffb",
+# "contextual:0473118b3f37cf6e211b2bd9255083a492f69ff6df39f2fc78c27ce70363c11f"]]
 #: src/widgets/views/SettingsDialog.qml:121
 msgid "Use the Trash action instead of permanently deleting items."
 msgstr ""
-"Usare l’azione ‘Cestino’ invece di eliminare permanentemente gli elementi"
+"Utilizza l’operazione “Cestino” invece di eliminare permanentemente gli "
+"elementi."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f7782c80dc60717d796087b5df57a7d4112ebe0bae4e2720edad40c7e5b62563",
-# "contextual:2e4a2901b7c669eff241fa6c622f68dff212044ec2b4f16e1a25e0adb3cc693c"]]
+# [["c8af4a02e20d94cedd699f7805193c873bf65ab5d5e8731caeade23054d84113",
+# "contextual:c670a285d6d488158005da577e66027ec2afe2498f84a9103cb2b70d3d86f374"]]
 #: src/widgets/views/SettingsDialog.qml:405
 msgid "User Directories"
-msgstr "Directory utente"
+msgstr "Directory degli utenti"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["89335e64deac74dbf501e802f6d0520ec1952a2ecf3a937fbc0a012e61919d5d",
-# "contextual:d3db436757794370482564ee84dca13d4ce5566f9b6e66116e39e583108ded3b"]]
+# "contextual:9dca0a78dfe4af0ab3518e68e2e69b8cdaea20f278104286bcd9d2deed5a900e"]]
 #: src/main.qml:214 src/main.qml:223
 msgid "Username"
 msgstr "Nome utente"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",
-# "contextual:38ecd6613e24fc00bffe0e696f9e59e76fb749b0618ff29d2bcb6d6b61ff0c23"]]
+# [["43b976060a77185ac902fdb0f28f217ecf5b5d6ba8ca9e2bbead6e6eaab8ac81",
+# "contextual:c8eee0f6a20209193e27e7a70efb06700ecd6a4c13c374bc25ee5a3394074f1b"]]
 #: src/widgets/views/PlacesSection.qml:56
 msgid "Videos"
-msgstr "Video"
+msgstr "Videoclip"
 
 #: src/main.qml:622
 msgid "View Hidden"
@@ -1367,7 +1366,7 @@ msgstr "Tipo di visualizzazione"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d92634e4f8a25c9eda4b4bd99563df5d5b29654e024b6398cbcf7da5b116c202",
-# "contextual:b0e8419cb8805b9a68b3d321852778e6016b6db672e0106bd1a07326a08cdced"]]
+# "contextual:db788c070b765968f273ed10f14e28825a358f00b7e08f4e72f4e3d723d3b80c"]]
 #: src/main.qml:183
 msgid "WebDAV"
 msgstr "WebDAV"
@@ -1393,40 +1392,40 @@ msgstr "I tuoi file marcati come preferiti"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e8c9740081a1469dd916e69cc3a50db8f9e1bb5d2e92faf2519fc4d0d7c35148",
-# "contextual:f92ff9d74664edf026c9bada80f5aaa83a64c58e87acb8a3b18920eb6763daeb"]]
+# [["c3bd640607a3c8ff5ef3daadbfd1337f80de2adfb3752b42783c7043a7ff5e52",
+# "contextual:44d658184970010bcc4fe417a8aea756ff6f2bfc8bceb168f502d4f71f6e7d9a"]]
 #: src/widgets/views/HomeView.qml:99
 msgid "Your most recent document files."
-msgstr "I tuoi file documenti più recenti"
+msgstr "I tuoi file documenti più recenti."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e488054b6751d68f49aff1817baa9675d5ad9ad40a777ce490ca05d6b0c7619e",
-# "contextual:688a927bc1a75213c9ea9b019fb9c0dda284f6891a5018779bb3baeb96db2dd7"]]
+# [["1c510aadf8901cc90abdc0e1adb82a93ce21dfe4755c5de797ef3172163ae631",
+# "contextual:282110b78ee415c9c8f66890f4d319fc571eaee79bb1559e94e8d2b296161c6e"]]
 #: src/widgets/views/HomeView.qml:140
 msgid "Your most recent downloaded files."
-msgstr "I tuoi file scaricati più recenti"
+msgstr "I tuoi file scaricati più di recente."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2430978f98591ecff6580391c55aea2173aef25976ad850e27475da5502dcc38",
-# "contextual:ec69241bfa2c0c42193edc4db69234c4944268f3527723a697f8284899e2bd6a"]]
+# [["d11f59c8ad0b823ed7ebfeadabf2bea7d2888ccede20926f9c778af61043f7b5",
+# "contextual:0d96299350494de24268d612cc98b6698d325e808020379403e0221bded5f908"]]
 #: src/widgets/views/HomeView.qml:224
 msgid "Your most recent image files."
-msgstr "I tuoi file immagini più recenti"
+msgstr "I tuoi file immagine più recenti."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["94ad7ac2456e70a3f8a0cc9ce3bec556bc0ac4c0675b00d0b5b97c4d9d58f004",
-# "contextual:2269c2d16b302b7fff3adf93e01fbfbed0a7d044507181bd6a4ef5685813b636"]]
+# [["3bcfced8ec19343a73a1835dc7dc483de0a91c5cb8187e08461a334549b553e3",
+# "contextual:894362c2cc3ccb32cdf5ffcf4fbee7bbab3f4b49886549b0144a95f8f95bc8b0"]]
 #: src/widgets/views/HomeView.qml:182
 msgid "Your most recent music files."
-msgstr "I tuoi file musicali più recenti"
+msgstr "I tuoi file musicali più recenti."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["70cab5cc24bd721d81e44bbc2587039d726dbeec5d36e668600fc3dfbcc44893",
-# "contextual:68a01c3c67072747f9defde47642d022b1ac13093aedf5d47b0d8af5fe49caf3"]]
+# "contextual:efede2ea0f8c5abe45d4418c6e1f958ec43654bcddc74c253e0d9f970a3e71f4"]]
 #: src/main.qml:203
 msgid "server.example.com/share"
 msgstr "server.example.com/share"
@@ -1434,7 +1433,7 @@ msgstr "server.example.com/share"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["118e6e84321092061325b12402385d11f80f7e1bca1675723c1d2bcd97ace7c6",
-# "contextual:87c3933885d7fef4fcc5d7fd72f6509c2aa4f5eb2cbb6e2954b0eff671658f69"]]
+# "contextual:0f5d13493593e1fea49483d12abf5ae3510008fe3fb0880ff755c710257752f0"]]
 #: src/main.cpp:58
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 Realizzato da Nitrux | Costruito con MauiKit"
