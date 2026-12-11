@@ -9,6 +9,10 @@
 #include <QUrl>
 #include <QStringList>
 #include <QVariant>
+#include <QPointer>
+
+class QQmlApplicationEngine;
+class QQuickWindow;
 
 class OrgKdeIndexActionsInterface;
 
@@ -16,7 +20,7 @@ namespace IndexInstance
 {
 QVector<QPair<QSharedPointer<OrgKdeIndexActionsInterface>, QStringList>> appInstances(const QString& preferredService);
 
-bool attachToExistingInstance(const QList<QUrl>& inputUrls, bool openFiles, bool splitView, const QString& preferredService = QString());
+bool attachToExistingInstance(const QList<QUrl>& inputUrls, bool openFiles, bool splitView, const QString& preferredService = QString(), bool newWindow = false);
 
 bool registerService();
 }
@@ -31,6 +35,8 @@ public:
     Q_INVOKABLE void openPaths(const QStringList &paths);
     Q_INVOKABLE bool detachTabToNewWindow(const QUrl &url);
     void setQmlObject(QObject  *object);
+    void setEngine(QQmlApplicationEngine *engine);
+    bool createWindow(const QStringList &paths);
 
 public Q_SLOTS:
     static QUrl cameraPath();
@@ -108,6 +114,7 @@ public Q_SLOTS:
          * Opens a new window showing the URL \a url.
          */
     void openNewWindow(const QUrl &url);
+    void openWindow(const QString &url);
 
     /**
      * @brief openTerminal
@@ -120,7 +127,9 @@ public Q_SLOTS:
     static QVariantList quickPaths();    
 
 private:
-    QObject* m_qmlObject = nullptr;
+    QPointer<QQuickWindow> m_qmlObject;
+    QList<QPointer<QQuickWindow>> m_windows;
+    QQmlApplicationEngine *m_engine = nullptr;
 
 Q_SIGNALS:
     void openPath(QStringList paths);

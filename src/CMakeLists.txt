@@ -87,6 +87,7 @@ target_link_libraries(${PROJECT_NAME}
     MauiKit4::Terminal
     KF6::KIOCore
     KF6::KIOFileWidgets
+    Qt6::Concurrent
     Qt6::DBus
     Qt6::Widgets)
 

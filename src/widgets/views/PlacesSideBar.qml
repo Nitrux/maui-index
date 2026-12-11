@@ -13,7 +13,7 @@ FB.PlacesSideBar
 {
     id: control
 
-    asynchronous: true
+    asynchronous: false
     active: (enabled && visible) || item
     groups: appSettings.normalizeSidebarSections(appSettings.sidebarSections)
     quickPlaces: inx.quickPaths()

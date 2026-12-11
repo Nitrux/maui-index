@@ -23,27 +23,6 @@
 #include "indexinterface.h"
 #include "indexadaptor.h"
 
-namespace
-{
-bool launchDetachedIndexWindow(const QUrl &url)
-{
-    const QStringList arguments = {"-n", url.toString()};
-    const QString appPath = QCoreApplication::applicationFilePath();
-
-    if (!appPath.isEmpty() && QProcess::startDetached(appPath, arguments))
-    {
-        return true;
-    }
-
-    if (QProcess::startDetached(QStringLiteral("index"), arguments))
-    {
-        return true;
-    }
-
-    qWarning() << "Failed to detach tab into a new window for" << url;
-    return false;
-}
-}
 
 QVector<QPair<QSharedPointer<OrgKdeIndexActionsInterface>, QStringList>> IndexInstance::appInstances(const QString& preferredService)
 {
@@ -89,18 +68,25 @@ QVector<QPair<QSharedPointer<OrgKdeIndexActionsInterface>, QStringList>> IndexIn
     return dolphinInterfaces;
 }
 
-bool IndexInstance::attachToExistingInstance(const QList<QUrl>& inputUrls, bool openFiles, bool splitView, const QString& preferredService)
+bool IndexInstance::attachToExistingInstance(const QList<QUrl>& inputUrls, bool openFiles, bool splitView, const QString& preferredService, bool newWindow)
 {
     bool attached = false;
-
-    if (inputUrls.isEmpty())
-    {
-        return false;
-    }
 
     auto dolphinInterfaces = appInstances(preferredService);
     if (dolphinInterfaces.isEmpty())
     {
+        return false;
+    }
+
+    if (newWindow || inputUrls.isEmpty())
+    {
+        for (const auto &interface : std::as_const(dolphinInterfaces))
+        {
+            auto reply = interface.first->openWindow(inputUrls.isEmpty() ? QString() : inputUrls.first().toString());
+            reply.waitForFinished();
+            if (!reply.isError())
+                return true;
+        }
         return false;
     }
 
@@ -191,7 +177,7 @@ void Index::activateWindow()
 {
     if(m_qmlObject)
     {
-        auto window = qobject_cast<QQuickWindow *>(m_qmlObject);
+        auto *window = m_qmlObject.data();
         if (window)
         {
             window->raise();
@@ -202,13 +188,19 @@ void Index::activateWindow()
 
 bool Index::isUrlOpen(const QString &url)
 {
-    bool value = false;
-
-    QMetaObject::invokeMethod(m_qmlObject, "isUrlOpen",
-                              Q_RETURN_ARG(bool, value),
-                              Q_ARG(QString, url));
-
-    return value;
+    for (const auto &window : std::as_const(m_windows))
+    {
+        if (!window)
+            continue;
+        bool value = false;
+        QMetaObject::invokeMethod(window.data(), "isUrlOpen", Q_RETURN_ARG(bool, value), Q_ARG(QString, url));
+        if (value)
+        {
+            m_qmlObject = window;
+            return true;
+        }
+    }
+    return false;
 }
 
 void Index::pasteIntoFolder()
@@ -241,14 +233,19 @@ void Index::openNewTabAndActivate(const QUrl &)
 
 }
 
+void Index::openWindow(const QString &url)
+{
+    openNewWindow(QUrl(url));
+}
+
 void Index::openNewWindow(const QUrl &url)
 {
-    launchDetachedIndexWindow(url);
+    createWindow(url.isEmpty() ? QStringList() : QStringList{url.toString()});
 }
 
 bool Index::detachTabToNewWindow(const QUrl &url)
 {
-    return launchDetachedIndexWindow(url);
+    return createWindow({url.toString()});
 }
 
 /* to be called to launch index with opening different paths */
@@ -272,13 +269,67 @@ void Index::openPaths(const QStringList &paths)
     });
 
     if(m_qmlObject)
-        QMetaObject::invokeMethod(m_qmlObject, "openDirs",
+        QMetaObject::invokeMethod(m_qmlObject.data(), "openDirs",
                                   Q_ARG(QVariant, urls));
+}
+
+void Index::setEngine(QQmlApplicationEngine *engine)
+{
+    m_engine = engine;
+}
+
+bool Index::createWindow(const QStringList &paths)
+{
+    if (!m_engine)
+        return false;
+    const auto previousCount = m_engine->rootObjects().size();
+    m_engine->setInitialProperties({{QStringLiteral("initPaths"), paths}});
+    m_engine->load(QUrl(QStringLiteral("qrc:/app/maui/index/main.qml")));
+    if (m_engine->rootObjects().size() != previousCount + 1)
+        return false;
+    QObject *object = m_engine->rootObjects().last();
+    if (!qobject_cast<QQuickWindow *>(object))
+    {
+        delete object;
+        return false;
+    }
+    setQmlObject(object);
+    return true;
 }
 
 void Index::setQmlObject(QObject *object)
 {
-    m_qmlObject = object;
+    auto *window = qobject_cast<QQuickWindow *>(object);
+    if (!window)
+        return;
+    m_qmlObject = window;
+    m_windows.append(window);
+    connect(window, &QQuickWindow::activeChanged, this, [this, window]() {
+        if (window->isActive())
+            m_qmlObject = window;
+    });
+    connect(window, &QQuickWindow::visibleChanged, this, [this, window]() {
+        if (window->isVisible())
+            return;
+        if (m_engine && m_engine->incubationController() == window->incubationController())
+        {
+            m_engine->setIncubationController(nullptr);
+            for (const auto &other : std::as_const(m_windows))
+            {
+                if (other && other.data() != window && other->isVisible())
+                {
+                    m_engine->setIncubationController(other->incubationController());
+                    break;
+                }
+            }
+        }
+        window->deleteLater();
+    });
+    connect(window, &QObject::destroyed, this, [this, window]() {
+        m_windows.removeIf([window](const auto &entry) { return !entry || entry.data() == window; });
+        if (!m_qmlObject && !m_windows.isEmpty())
+            m_qmlObject = m_windows.last();
+    });
 }
 
 void Index::openTerminal(const QUrl &url, const QString &program)

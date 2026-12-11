@@ -2,6 +2,9 @@
 
 #include <QObject>
 #include <QUrl>
+#include <QPointer>
+
+namespace KIO { class DirectorySizeJob; }
 #include <QQmlParserStatus>
 
 class DirInfo : public QObject
@@ -24,6 +27,7 @@ class DirInfo : public QObject
 
 public:
     explicit DirInfo(QObject *parent = nullptr);
+    ~DirInfo() override;
 
     QUrl url() const;
 
@@ -49,6 +53,8 @@ public Q_SLOTS:
 private:
     void getSize();
 
+    QPointer<KIO::DirectorySizeJob> m_job;
+    quint64 m_revision = 0;
     QUrl m_url;
     quint64 m_size = 0;
     quint64 m_filesCount = 0;

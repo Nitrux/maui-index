@@ -25,6 +25,12 @@ DirInfo::DirInfo(QObject *parent) : QObject(parent)
     // });
 }
 
+DirInfo::~DirInfo()
+{
+    if (m_job)
+        m_job->kill();
+}
+
 QUrl DirInfo::url() const
 {
     return m_url;
@@ -78,7 +84,18 @@ void DirInfo::setUrl(QUrl url)
     if (m_url == url)
         return;
 
+    ++m_revision;
+    if (m_job)
+    {
+        m_job->disconnect(this);
+        m_job->kill();
+        m_job = nullptr;
+    }
+    m_size = m_filesCount = m_dirCount = 0;
     m_url = url;
+    Q_EMIT sizeChanged(m_size);
+    Q_EMIT filesCountChanged(m_filesCount);
+    Q_EMIT dirsCountChanged(m_dirCount);
     this->getSize();
     Q_EMIT urlChanged(m_url);
 }
@@ -88,7 +105,7 @@ void DirInfo::getSize()
     if(!m_url.isValid() || m_url.isEmpty() || !m_url.isLocalFile())
         return;
 
-    auto m_job = KIO::directorySize(m_url);
+    m_job = KIO::directorySize(m_url);
 
     //    connect(m_job, &KIO::DirectorySizeJob::percent, [this, m_job](KJob *, unsigned long percent)
     //    {
@@ -98,19 +115,21 @@ void DirInfo::getSize()
 //    {
 //    });
 
-    connect(m_job, &KIO::DirectorySizeJob::result, this, [this](KJob *job)
+    const auto revision = m_revision;
+    connect(m_job, &KIO::DirectorySizeJob::result, this, [this, revision](KJob *job)
     {
+        if (revision != m_revision)
+            return;
+        m_job = nullptr;
         const auto directorySizeJob = qobject_cast<KIO::DirectorySizeJob *>(job);
-        if (!directorySizeJob)
+        if (!directorySizeJob || job->error())
             return;
 
         m_size = directorySizeJob->totalSize();
         m_filesCount = directorySizeJob->totalFiles();
         m_dirCount = directorySizeJob->totalSubdirs();
-
         Q_EMIT this->sizeChanged(m_size);
         Q_EMIT this->filesCountChanged(m_filesCount);
         Q_EMIT this->dirsCountChanged(m_dirCount);
-
     });
 }

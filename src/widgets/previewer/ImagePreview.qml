@@ -26,7 +26,13 @@ Loader
             clip: true
             readonly property bool needsThumbnailDecoder: String(iteminfo.mime || "") === "image/webp"
 
-            source: needsThumbnailDecoder ? (String(iteminfo.thumbnail || "") || currentUrl) : currentUrl
+            readonly property string thumbnailSource: String(iteminfo.thumbnail || "")
+            readonly property string fullResolutionSource: thumbnailSource.startsWith("image://thumbnailer/priority/")
+                ? "image://thumbnailer/preview/" + thumbnailSource.slice("image://thumbnailer/priority/".length)
+                : "image://thumbnailer/preview/" + currentUrl
+
+            source: needsThumbnailDecoder ? (String(iteminfo.thumbnail || "") || currentUrl)
+                : String(currentUrl).startsWith("file:") ? fullResolutionSource : currentUrl
             sourceSize: needsThumbnailDecoder
                 ? Qt.size(Math.max(1, width), Math.max(1, height))
                 : Qt.size(-1, -1)

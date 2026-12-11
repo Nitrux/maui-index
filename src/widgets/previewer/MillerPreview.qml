@@ -10,7 +10,7 @@ ColumnLayout
     id: control
 
     property url currentUrl: ""
-    property var iteminfo: ({})
+    property var iteminfo: _preview.iteminfo
     readonly property string title: String(iteminfo.label || "")
     readonly property bool isDir: iteminfo.isdir == "true"
 
@@ -30,10 +30,17 @@ ColumnLayout
 
     onCurrentUrlChanged:
     {
-        iteminfo = FB.FM.getFileInfo(currentUrl)
+        directoryInfo.url = ""
+        infoModel.clear()
+        _preview.setData(currentUrl)
+    }
+
+    onIteminfoChanged:
+    {
+        if (Object.keys(iteminfo).length === 0)
+            return
         directoryInfo.url = control.isDir ? currentUrl : ""
         initModel()
-        _preview.setData(currentUrl)
     }
 
     ColumnLayout

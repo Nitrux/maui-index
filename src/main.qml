@@ -22,6 +22,7 @@ import "widgets/previewer"
 Maui.ApplicationWindow
 {
     id: root
+    property var initPaths: []
     title: currentTab ? currentTab.title : ""
     color: "transparent"
     background: null

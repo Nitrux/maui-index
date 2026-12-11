@@ -23,23 +23,36 @@ Item
 
     onCurrentUrlChanged:
     {
-        iteminfo = FB.FM.getFileInfo(currentUrl)
-        const resolvedMime = String(iteminfo.mime || "")
-        const resolvedThumb = String(iteminfo.thumbnail || "")
+        previewLoader.source = ""
+        directoryInfo.url = ""
+        infoModel.clear()
+        isDir = false
+    }
 
-        if (resolvedThumb.length === 0
-                && (FB.FM.checkFileType(FB.FMList.VIDEO, resolvedMime)
-                    || FB.FM.checkFileType(FB.FMList.AUDIO, resolvedMime)))
+    Index.FilePreviewProvider
+    {
+        url: control.currentUrl
+        onInfoChanged:
         {
-            iteminfo.thumbnail = "image://thumbnailer/" + currentUrl
+            control.iteminfo = info
+            if (Object.keys(info).length === 0)
+                return
+
+            const thumbnail = String(info.thumbnail || "")
+            if (thumbnail.startsWith("image://thumbnailer/"))
+                control.iteminfo.thumbnail = "image://thumbnailer/priority/" + thumbnail.slice("image://thumbnailer/".length)
+
+            const resolvedMime = String(info.mime || "")
+            if (!String(info.thumbnail || "").length
+                    && (FB.FM.checkFileType(FB.FMList.VIDEO, resolvedMime)
+                        || FB.FM.checkFileType(FB.FMList.AUDIO, resolvedMime)))
+                control.iteminfo.thumbnail = "image://thumbnailer/priority/" + control.currentUrl
+
+            control.isDir = info.isdir === true || info.isdir === "true"
+            directoryInfo.url = control.isDir ? control.currentUrl : ""
+            control.initModel()
+            control.show()
         }
-
-        control.isDir = iteminfo.isdir === true || iteminfo.isdir === "true"
-        directoryInfo.url = control.isDir ? currentUrl : ""
-
-        initModel()
-
-        show()
     }
 
     Index.DirInfo
@@ -62,7 +75,7 @@ Item
             Layout.preferredHeight: Maui.Style.units.gridUnit * (control.compact ? 18 : 24)
             clip: true
             Layout.topMargin: control.isDir ? Maui.Style.space.large : 0
-            asynchronous: false
+            asynchronous: true
         }
 
         FB.TagsBar

@@ -14,6 +14,7 @@ class IndexDBus : public QObject
     Q_CLASSINFO("D-Bus Interface", "org.kde.index.Actions")
 
 public Q_SLOTS:
+    void openWindow(const QString &url);
     void openDirectories(const QStringList &dirs, bool splitView);
     void openFiles(const QStringList &files, bool splitView);
     void activateWindow();

@@ -99,38 +99,15 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     {
         paths = QStringList() << QUrl::fromUserInput(parser.value(newWindowOption)).toString() ;
     }
-    else
-    {
-        if (IndexInstance::attachToExistingInstance(QUrl::fromStringList(paths), false, false))
-        {
-            // Successfully attached to existing instance of Index
-            return 0;
-        }
-    }
+    if (IndexInstance::attachToExistingInstance(QUrl::fromStringList(paths), false, false, QString(), parser.isSet(newWindowOption)))
+        return 0;
 
     IndexInstance::registerService();
 
     auto index = std::make_unique<Index>(nullptr);
 
     QQmlApplicationEngine engine;
-    // const QUrl url(QStringLiteral("qrc:/qt/qml/org/maui/index/main.qml"));
-    const QUrl url(QStringLiteral("qrc:/app/maui/index/main.qml"));
-
-    QObject::connect(
-        &engine,
-        &QQmlApplicationEngine::objectCreated,
-        &app,
-        [url, &index](QObject *obj, const QUrl &objUrl) {
-            if (!obj && url == objUrl)
-                QCoreApplication::exit(-1);
-
-            index->setQmlObject(obj);
-
-        }, Qt::QueuedConnection);
-
     engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
-
-    engine.rootContext()->setContextProperty("initPaths", paths);
 
     engine.rootContext()->setContextProperty("inx", index.get());
     qmlRegisterType<FilePreviewer>(INDEX_URI, 1, 0, "FilePreviewProvider");
@@ -144,6 +121,10 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     qmlRegisterType<PathArrowBackground>(INDEX_URI, 1, 0, "PathArrowBackground");
     qmlRegisterSingletonInstance<NetworkPasswordManager>(INDEX_URI, 1, 0, "NetworkPasswordManager", &NetworkPasswordManager::instance());
 
-    engine.load(url);
-    return app.exec();
+    index->setEngine(&engine);
+    if (!index->createWindow(paths))
+        return -1;
+    const int result = app.exec();
+    index->setEngine(nullptr);
+    return result;
 }

@@ -62,7 +62,7 @@ include(ECMSourceVersionControl)
 include(ECMFindQmlModule)
 include(FeatureSummary)
 
-find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core DBus Multimedia Qml Quick QuickControls2 Sql Widgets)
+find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core Concurrent DBus Multimedia Qml Quick QuickControls2 Sql Widgets)
 find_package(KF6 ${REQUIRED_KF_VERSION} REQUIRED COMPONENTS I18n CoreAddons Archive KIO)
 set(QT_NO_PRIVATE_MODULE_WARNING ON CACHE BOOL
     "MauiKit uses Qt's private WaylandClient API" FORCE)
@@ -109,6 +109,12 @@ if (QT_KNOWN_POLICY_QTP0004)
 endif()
 
 add_subdirectory(src)
+
+option(INDEX_BUILD_TESTS "Build asynchronous preview tests" OFF)
+if(INDEX_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 install(FILES org.maui.index.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES src/data/org.kde.index.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
