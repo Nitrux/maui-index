@@ -71,6 +71,31 @@ Maui.SplitViewItem
         id: itemMenu
     }
 
+    Maui.ContextualMenu
+    {
+        id: _trashItemMenu
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        property var targetList: null
+        property var urls: []
+
+        MenuItem
+        {
+            text: i18n("Restore")
+            icon.name: "edit-undo"
+            enabled: !_browser.readOnly && _trashItemMenu.targetList && !_trashItemMenu.targetList.readOnly
+                && _trashItemMenu.urls.length > 0
+                && _trashItemMenu.urls.every(url => /^trash:\/+[^/]+\/?$/.test(String(url)))
+            onTriggered: _trashItemMenu.targetList.restoreFromTrash(Array.from(_trashItemMenu.urls))
+        }
+
+        function showForItem(item, list)
+        {
+            targetList = list
+            urls = _browser.filterSelection(String(list.path), String(item.path))
+            show()
+        }
+    }
+
     Component
     {
         id: _millerPreviewComponent
@@ -562,7 +587,11 @@ Maui.SplitViewItem
                                         _tagMenu.show()
                                     }
 
-                                    if(_browser.currentFMList.pathType !== FB.FMList.TRASH_PATH)
+                                    if(_browser.currentFMList.pathType === FB.FMList.TRASH_PATH)
+                                    {
+                                        _trashItemMenu.showForItem(item, _browser.currentFMList)
+                                    }
+                                    else
                                     {
                                         itemMenu.showFor(itemIndex)
                                     }
@@ -580,7 +609,11 @@ Maui.SplitViewItem
                         _tagMenu.tag = item.label
                         _tagMenu.show()
                     }
-                    else if(_browser.currentFMList.pathType !== FB.FMList.TRASH_PATH)
+                    else if(list.pathType === FB.FMList.TRASH_PATH)
+                    {
+                        _trashItemMenu.showForItem(item, list)
+                    }
+                    else
                     {
                         itemMenu.showForItem(item, list)
                     }

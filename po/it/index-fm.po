@@ -1855,3 +1855,7 @@ msgstr "Nessuno"
 
 #~ msgid "Hide"
 #~ msgstr "Nascondi"
+
+#: src/widgets/views/Browser.qml
+msgid "Restore"
+msgstr "Ripristina"

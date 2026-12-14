@@ -1839,3 +1839,7 @@ msgstr "Keiner"
 
 #~ msgid "Hide"
 #~ msgstr "Ausblenden"
+
+#: src/widgets/views/Browser.qml
+msgid "Restore"
+msgstr "Wiederherstellen"

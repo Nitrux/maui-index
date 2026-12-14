@@ -1786,3 +1786,7 @@ msgstr "Nenhum"
 #~ msgstr ""
 #~ "Suporte a visualização dividida horizontalmente ou verticalmente dependendo "
 #~ "do espaço disponível."
+
+#: src/widgets/views/Browser.qml
+msgid "Restore"
+msgstr "Restaurar"

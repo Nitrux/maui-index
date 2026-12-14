@@ -1687,3 +1687,7 @@ msgstr "Ninguno"
 #, kde-format
 #~ msgid "Find Tab"
 #~ msgstr "Encontrar pestaña"
+
+#: src/widgets/views/Browser.qml
+msgid "Restore"
+msgstr "Restaurar"

@@ -1863,3 +1863,7 @@ msgstr "Aucun"
 
 #~ msgid "Hide"
 #~ msgstr "Cacher"
+
+#: src/widgets/views/Browser.qml
+msgid "Restore"
+msgstr "Restaurer"

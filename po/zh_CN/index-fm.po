@@ -1649,3 +1649,7 @@ msgstr "无"
 #, kde-format
 #~ msgid "Find Tab"
 #~ msgstr "查找标签页"
+
+#: src/widgets/views/Browser.qml
+msgid "Restore"
+msgstr "恢复"

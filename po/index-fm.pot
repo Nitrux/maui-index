@@ -956,3 +956,7 @@ msgstr ""
 #: src/index.cpp:174
 msgid "None"
 msgstr ""
+
+#: src/widgets/views/Browser.qml
+msgid "Restore"
+msgstr ""
