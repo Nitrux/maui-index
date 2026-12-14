@@ -65,6 +65,14 @@ Maui.ApplicationWindow
     readonly property FB.FileBrowser currentBrowser : currentSplit.browser
 
     readonly property alias appSettings : settings
+    readonly property url terminalShader:
+    {
+        const shaders = inx.terminalShaders
+        for (let i = 0; i < shaders.length; ++i)
+            if (shaders[i].fileName === appSettings.terminalShaderFile)
+                return shaders[i].url
+        return ""
+    }
 
     FB.FileOperationDialog
     {
@@ -562,6 +570,7 @@ Maui.ApplicationWindow
         property bool autoPlayPreviews: true
         property font terminalFont: Maui.Style.monospacedFont
         property string terminalColorScheme: "Maui-Dark"
+        property string terminalShaderFile: ""
         property string terminalExecutable: "/usr/bin/station"
         property bool showActionsBar: true
         property bool sidebarVisible: true

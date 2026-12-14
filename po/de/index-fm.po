@@ -1510,6 +1510,18 @@ msgstr "server.example.com/share"
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 entwickelt von Nitrux | Erstellt mit MauiKit"
 
+#: src/widgets/views/SettingsDialog.qml:543
+msgid "Terminal Shader"
+msgstr "Terminal-Shader"
+
+#: src/widgets/views/SettingsDialog.qml:546
+msgid "Add visual effects, such as animated cursor trails."
+msgstr "Visuelle Effekte wie animierte Cursorspuren hinzufügen."
+
+#: src/index.cpp:174
+msgid "None"
+msgstr "Keiner"
+
 #, fuzzy, kde-format
 #~ msgid "Favorite"
 #~ msgstr "Bevorzugte Dateien"

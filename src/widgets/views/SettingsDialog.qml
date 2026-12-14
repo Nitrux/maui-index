@@ -10,6 +10,8 @@ Maui.SettingsDialog
 {
     id: control
 
+    onOpened: inx.refreshTerminalShaders()
+
     function cleanNetworkAddress(address)
     {
         let value = String(address || "").trim()
@@ -533,6 +535,35 @@ Maui.SettingsDialog
                 checkable: true
                 icon.name: "go-next"
                 onToggled: control.addPage(_terminalColorSchemesPageComponent)
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
+            label1.text: i18n("Terminal Shader")
+            label2.text: root.currentSplit && root.currentSplit.terminalShaderError.length > 0
+                         ? root.currentSplit.terminalShaderError
+                         : i18n("Add visual effects, such as animated cursor trails.")
+
+            ComboBox
+            {
+                model:
+                {
+                    const shaders = inx.terminalShaders
+                    const labels = []
+                    for (let i = 0; i < shaders.length; ++i)
+                        labels.push(shaders[i].name)
+                    return labels
+                }
+                currentIndex:
+                {
+                    const shaders = inx.terminalShaders
+                    for (let i = 0; i < shaders.length; ++i)
+                        if (shaders[i].fileName === appSettings.terminalShaderFile)
+                            return i
+                    return 0
+                }
+                onActivated: (index) => appSettings.terminalShaderFile = inx.terminalShaders[index].fileName
             }
         }
     }

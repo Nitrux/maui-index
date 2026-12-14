@@ -1438,6 +1438,18 @@ msgstr "server.example.com/share"
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 Realizzato da Nitrux | Costruito con MauiKit"
 
+#: src/widgets/views/SettingsDialog.qml:543
+msgid "Terminal Shader"
+msgstr "Shader del terminale"
+
+#: src/widgets/views/SettingsDialog.qml:546
+msgid "Add visual effects, such as animated cursor trails."
+msgstr "Aggiungi effetti visivi, come scie animate del cursore."
+
+#: src/index.cpp:174
+msgid "None"
+msgstr "Nessuno"
+
 #, kde-format
 #~ msgid "Favorite"
 #~ msgstr "Preferito"

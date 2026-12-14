@@ -14,6 +14,9 @@
 
 #include <QProcess>
 #include <QStandardPaths>
+#include <QSet>
+
+#include <algorithm>
 
 #include <KF6/KI18n/KLazyLocalizedString>
 
@@ -156,10 +159,47 @@ bool IndexInstance::registerService()
 Index::Index(QObject *parent)
     : QObject(parent)
 {
+    refreshTerminalShaders();
     new ActionsAdaptor(this);
     if(!QDBusConnection::sessionBus().registerObject(QStringLiteral("/Actions"), this))
     {
         return;
+    }
+}
+
+void Index::refreshTerminalShaders()
+{
+    QVariantList shaders;
+    shaders.append(QVariantMap{{QStringLiteral("name"), i18n("None")},
+                               {QStringLiteral("fileName"), QString()},
+                               {QStringLiteral("url"), QUrl()}});
+    QSet<QString> names;
+    const auto locations = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
+    for (const QString &location : locations)
+    {
+        const QDir directory(location + QStringLiteral("/shaders/mauikit-terminal"));
+        const auto files = directory.entryInfoList({QStringLiteral("*.glsl")}, QDir::Files | QDir::Readable,
+                                                   QDir::Name | QDir::IgnoreCase);
+        for (const QFileInfo &file : files)
+        {
+            // XDG lists the user's data directory first. Its files override
+            // system shaders with the same filename.
+            if (names.contains(file.fileName()))
+                continue;
+            names.insert(file.fileName());
+            shaders.append(QVariantMap{{QStringLiteral("name"), file.fileName()},
+                                       {QStringLiteral("fileName"), file.fileName()},
+                                       {QStringLiteral("url"), QUrl::fromLocalFile(file.absoluteFilePath())}});
+        }
+    }
+    std::stable_sort(shaders.begin() + 1, shaders.end(), [](const QVariant &left, const QVariant &right) {
+        return QString::compare(left.toMap().value(QStringLiteral("name")).toString(),
+                                right.toMap().value(QStringLiteral("name")).toString(), Qt::CaseInsensitive) < 0;
+    });
+    if (m_terminalShaders != shaders)
+    {
+        m_terminalShaders = shaders;
+        Q_EMIT terminalShadersChanged();
     }
 }
 

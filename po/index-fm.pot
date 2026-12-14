@@ -944,3 +944,15 @@ msgstr ""
 #: src/main.cpp:58
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:543
+msgid "Terminal Shader"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:546
+msgid "Add visual effects, such as animated cursor trails."
+msgstr ""
+
+#: src/index.cpp:174
+msgid "None"
+msgstr ""

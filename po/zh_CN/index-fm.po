@@ -1532,6 +1532,18 @@ msgstr "server.example.com/share"
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 由 Nitrux 开发 | 使用 MauiKit 构建"
 
+#: src/widgets/views/SettingsDialog.qml:543
+msgid "Terminal Shader"
+msgstr "终端着色器"
+
+#: src/widgets/views/SettingsDialog.qml:546
+msgid "Add visual effects, such as animated cursor trails."
+msgstr "添加视觉效果，例如动态光标拖尾。"
+
+#: src/index.cpp:174
+msgid "None"
+msgstr "无"
+
 #, kde-format
 #~ msgid "Favorite"
 #~ msgstr "喜欢"

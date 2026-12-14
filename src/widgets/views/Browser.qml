@@ -31,6 +31,7 @@ Maui.SplitViewItem
     readonly property bool remoteLoading: control.isRemoteConnection
                                       && _browser.currentFMList !== null
                                       && _browser.currentFMList.status.code === FB.PathStatus.LOADING
+    readonly property string terminalShaderError: terminalLoader.item ? terminalLoader.item.customShaderError : ""
     readonly property int terminalPanelHeight: _terminalSplitView.visible ? _terminalSplitView.height : 0
 
     property alias currentPath: _browser.currentPath

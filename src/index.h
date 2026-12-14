@@ -28,10 +28,13 @@ bool registerService();
 class Index : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QVariantList terminalShaders READ terminalShaders NOTIFY terminalShadersChanged)
     Q_CLASSINFO("D-Bus Interface", "org.kde.index.Actions")
 
 public:
     explicit Index(QObject *parent = nullptr);
+    QVariantList terminalShaders() const { return m_terminalShaders; }
+    Q_INVOKABLE void refreshTerminalShaders();
     Q_INVOKABLE void openPaths(const QStringList &paths);
     Q_INVOKABLE bool detachTabToNewWindow(const QUrl &url);
     void setQmlObject(QObject  *object);
@@ -127,11 +130,13 @@ public Q_SLOTS:
     static QVariantList quickPaths();    
 
 private:
+    QVariantList m_terminalShaders;
     QPointer<QQuickWindow> m_qmlObject;
     QList<QPointer<QQuickWindow>> m_windows;
     QQmlApplicationEngine *m_engine = nullptr;
 
 Q_SIGNALS:
+    void terminalShadersChanged();
     void openPath(QStringList paths);
     void activate();
 };

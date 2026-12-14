@@ -14,8 +14,10 @@ Term.Terminal
     Maui.Theme.inherit: false
     focus: false
     focusPolicy: Qt.ClickFocus
+    showSelectionPreviewInContextMenu: false
     kterminal.font: appSettings.terminalFont
     kterminal.colorScheme: appSettings.terminalColorScheme
+    customShader: root.terminalShader
 
     onUrlsDropped: (urls) =>
                    {
