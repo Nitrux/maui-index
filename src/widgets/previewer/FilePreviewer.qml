@@ -21,6 +21,20 @@ Item
 
     property bool isDir : false
 
+    onVisibleChanged:
+    {
+        if (!visible)
+        {
+            previewLoader.source = ""
+            directoryInfo.url = ""
+        }
+        else if (Object.keys(iteminfo).length > 0)
+        {
+            directoryInfo.url = control.isDir ? control.currentUrl : ""
+            control.show()
+        }
+    }
+
     onCurrentUrlChanged:
     {
         previewLoader.source = ""
@@ -31,7 +45,7 @@ Item
 
     Index.FilePreviewProvider
     {
-        url: control.currentUrl
+        url: control.visible ? control.currentUrl : ""
         onInfoChanged:
         {
             control.iteminfo = info
@@ -155,6 +169,8 @@ Item
 
     function show()
     {
+        if (!control.visible)
+            return
         control.isDir = iteminfo.isdir === true || iteminfo.isdir === "true"
 
         var source = "DefaultPreview.qml"

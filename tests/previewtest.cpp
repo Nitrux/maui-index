@@ -12,6 +12,59 @@ class PreviewTest : public QObject
 {
     Q_OBJECT
 private Q_SLOTS:
+    void textPreviewIsBounded()
+    {
+        QTemporaryDir directory;
+        const auto path = directory.filePath(QStringLiteral("large.txt"));
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        QCOMPARE(file.write(QByteArray(128 * 1024, 'x')), qint64(128 * 1024));
+        file.close();
+        FilePreviewer preview;
+        preview.loadTextPreview(QUrl::fromLocalFile(path));
+        QTRY_VERIFY(preview.truncated());
+        QCOMPARE(preview.text().size(), qsizetype(64 * 1024));
+    }
+
+    void excerptDoesNotSplitUtf8Characters()
+    {
+        QTemporaryDir directory;
+        const auto path = directory.filePath(QStringLiteral("unicode.txt"));
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        const QByteArray prefix(64 * 1024 - 1, 'x');
+        file.write(prefix + QByteArray::fromHex("e282ac") + "tail");
+        file.close();
+        FilePreviewer preview;
+        preview.loadTextPreview(QUrl::fromLocalFile(path));
+        QTRY_VERIFY(preview.truncated());
+        QCOMPARE(preview.text(), QString::fromUtf8(prefix));
+    }
+
+    void supersededTextPreviewIsNeverPublished()
+    {
+        QTemporaryDir directory;
+        const auto first = directory.filePath(QStringLiteral("first.txt"));
+        const auto second = directory.filePath(QStringLiteral("second.txt"));
+        for (const auto &path : {first, second})
+        {
+            QFile file(path);
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            file.write(path == first ? QByteArray(128 * 1024, 'x') : QByteArray("latest"));
+        }
+        FilePreviewer preview;
+        QStringList published;
+        connect(&preview, &FilePreviewer::textChanged, this, [&]() {
+            if (!preview.text().isEmpty())
+                published.append(preview.text());
+        });
+        preview.loadTextPreview(QUrl::fromLocalFile(first));
+        preview.loadTextPreview(QUrl::fromLocalFile(second));
+        QTRY_COMPARE(preview.text(), QStringLiteral("latest"));
+        QCOMPARE(published, QStringList{QStringLiteral("latest")});
+        QVERIFY(!preview.truncated());
+    }
+
     void supersededMetadataIsNeverPublished()
     {
         QTemporaryDir directory;
@@ -31,7 +84,11 @@ private Q_SLOTS:
                 publishedPaths.append(preview.info().value(QStringLiteral("path")).toString());
         });
         preview.setUrl(QUrl::fromLocalFile(first));
+        QTest::qWait(75);
+        QVERIFY(preview.info().isEmpty());
         preview.setUrl(QUrl::fromLocalFile(second));
+        QTest::qWait(75);
+        QVERIFY(preview.info().isEmpty());
         QTRY_VERIFY(!preview.info().isEmpty());
         QCOMPARE(publishedPaths, QStringList{QUrl::fromLocalFile(second).toString()});
     }
