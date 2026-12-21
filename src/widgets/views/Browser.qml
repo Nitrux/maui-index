@@ -140,7 +140,7 @@ Maui.SplitViewItem
             id: _pasteMenuItem
             visible: _emptyAreaMenu.hasClipboardContent
             enabled: _emptyAreaMenu.hasClipboardContent
-            height: visible ? implicitHeight : -_emptyAreaMenu.spacing
+            height: _emptyAreaMenu.hasClipboardContent ? implicitHeight : -_emptyAreaMenu.spacing
             text: i18n("Paste")
             icon.name: "edit-paste"
             onTriggered: _browser.paste()
@@ -149,7 +149,7 @@ Maui.SplitViewItem
         MenuSeparator
         {
             visible: _emptyAreaMenu.hasClipboardContent
-            height: visible ? implicitHeight : -_emptyAreaMenu.spacing
+            height: _emptyAreaMenu.hasClipboardContent ? implicitHeight : -_emptyAreaMenu.spacing
         }
 
         MenuItem
