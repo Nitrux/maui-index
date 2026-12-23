@@ -1023,3 +1023,23 @@ msgstr ""
 
 #~ msgid "Hide"
 #~ msgstr "Hide"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Browse Archive"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Last Read"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Contents Size"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Symbolic Link"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Path"

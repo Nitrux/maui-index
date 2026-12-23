@@ -1653,3 +1653,23 @@ msgstr "无"
 #: src/widgets/views/Browser.qml
 msgid "Restore"
 msgstr "恢复"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "浏览压缩包"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "上次读取时间"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "内容大小"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "符号链接"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "路径"

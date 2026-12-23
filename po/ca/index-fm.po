@@ -805,3 +805,23 @@ msgstr "Sincronitza"
 
 #~ msgid "Groups"
 #~ msgstr "Grups"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Explora l’arxiu"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Última lectura"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Mida del contingut"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Enllaç simbòlic"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Camí"

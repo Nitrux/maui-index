@@ -794,3 +794,23 @@ msgstr ""
 
 #~ msgid "Groups"
 #~ msgstr "समूहाः"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "सङ्ग्रहं पश्यतु"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "अन्तिमपठनम्"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "अन्तर्वस्तुनः आकारः"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "प्रतीकात्मकसम्बन्धः"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "मार्गः"

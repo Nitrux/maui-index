@@ -784,3 +784,23 @@ msgstr "الملفات الموسومة للوصول السريع"
 #, kde-format
 msgid "Sync"
 msgstr "مزامنه"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "تصفّح الأرشيف"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "آخر قراءة"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "حجم المحتويات"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "رابط رمزي"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "المسار"

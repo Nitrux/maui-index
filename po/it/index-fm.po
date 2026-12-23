@@ -1859,3 +1859,23 @@ msgstr "Nessuno"
 #: src/widgets/views/Browser.qml
 msgid "Restore"
 msgstr "Ripristina"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Esplora archivio"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Ultima lettura"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Dimensione del contenuto"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Collegamento simbolico"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Percorso"

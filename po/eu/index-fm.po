@@ -1012,3 +1012,23 @@ msgstr "Sink"
 
 #~ msgid "Keep sidebar on constrained spaces"
 #~ msgstr "Mantendu alboko barra mugatutako espazioetan"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Arakatu artxiboa"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Azken irakurketa"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Edukiaren tamaina"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Esteka sinbolikoa"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Bide-izena"

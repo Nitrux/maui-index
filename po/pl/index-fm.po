@@ -993,3 +993,23 @@ msgstr "Zsynchronizuj"
 
 #~ msgid "Descending"
 #~ msgstr "Malejąco"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Przeglądaj archiwum"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Ostatni odczyt"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Rozmiar zawartości"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Dowiązanie symboliczne"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Ścieżka"

@@ -120,22 +120,22 @@ msgstr ""
 #: src/main.qml:506 src/widgets/views/SettingsDialog.qml:159
 #, kde-format
 msgid "Type"
-msgstr ""
+msgstr "種類"
 
 #: src/main.qml:518 src/widgets/views/SettingsDialog.qml:171
 #, kde-format
 msgid "Date"
-msgstr ""
+msgstr "日付"
 
 #: src/main.qml:531 src/widgets/views/SettingsDialog.qml:182
 #, kde-format
 msgid "Modified"
-msgstr ""
+msgstr "更新日時"
 
 #: src/main.qml:544 src/widgets/views/SettingsDialog.qml:193
 #, kde-format
 msgid "Size"
-msgstr ""
+msgstr "サイズ"
 
 #: src/main.qml:557 src/widgets/views/SettingsDialog.qml:204
 #, kde-format
@@ -204,7 +204,7 @@ msgstr ""
 #: src/widgets/previewer/FileProperties.qml:163
 #, kde-format
 msgid "Owner"
-msgstr ""
+msgstr "所有者"
 
 #: src/widgets/previewer/FileProperties.qml:62
 #: src/widgets/previewer/FileProperties.qml:95
@@ -232,7 +232,7 @@ msgstr ""
 #: src/widgets/views/SettingsDialog.qml:231
 #, kde-format
 msgid "Group"
-msgstr ""
+msgstr "グループ"
 
 #: src/widgets/previewer/FileProperties.qml:118
 #, kde-format
@@ -780,3 +780,23 @@ msgstr ""
 #, kde-format
 msgid "Sync"
 msgstr ""
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "アーカイブを参照"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "最終読み取り日時"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "内容のサイズ"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "シンボリックリンク"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "パス"

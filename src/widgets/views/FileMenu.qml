@@ -98,10 +98,10 @@ Maui.ContextualMenu
 
     MenuItem
     {
-        enabled: control.isDir || !control.isExec
+        enabled: control.canExtract || control.isDir || !control.isExec
         visible: enabled
         height: visible ? implicitHeight : -control.spacing
-        text: i18n("Preview and Info")
+        text: control.canExtract ? i18n("Browse Archive") : i18n("Preview and Info")
         icon.name: "view-preview"
         onTriggered:
         {
@@ -113,7 +113,7 @@ Maui.ContextualMenu
 
     MenuItem
     {
-        enabled: !control.isExec
+        enabled: !control.isExec && !_browser.isSearchView
         text: i18n("Rename")
         icon.name: "edit-rename"
         onTriggered:
@@ -159,7 +159,7 @@ Maui.ContextualMenu
 
     MenuItem
     {
-        enabled: !control.isExec
+        enabled: !control.isExec && !_browser.isSearchView
         text: i18n("Delete")
         icon.name: "edit-delete"
         onTriggered:

@@ -32,12 +32,6 @@ Maui.Page
     {
         id: _archiver
         anchors.fill: parent
-        onItemClicked: (index, item) =>
-                       {
-                           if(item.isdir === "true")
-                           {
-                               openItem(item)
-                           }
-                       }
+        onItemClicked: (index, item) => _archiver.openItem(item)
     }
 }

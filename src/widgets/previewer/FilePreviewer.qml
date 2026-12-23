@@ -142,7 +142,7 @@ Item
                         delegate: Maui.FlexSectionItem
                         {
                             Layout.fillWidth: true
-                            width: model.key === "Path" || model.key === "Symbolic Link"
+                            width: model.key === i18n("Path") || model.key === i18n("Symbolic Link")
                                    ? parent.width
                                    : Math.min(implicitWidth, parent.width / 2)
                             visible: model.value && String(model.value).length > 0
@@ -210,15 +210,15 @@ Item
     {
         infoModel.clear()
         // infoModel.append({key: "Name", value: iteminfo.label})
-        infoModel.append({key: "Type", value: iteminfo.mime})
-        infoModel.append({key: "Date", value: Qt.formatDateTime(new Date(iteminfo.date), "d MMM yyyy")})
-        infoModel.append({key: "Modified", value: Qt.formatDateTime(new Date(iteminfo.modified), "d MMM yyyy")})
-        infoModel.append({key: "Last Read", value: Qt.formatDateTime(new Date(iteminfo.lastread), "d MMM yyyy")})
-        infoModel.append({key: "Owner", value: String(iteminfo.owner || "")})
-        infoModel.append({key: "Group", value: String(iteminfo.group || "")})
-        infoModel.append({key: control.isDir ? "Contents Size" : "Size", value: control.isDir ? "" : Maui.Handy.formatSize(iteminfo.size)})
-        infoModel.append({key: "Symbolic Link", value: displayPath(iteminfo.symlink)})
-        infoModel.append({key: "Path", value: displayPath(iteminfo.path)})
+        infoModel.append({key: i18n("Type"), value: iteminfo.mime})
+        infoModel.append({key: i18n("Date"), value: Qt.formatDateTime(new Date(iteminfo.date), "d MMM yyyy")})
+        infoModel.append({key: i18n("Modified"), value: Qt.formatDateTime(new Date(iteminfo.modified), "d MMM yyyy")})
+        infoModel.append({key: i18n("Last Read"), value: Qt.formatDateTime(new Date(iteminfo.lastread), "d MMM yyyy")})
+        infoModel.append({key: i18n("Owner"), value: String(iteminfo.owner || "")})
+        infoModel.append({key: i18n("Group"), value: String(iteminfo.group || "")})
+        infoModel.append({key: control.isDir ? i18n("Contents Size") : i18n("Size"), value: control.isDir ? "" : Maui.Handy.formatSize(iteminfo.size)})
+        infoModel.append({key: i18n("Symbolic Link"), value: displayPath(iteminfo.symlink)})
+        infoModel.append({key: i18n("Path"), value: displayPath(iteminfo.path)})
         // infoModel.append({key: "Thumbnail", value: iteminfo.thumbnail})
         // infoModel.append({key: "Icon Name", value: iteminfo.icon})
     }
@@ -230,7 +230,7 @@ Item
 
         for (var i = 0; i < infoModel.count; ++i)
         {
-            if (infoModel.get(i).key !== "Contents Size")
+            if (infoModel.get(i).key !== i18n("Contents Size"))
                 continue
 
             infoModel.setProperty(i, "value", directoryInfo.sizeString)

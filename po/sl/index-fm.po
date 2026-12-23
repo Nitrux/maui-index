@@ -922,3 +922,23 @@ msgstr "Sinhroniziraj"
 
 #~ msgid "Screenshots"
 #~ msgstr "Zajemi zaslona"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Prebrskaj arhiv"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Nazadnje prebrano"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Velikost vsebine"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Simbolna povezava"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Pot"

@@ -1027,3 +1027,23 @@ msgstr ""
 
 #~ msgid "Hide"
 #~ msgstr "Απόκρυψη"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Περιήγηση στο αρχείο"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Τελευταία ανάγνωση"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Μέγεθος περιεχομένων"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Συμβολικός σύνδεσμος"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Διαδρομή"

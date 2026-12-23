@@ -873,3 +873,23 @@ msgstr "同步"
 
 #~ msgid "Extra toolbar with quick actions."
 #~ msgstr "包含快速動作的額外工具列。"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "瀏覽壓縮檔"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "上次讀取時間"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "內容大小"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "符號連結"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "路徑"

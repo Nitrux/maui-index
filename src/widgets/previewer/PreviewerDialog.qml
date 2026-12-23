@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import org.mauikit.controls as Maui
 
 import org.mauikit.filebrowsing as FB
+import org.mauikit.archiver as Arc
 
 Maui.PopupPage
 {
@@ -40,6 +41,7 @@ Maui.PopupPage
     footBar.rightContent: [
         ToolButton
         {
+            visible: !Arc.StaticArchive.isSupported(_previewer.currentUrl)
             icon.name: "document-open"
             display: AbstractButton.IconOnly
             focusPolicy: Qt.NoFocus

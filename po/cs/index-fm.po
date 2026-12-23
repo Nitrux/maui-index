@@ -791,3 +791,23 @@ msgstr "Soubory s označením pro rychlý přístup"
 #, kde-format
 msgid "Sync"
 msgstr "Synchronizovat"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Procházet archiv"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Poslední čtení"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Velikost obsahu"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Symbolický odkaz"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Cesta"

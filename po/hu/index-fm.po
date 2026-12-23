@@ -221,7 +221,7 @@ msgstr ""
 #: src/widgets/previewer/FileProperties.qml:163
 #, kde-format
 msgid "Owner"
-msgstr ""
+msgstr "Tulajdonos"
 
 #: src/widgets/previewer/FileProperties.qml:62
 #: src/widgets/previewer/FileProperties.qml:95
@@ -932,3 +932,23 @@ msgstr ""
 
 #~ msgid "Descending"
 #~ msgstr "Csökkenő"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Archívum tallózása"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Utolsó olvasás"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "Tartalom mérete"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Szimbolikus hivatkozás"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Elérési út"

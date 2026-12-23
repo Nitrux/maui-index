@@ -917,3 +917,23 @@ msgstr "Eşzamanla"
 
 #~ msgid "Screenshots"
 #~ msgstr "Ekran Görüntüleri"
+
+#: src/widgets/views/FileMenu.qml:104
+msgid "Browse Archive"
+msgstr "Arşive Göz At"
+
+#: src/widgets/previewer/FilePreviewer.qml:216
+msgid "Last Read"
+msgstr "Son Okunma"
+
+#: src/widgets/previewer/FilePreviewer.qml:219
+msgid "Contents Size"
+msgstr "İçerik Boyutu"
+
+#: src/widgets/previewer/FilePreviewer.qml:220
+msgid "Symbolic Link"
+msgstr "Sembolik Bağlantı"
+
+#: src/widgets/previewer/FilePreviewer.qml:221
+msgid "Path"
+msgstr "Yol"
