@@ -12,7 +12,13 @@
 #include <QUrl>
 
 #include <MauiKit4/Core/mauiapp.h>
+#include <MauiKit4/Accounts/moduleinfo.h>
+#include <MauiKit4/Archiver/moduleinfo.h>
+#include <MauiKit4/Documents/moduleinfo.h>
 #include <MauiKit4/FileBrowsing/moduleinfo.h>
+#include <MauiKit4/Share/moduleinfo.h>
+#include <MauiKit4/Terminal/moduleinfo.h>
+#include <MauiKit4/TextEditor/moduleinfo.h>
 
 #include <KF6/KIO/kio_version.h>
 
@@ -69,8 +75,16 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
 
     about.addComponent("KIO", "", KIO_VERSION_STRING);
 
-    const auto fileBrowsingData = MauiKitFileBrowsing::aboutData();
-    about.addComponent(fileBrowsingData.name(), MauiKitFileBrowsing::buildVersion(), fileBrowsingData.version(), fileBrowsingData.webAddress());
+    const auto addModule = [&about](const KAboutComponent &module, const QString &buildVersion) {
+        about.addComponent(module.name(), buildVersion, module.version(), module.webAddress());
+    };
+    addModule(MauiKitAccounts::aboutData(), MauiKitAccounts::buildVersion());
+    addModule(MauiKitArchiver::aboutData(), MauiKitArchiver::buildVersion());
+    addModule(MauiKitDocuments::aboutData(), MauiKitDocuments::buildVersion());
+    addModule(MauiKitFileBrowsing::aboutData(), MauiKitFileBrowsing::buildVersion());
+    addModule(MauiKitShare::aboutData(), MauiKitShare::buildVersion());
+    addModule(MauiKitTerminal::aboutData(), MauiKitTerminal::buildVersion());
+    addModule(MauiKitTextEditor::aboutData(), MauiKitTextEditor::buildVersion());
 
     KAboutData::setApplicationData(about);
     MauiApp::instance()->setIconName("qrc:/assets/index.svg");

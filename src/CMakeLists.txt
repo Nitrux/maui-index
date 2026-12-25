@@ -86,6 +86,7 @@ qt_add_qml_module(${PROJECT_NAME} URI app.maui.index
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
     MauiKit4::Terminal
+    MauiKit::Share
     MauiKit::ShareStorage
     KF6::KIOCore
     KF6::KIOFileWidgets
