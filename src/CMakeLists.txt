@@ -9,6 +9,7 @@ set(index_SRCS
     main.cpp
     index.cpp
     controllers/networkpasswordmanager.cpp
+    controllers/sharedfiles.cpp
     controllers/filepreviewer.cpp
 
     controllers/dirinfo.cpp
@@ -85,6 +86,7 @@ qt_add_qml_module(${PROJECT_NAME} URI app.maui.index
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
     MauiKit4::Terminal
+    MauiKit::ShareStorage
     KF6::KIOCore
     KF6::KIOFileWidgets
     Qt6::Concurrent

@@ -291,7 +291,7 @@ bool Index::detachTabToNewWindow(const QUrl &url)
 /* to be called to launch index with opening different paths */
 void Index::openPaths(const QStringList &paths)
 {
-    QStringList urls = std::accumulate(paths.constBegin(), paths.constEnd(), QStringList(), [](QStringList &list, const QString &path) -> QStringList {
+    QStringList urls = std::accumulate(paths.constBegin(), paths.constEnd(), QStringList(), [](QStringList list, const QString &path) -> QStringList {
         const auto url = QUrl::fromUserInput(path);
         if (url.isLocalFile())
         {

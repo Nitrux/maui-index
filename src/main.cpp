@@ -28,6 +28,7 @@
 #include "controllers/fileproperties.h"
 #include "controllers/patharrowbackground.h"
 #include "controllers/networkpasswordmanager.h"
+#include "controllers/sharedfiles.h"
 
 #include "index.h"
 
@@ -106,10 +107,14 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
 
     auto index = std::make_unique<Index>(nullptr);
 
+    MauiKit::Share::StorageSession sharedStorage;
+    SharedFiles sharedFiles(sharedStorage);
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
 
     engine.rootContext()->setContextProperty("inx", index.get());
+    engine.rootContext()->setContextProperty("sharedStorage", &sharedStorage);
+    engine.rootContext()->setContextProperty("sharedFiles", &sharedFiles);
     qmlRegisterType<FilePreviewer>(INDEX_URI, 1, 0, "FilePreviewProvider");
     qmlRegisterType<RecentFilesModel>(INDEX_URI, 1, 0, "RecentFiles");
     qmlRegisterType<StorageModel>(INDEX_URI, 1, 0, "StorageModel");

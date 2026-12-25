@@ -84,6 +84,14 @@ Maui.ContextualMenu
 
     MenuItem
     {
+        text: i18n("Share")
+        icon.name: "document-share"
+        enabled: control.selectedUris.length > 0
+        onTriggered: root.shareFiles(control.selectedUris)
+    }
+
+    MenuItem
+    {
         visible: control.canDownload
         height: visible ? implicitHeight : -control.spacing
         enabled: visible

@@ -31,6 +31,11 @@ Maui.Page
         id: _fileItemMenu
         property url url
 
+        function showFor(fileUrl) {
+            url = fileUrl
+            show()
+        }
+
         MenuItem
         {
             text: i18n("Open")
@@ -117,6 +122,8 @@ Maui.Page
                             iconSizeHint: height * 0.62
                             checkable: selectionMode
 
+                            onRightClicked: _fileItemMenu.showFor(model.path || model.url)
+                            onPressAndHold: _fileItemMenu.showFor(model.path || model.url)
                             onClicked: () =>
                             {
                                 _recentDocs.currentIndex = index
@@ -159,6 +166,8 @@ Maui.Page
                             iconSizeHint: height * 0.62
                             checkable: selectionMode
 
+                            onRightClicked: _fileItemMenu.showFor(model.path || model.url)
+                            onPressAndHold: _fileItemMenu.showFor(model.path || model.url)
                             onClicked: () =>
                             {
                                 _recentGrid.currentIndex = index
@@ -202,6 +211,8 @@ Maui.Page
 
                             label1.text: player.metaData.title && player.metaData.title.length ? player.metaData.title :  model.name
                             label2.text: player.metaData.albumArtist || player.metaData.albumTitle
+                            onRightClicked: _fileItemMenu.showFor(model.path || model.url)
+                            onPressAndHold: _fileItemMenu.showFor(model.path || model.url)
                             onClicked: () =>
                             {
                                 _recentMusic.currentIndex = index
@@ -244,6 +255,8 @@ Maui.Page
                             anchors.margins: Maui.Style.space.small
                             imageSource: model.thumbnail
                             isCurrentItem: parent.ListView.isCurrentItem
+                            onRightClicked: _fileItemMenu.showFor(model.path || model.url)
+                            onPressAndHold: _fileItemMenu.showFor(model.path || model.url)
                             onClicked: () =>
                             {
                                 _recentPics.currentIndex = index

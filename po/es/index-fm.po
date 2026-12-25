@@ -702,8 +702,51 @@ msgstr "Navegación"
 # TolkTolk records:
 # [["9b2368bd3c4a105b47141f2fb7fc0e6a57d49a22272919f1f0cc1d29b4c348b6",
 # "contextual:2bbb7ccdcfcff1d0b9fb667c98bb7751494c90f059377ceb18bd5f32f855c933"]]
-#: src/widgets/views/SettingsDialog.qml:484
-#: src/widgets/views/SettingsDialog.qml:546
+#: src/widgets/views/SettingsDialog.qml:486 src/widgets/views/SettingsDialog.qml:589 src/widgets/views/SettingsDialog.qml:601 src/main.qml:1140
+msgid "Storage Sharing"
+msgstr "Compartir almacenamiento"
+
+#: src/widgets/views/SettingsDialog.qml:487
+msgid "Share storage between devices with Fling™."
+msgstr "Comparte almacenamiento entre dispositivos con Fling™."
+
+#: src/widgets/views/SettingsDialog.qml:606
+msgid "Share on the Local Network"
+msgstr "Compartir en la red local"
+
+#: src/widgets/views/SettingsDialog.qml:608
+msgid "Sharing stops when Index exits."
+msgstr "Al cerrar Index, se deja de compartir."
+
+#: src/widgets/views/SettingsDialog.qml:638
+msgid "Copy Device ID"
+msgstr "Copiar ID del dispositivo"
+
+#: src/widgets/views/SettingsDialog.qml:646
+msgid "Authorize a Device"
+msgstr "Autorizar un dispositivo"
+
+#: src/widgets/views/SettingsDialog.qml:647
+msgid "Verify the ID on the other device before authorizing it."
+msgstr "Verifica el ID en el otro dispositivo antes de autorizarlo."
+
+#: src/widgets/views/SettingsDialog.qml:653
+msgid "Device name"
+msgstr "Nombre del dispositivo"
+
+#: src/widgets/views/SettingsDialog.qml:660
+msgid "Other device’s ID"
+msgstr "ID del otro dispositivo"
+
+#: src/widgets/views/SettingsDialog.qml:666
+msgid "Authorize"
+msgstr "Autorizar"
+
+#: src/widgets/views/SettingsDialog.qml:497
+msgid "Network Credentials"
+msgstr "Credenciales de red"
+
+#: src/widgets/views/SettingsDialog.qml:802
 msgid "Network credentials"
 msgstr "Credenciales de red"
 
@@ -1020,6 +1063,10 @@ msgstr ""
 msgid "Saved servers"
 msgstr "Servidores guardados"
 
+#: src/widgets/views/SettingsDialog.qml:837
+msgid "Manage stored server credentials."
+msgstr "Gestiona las credenciales de los servidores guardados."
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5f55edf9008960128df99fce2812a6b1e54e099351ed83fa544b7fb7b4c1a1c5",
@@ -1124,7 +1171,29 @@ msgstr "Establecer permisos para acceder a este archivo"
 msgid "Settings"
 msgstr "Preferencias"
 
-#: src/widgets/views/HomeView.qml:48
+#: src/main.qml:1703
+msgid "Receive with Fling"
+msgstr "Recibir con Fling"
+
+#: src/main.qml:1206
+msgid "Connected"
+msgstr "Conectado"
+
+#: src/main.qml:1008 src/main.qml:1207
+msgid "Connecting…"
+msgstr "Conectando…"
+
+#: src/main.qml:1208
+msgid "Available"
+msgstr "Disponible"
+
+#: src/main.qml:1208
+msgid "Offline"
+msgstr "Sin conexión"
+
+#: src/widgets/views/HomeView.qml:53
+#: src/widgets/views/FileMenu.qml:87
+#: src/widgets/views/BrowserView.qml:99
 msgid "Share"
 msgstr "Compartir"
 

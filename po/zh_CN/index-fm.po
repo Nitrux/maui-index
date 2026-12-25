@@ -710,8 +710,51 @@ msgstr "导航"
 # TolkTolk records:
 # [["6be701a81e58e870d1d8557f2bf54c27782aa8bdf4b7e1c94a786ae326dee5af",
 # "contextual:3bcd9f2c580b495125c737775c61c332a4fadc48a7043ec3e358cdde4efb7f72"]]
-#: src/widgets/views/SettingsDialog.qml:484
-#: src/widgets/views/SettingsDialog.qml:546
+#: src/widgets/views/SettingsDialog.qml:486 src/widgets/views/SettingsDialog.qml:589 src/widgets/views/SettingsDialog.qml:601 src/main.qml:1140
+msgid "Storage Sharing"
+msgstr "存储共享"
+
+#: src/widgets/views/SettingsDialog.qml:487
+msgid "Share storage between devices with Fling™."
+msgstr "通过 Fling™ 在设备之间共享存储空间。"
+
+#: src/widgets/views/SettingsDialog.qml:606
+msgid "Share on the Local Network"
+msgstr "在局域网上共享"
+
+#: src/widgets/views/SettingsDialog.qml:608
+msgid "Sharing stops when Index exits."
+msgstr "退出 Index 时停止共享。"
+
+#: src/widgets/views/SettingsDialog.qml:638
+msgid "Copy Device ID"
+msgstr "复制设备 ID"
+
+#: src/widgets/views/SettingsDialog.qml:646
+msgid "Authorize a Device"
+msgstr "授权设备"
+
+#: src/widgets/views/SettingsDialog.qml:647
+msgid "Verify the ID on the other device before authorizing it."
+msgstr "授权前，请在另一台设备上核对 ID。"
+
+#: src/widgets/views/SettingsDialog.qml:653
+msgid "Device name"
+msgstr "设备名称"
+
+#: src/widgets/views/SettingsDialog.qml:660
+msgid "Other device’s ID"
+msgstr "另一台设备的 ID"
+
+#: src/widgets/views/SettingsDialog.qml:666
+msgid "Authorize"
+msgstr "授权"
+
+#: src/widgets/views/SettingsDialog.qml:497
+msgid "Network Credentials"
+msgstr "网络凭证"
+
+#: src/widgets/views/SettingsDialog.qml:802
 msgid "Network credentials"
 msgstr "网络凭证"
 
@@ -1054,6 +1097,10 @@ msgstr "按目录保存自定义偏好设置，否则使用默认偏好设置。
 msgid "Saved servers"
 msgstr "已保存的服务器"
 
+#: src/widgets/views/SettingsDialog.qml:837
+msgid "Manage stored server credentials."
+msgstr "管理已保存的服务器凭据。"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["44ce7ae909bbb28bbbe3cbbba8d617b71217869d62741b4c104dc123a6ef603d",
@@ -1156,7 +1203,29 @@ msgstr "设置访问此文件的权限"
 msgid "Settings"
 msgstr "设置"
 
-#: src/widgets/views/HomeView.qml:48
+#: src/main.qml:1703
+msgid "Receive with Fling"
+msgstr "使用 Fling 接收"
+
+#: src/main.qml:1206
+msgid "Connected"
+msgstr "已连接"
+
+#: src/main.qml:1008 src/main.qml:1207
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: src/main.qml:1208
+msgid "Available"
+msgstr "可用"
+
+#: src/main.qml:1208
+msgid "Offline"
+msgstr "离线"
+
+#: src/widgets/views/HomeView.qml:53
+#: src/widgets/views/FileMenu.qml:87
+#: src/widgets/views/BrowserView.qml:99
 msgid "Share"
 msgstr "分享"
 

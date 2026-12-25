@@ -21,7 +21,7 @@ FB.PlacesSideBar
     showStoragePartitions: appSettings.showStoragePartitions
     mountRemovableOnClick: true
     currentPath: _stackView.depth === 1 && currentBrowser ? currentBrowser.currentPath : ""
-    currentQuickPath: _stackView.depth === 2 ? "overview:///" : ""
+    currentQuickPath: _stackView.currentItem === _homeViewComponent ? "overview:///" : ""
 
     OpacityAnimator on opacity
     {
@@ -35,7 +35,10 @@ FB.PlacesSideBar
     {
         if (path === "overview:///")
         {
-            _stackView.push(_homeViewComponent)
+            if (_stackView.remote)
+                _stackView.replace(_homeViewComponent)
+            else
+                _stackView.push(_homeViewComponent)
             if (_sideBarView.sideBar.collapsed)
                 _sideBarView.sideBar.close()
             return

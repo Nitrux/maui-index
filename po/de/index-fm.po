@@ -712,8 +712,51 @@ msgstr "Navigation"
 # TolkTolk records:
 # [["1497dc83c05139c98453b35fcc371af89aafa627091195a3b5a367c2cdb4e94d",
 # "contextual:30d8c443746be0533ea2ba617e3395eca707e82f1b7664478addf08557a7be64"]]
-#: src/widgets/views/SettingsDialog.qml:484
-#: src/widgets/views/SettingsDialog.qml:546
+#: src/widgets/views/SettingsDialog.qml:486 src/widgets/views/SettingsDialog.qml:589 src/widgets/views/SettingsDialog.qml:601 src/main.qml:1140
+msgid "Storage Sharing"
+msgstr "Speicherfreigabe"
+
+#: src/widgets/views/SettingsDialog.qml:487
+msgid "Share storage between devices with Fling™."
+msgstr "Speicher mit Fling™ für andere Geräte freigeben."
+
+#: src/widgets/views/SettingsDialog.qml:606
+msgid "Share on the Local Network"
+msgstr "Im lokalen Netzwerk freigeben"
+
+#: src/widgets/views/SettingsDialog.qml:608
+msgid "Sharing stops when Index exits."
+msgstr "Die Freigabe endet beim Beenden von Index."
+
+#: src/widgets/views/SettingsDialog.qml:638
+msgid "Copy Device ID"
+msgstr "Geräte-ID kopieren"
+
+#: src/widgets/views/SettingsDialog.qml:646
+msgid "Authorize a Device"
+msgstr "Gerät autorisieren"
+
+#: src/widgets/views/SettingsDialog.qml:647
+msgid "Verify the ID on the other device before authorizing it."
+msgstr "Überprüfen Sie die ID auf dem anderen Gerät, bevor Sie es autorisieren."
+
+#: src/widgets/views/SettingsDialog.qml:653
+msgid "Device name"
+msgstr "Gerätename"
+
+#: src/widgets/views/SettingsDialog.qml:660
+msgid "Other device’s ID"
+msgstr "ID des anderen Geräts"
+
+#: src/widgets/views/SettingsDialog.qml:666
+msgid "Authorize"
+msgstr "Autorisieren"
+
+#: src/widgets/views/SettingsDialog.qml:497
+msgid "Network Credentials"
+msgstr "Netzwerkanmeldedaten"
+
+#: src/widgets/views/SettingsDialog.qml:802
 msgid "Network credentials"
 msgstr "Netzwerkanmeldedaten"
 
@@ -1028,6 +1071,10 @@ msgstr ""
 msgid "Saved servers"
 msgstr "Gerettete Server"
 
+#: src/widgets/views/SettingsDialog.qml:837
+msgid "Manage stored server credentials."
+msgstr "Gespeicherte Server-Zugangsdaten verwalten."
+
 #: src/main.qml:1281 src/main.qml:1474
 msgid "Search"
 msgstr "Suchen"
@@ -1133,7 +1180,29 @@ msgstr ""
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/widgets/views/HomeView.qml:48
+#: src/main.qml:1703
+msgid "Receive with Fling"
+msgstr "Mit Fling empfangen"
+
+#: src/main.qml:1206
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/main.qml:1008 src/main.qml:1207
+msgid "Connecting…"
+msgstr "Verbindung wird hergestellt…"
+
+#: src/main.qml:1208
+msgid "Available"
+msgstr "Verfügbar"
+
+#: src/main.qml:1208
+msgid "Offline"
+msgstr "Offline"
+
+#: src/widgets/views/HomeView.qml:53
+#: src/widgets/views/FileMenu.qml:87
+#: src/widgets/views/BrowserView.qml:99
 msgid "Share"
 msgstr "Teilen"
 

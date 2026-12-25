@@ -483,7 +483,18 @@ Maui.SettingsDialog
 
         Maui.FlexSectionItem
         {
-            label1.text: i18n("Network credentials")
+            label1.text: i18n("Storage Sharing")
+            label2.text: i18n("Share storage between devices with Fling™.")
+            ToolButton
+            {
+                icon.name: "go-next"
+                onClicked: control.addPage(_storageSharingPage)
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
+            label1.text: i18n("Network Credentials")
             label2.text: i18n("Manage saved server passwords.")
 
             ToolButton
@@ -570,29 +581,262 @@ Maui.SettingsDialog
 
     Component
     {
+        id: _storageSharingPage
+
+        Maui.SettingsPage
+        {
+            id: sharing
+            title: i18n("Storage Sharing")
+            property string deviceId: ""
+            readonly property var device: sharedStorage.devices.find(entry => entry.id === deviceId)
+            property string feedback: ""
+
+            function result(ok, message)
+            {
+                feedback = ok ? "" : message
+            }
+
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Share on the Local Network")
+                    label2.text: sharedStorage.enabled ? i18n("Listening on TCP port %1", sharedStorage.port)
+                                                       : i18n("Sharing stops when Index exits.")
+                    Switch
+                    {
+                        checked: sharedStorage.enabled
+                        ToolTip.text: i18n("Both devices must enable sharing and authorize each other. Only folders you select are accessible.")
+                        ToolTip.visible: hovered || visualFocus
+                        Accessible.description: ToolTip.text
+                        enabled: sharedStorage.deviceId.length > 0
+                        onToggled: {
+                            if (checked) {
+                                sharing.result(sharedStorage.start(), i18n("Could not start storage sharing."))
+                                checked = Qt.binding(() => sharedStorage.enabled)
+                            } else {
+                                sharedStorage.stop()
+                            }
+                        }
+                    }
+                }
+
+                Maui.TextField
+                {
+                    Layout.fillWidth: true
+                    readOnly: true
+                    selectByMouse: true
+                    text: sharedStorage.deviceId
+                    placeholderText: i18n("Device identity unavailable")
+                    Accessible.name: i18n("This device’s ID")
+                    onActiveFocusChanged: if (activeFocus) selectAll()
+                }
+
+                Button
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Copy Device ID")
+                    enabled: sharedStorage.deviceId.length > 0
+                    onClicked: Maui.Handy.copyToClipboard({"text": sharedStorage.deviceId}, false)
+                }
+            }
+
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+
+                Maui.FlexSectionItem
+                {
+                    id: authorizationHeader
+                    label1.text: i18n("Authorize a Device")
+                    label2.text: i18n("Verify the ID on the other device before authorizing it.")
+                    label2.wrapMode: Text.Wrap
+                }
+
+                Maui.TextField
+                {
+                    id: deviceName
+                    Layout.fillWidth: true
+                    placeholderText: i18n("Device name")
+                }
+
+                Maui.TextField
+                {
+                    id: peerId
+                    Layout.fillWidth: true
+                    placeholderText: i18n("Other device’s ID")
+                    ToolTip.text: authorizationHeader.label2.text
+                    ToolTip.visible: hovered || activeFocus
+                    Accessible.description: ToolTip.text
+                }
+
+                Button
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Authorize")
+                    enabled: deviceName.text.trim().length > 0 && peerId.text.trim().length > 0
+                    onClicked: {
+                        const id = peerId.text.trim()
+                        const ok = sharedStorage.authorize(id, deviceName.text.trim())
+                        sharing.result(ok, i18n("Check the device ID and make sure it is not already authorized."))
+                        if (ok) {
+                            sharing.deviceId = id
+                            deviceName.clear()
+                            peerId.clear()
+                        }
+                    }
+                }
+            }
+
+            Maui.SectionGroup
+            {
+                title: i18n("Authorized Devices")
+                visible: sharedStorage.devices.length > 0
+
+                Repeater
+                {
+                    model: sharedStorage.devices
+                    Maui.ListBrowserDelegate
+                    {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        iconSource: "computer"
+                        label1.text: modelData.name
+                        label1.textFormat: Text.PlainText
+                        label2.text: modelData.id
+                        isCurrentItem: sharing.deviceId === modelData.id
+                        onClicked: sharing.deviceId = modelData.id
+                    }
+                }
+            }
+
+            Maui.SectionGroup
+            {
+                title: i18n("Shared Folders")
+                visible: !!sharing.device
+
+                Repeater
+                {
+                    model: sharing.device ? Object.keys(sharing.device.folders) : []
+                    Maui.FlexSectionItem
+                    {
+                        id: parentGrant
+                        required property string modelData
+                        readonly property var grant: sharing.device ? sharing.device.folders[modelData] : null
+                        label1.text: modelData
+                        label1.textFormat: Text.PlainText
+                        label2.text: grant ? grant.path : ""
+                        label2.textFormat: Text.PlainText
+                        Switch
+                        {
+                            text: i18n("Write")
+                            ToolTip.text: i18n("Changing permissions disconnects this device. Write access allows creating, renaming and deleting files.")
+                            ToolTip.visible: hovered || visualFocus
+                            Accessible.description: ToolTip.text
+                            checked: !!parentGrant.grant && parentGrant.grant.writable
+                            onToggled: sharing.result(sharedStorage.shareFolder(sharing.deviceId, parentGrant.modelData,
+                                sharedFiles.folderUrl(parentGrant.grant.path), checked), i18n("Could not change permissions."))
+                        }
+                        ToolButton
+                        {
+                            icon.name: "list-remove"
+                            text: i18n("Stop Sharing")
+                            display: ToolButton.IconOnly
+                            onClicked: sharing.result(sharedStorage.unshareFolder(sharing.deviceId, parentGrant.modelData),
+                                                      i18n("Could not stop sharing the folder."))
+                        }
+                    }
+                }
+
+                Maui.TextField
+                {
+                    id: folderName
+                    Layout.fillWidth: true
+                    placeholderText: i18n("Name to show on the other device")
+                }
+
+                Button
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Choose a Folder to Share")
+                    enabled: !!sharing.device && folderName.text.trim().length > 0
+                             && !Object.keys(sharing.device.folders).includes(folderName.text.trim())
+                    onClicked: folderPicker.createObject(sharing, {peer: sharing.deviceId, aliasName: folderName.text.trim()}).open()
+                }
+
+                Button
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Revoke Device Access")
+                    onClicked: {
+                        const ok = sharedStorage.revoke(sharing.deviceId)
+                        sharing.result(ok, i18n("Could not revoke access."))
+                        if (ok)
+                            sharing.deviceId = ""
+                    }
+                }
+            }
+
+            Label
+            {
+                Layout.fillWidth: true
+                visible: text.length > 0
+                text: sharing.feedback
+                wrapMode: Text.Wrap
+            }
+
+            Component
+            {
+                id: folderPicker
+                FB.FileDialog
+                {
+                    required property string peer
+                    required property string aliasName
+                    singleSelection: true
+                    onUrlsSelected: urls => {
+                        const ok = urls.length === 1 && sharedStorage.shareFolder(peer, aliasName, urls[0], false)
+                        sharing.result(ok, i18n("Choose a local folder that can be shared."))
+                        if (ok)
+                            folderName.clear()
+                    }
+                    onClosed: destroy()
+                }
+            }
+        }
+    }
+
+    Component
+    {
         id: _networkCredentialsPageComponent
 
         Maui.SettingsPage
         {
             title: i18n("Network credentials")
 
-            Maui.SectionGroup
+            Maui.SectionItem
             {
-                title: i18n("Secure storage")
+                label1.text: i18n("Secret Service")
+                label2.text: Index.NetworkPasswordManager.available
+                              ? i18n("Passwords are stored in the system Secret Service.")
+                              : i18n("No system Secret Service is available; passwords cannot be stored.")
+                label2.wrapMode: Text.Wrap
+            }
+
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
 
                 Maui.FlexSectionItem
                 {
-                    label1.text: i18n("Secret Service")
-                    label2.text: Index.NetworkPasswordManager.available
-                                  ? i18n("Passwords are stored in the system Secret Service.")
-                                  : i18n("No system Secret Service is available; passwords cannot be stored.")
+                    label1.text: i18n("Saved servers")
+                    label2.text: i18n("Manage stored server credentials.")
                     label2.wrapMode: Text.Wrap
                 }
-            }
-
-            Maui.SectionGroup
-            {
-                title: i18n("Saved servers")
 
                 Repeater
                 {

@@ -435,8 +435,51 @@ msgstr ""
 msgid "Navigation"
 msgstr ""
 
-#: src/widgets/views/SettingsDialog.qml:484
-#: src/widgets/views/SettingsDialog.qml:546
+#: src/widgets/views/SettingsDialog.qml:486 src/widgets/views/SettingsDialog.qml:589 src/widgets/views/SettingsDialog.qml:601 src/main.qml:1140
+msgid "Storage Sharing"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:487
+msgid "Share storage between devices with Fling™."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:606
+msgid "Share on the Local Network"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:608
+msgid "Sharing stops when Index exits."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:638
+msgid "Copy Device ID"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:646
+msgid "Authorize a Device"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:647
+msgid "Verify the ID on the other device before authorizing it."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:653
+msgid "Device name"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:660
+msgid "Other device’s ID"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:666
+msgid "Authorize"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:497
+msgid "Network Credentials"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:802
 msgid "Network credentials"
 msgstr ""
 
@@ -655,6 +698,10 @@ msgstr ""
 msgid "Saved servers"
 msgstr ""
 
+#: src/widgets/views/SettingsDialog.qml:837
+msgid "Manage stored server credentials."
+msgstr ""
+
 #: src/main.qml:1281 src/main.qml:1474
 msgid "Search"
 msgstr ""
@@ -717,7 +764,29 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/widgets/views/HomeView.qml:48
+#: src/main.qml:1703
+msgid "Receive with Fling"
+msgstr ""
+
+#: src/main.qml:1206
+msgid "Connected"
+msgstr ""
+
+#: src/main.qml:1008 src/main.qml:1207
+msgid "Connecting…"
+msgstr ""
+
+#: src/main.qml:1208
+msgid "Available"
+msgstr ""
+
+#: src/main.qml:1208
+msgid "Offline"
+msgstr ""
+
+#: src/widgets/views/HomeView.qml:53
+#: src/widgets/views/FileMenu.qml:87
+#: src/widgets/views/BrowserView.qml:99
 msgid "Share"
 msgstr ""
 

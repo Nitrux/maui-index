@@ -96,6 +96,14 @@ Maui.Page
 
         Action
         {
+            text: i18n("Share")
+            icon.name: "document-share"
+            enabled: _selectionBar.count > 0
+            onTriggered: root.shareFiles(_selectionBar.uris)
+        }
+
+        Action
+        {
             text: i18n("Compress")
             icon.name: "utilities-file-archiver"
             onTriggered:

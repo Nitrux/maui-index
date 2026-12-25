@@ -13,6 +13,7 @@ import org.mauikit.controls as Maui
 
 import org.mauikit.filebrowsing as FB
 import org.mauikit.archiver as Arc
+import org.mauikit.share as Share
 import org.maui.index as Index
 
 import "widgets"
@@ -72,6 +73,14 @@ Maui.ApplicationWindow
             if (shaders[i].fileName === appSettings.terminalShaderFile)
                 return shaders[i].url
         return ""
+    }
+
+    Share.ShareSheet
+    {
+        id: _shareSheet
+        storageSession: sharedStorage
+        openFolder: folder => root.openTab(folder.toString())
+        uploadFile: (device, folder, url) => sharedFiles.upload(device, folder, "", url)
     }
 
     FB.FileOperationDialog
@@ -814,6 +823,327 @@ Maui.ApplicationWindow
     //     }
     // }
 
+    Component
+    {
+        id: _sharedDeviceComponent
+
+        ColumnLayout
+        {
+            id: remoteView
+            required property string peer
+            readonly property var device: sharedStorage.devices.find(entry => entry.id === peer)
+            readonly property bool connected: !!device && device.connected
+            readonly property bool busy: request !== 0 || sharedFiles.busy
+            property bool connecting: false
+            property string folder: ""
+            property string directory: ""
+            property bool writable: false
+            property var entries: []
+            property int request: 0
+            property bool listing: false
+            property int page: 0
+            property string feedback: ""
+            readonly property string location: [device ? device.name : "", folder, directory].filter(Boolean).join(" / ")
+
+            function connectPeer(address, port) {
+                feedback = ""
+                connecting = sharedStorage.connectDevice(peer, address, port)
+                if (!connecting)
+                    feedback = i18n("Could not connect. Check the address, port and device authorization.")
+            }
+
+            function queue(id, isListing) {
+                request = id
+                listing = isListing
+                feedback = id ? "" : i18n("The device is busy or disconnected.")
+            }
+
+            function refresh() {
+                entries = []
+                page = 0
+                queue(sharedStorage.list(peer, folder, directory, page), true)
+            }
+
+            function child(name) {
+                return directory ? directory + "/" + name : name
+            }
+
+            function up() {
+                if (busy)
+                    return
+                if (directory)
+                    directory = directory.split("/").slice(0, -1).join("/")
+                else {
+                    folder = ""
+                    writable = false
+                }
+                refresh()
+            }
+
+            function fetch(entry, destination) {
+                feedback = sharedFiles.fetch(peer, folder, child(entry.name), entry.size, destination)
+                        ? "" : i18n("Cannot save this file. Check the destination and existing files.")
+            }
+
+            Component.onCompleted: {
+                if (connected && !request)
+                    refresh()
+                else if (!connected && device && device.discovered)
+                    connectPeer("", 0)
+            }
+
+            onConnectedChanged: {
+                connecting = false
+                if (connected) {
+                    refresh()
+                } else {
+                    entries = []
+                    folder = ""
+                    directory = ""
+                    writable = false
+                }
+            }
+
+            Connections
+            {
+                target: sharedStorage
+                function onDevicesChanged() {
+                    if (_stackView.currentItem === remoteView && (!sharedStorage.enabled
+                        || !sharedStorage.devices.some(entry => entry.id === remoteView.peer)))
+                        _stackView.pop()
+                }
+                function onConnectionFailed(id) {
+                    if (id === remoteView.peer) {
+                        remoteView.connecting = false
+                        remoteView.feedback = i18n("Connection failed. Verify both device IDs and network settings.")
+                    }
+                }
+                function onRequestFinished(id, result) {
+                    if (id !== remoteView.request)
+                        return
+                    remoteView.request = 0
+                    if (result.error) {
+                        remoteView.feedback = i18n("The remote operation failed. Check access and file names.")
+                    } else if (!remoteView.listing) {
+                        remoteView.refresh()
+                    } else {
+                        remoteView.entries = remoteView.entries.concat(Array.from(result.items))
+                        if (result.more)
+                            remoteView.queue(sharedStorage.list(remoteView.peer, remoteView.folder,
+                                                               remoteView.directory, ++remoteView.page), true)
+                    }
+                }
+            }
+
+            RowLayout
+            {
+                Layout.fillWidth: true
+                visible: !remoteView.connected
+                Maui.TextField
+                {
+                    id: address
+                    Layout.fillWidth: true
+                    placeholderText: i18n("IP address")
+                }
+                Maui.TextField
+                {
+                    id: portField
+                    Layout.preferredWidth: implicitWidth
+                    placeholderText: i18n("TCP port")
+                    validator: IntValidator { bottom: 1; top: 65535 }
+                }
+                ToolButton
+                {
+                    icon.name: "network-connect"
+                    text: i18n("Connect")
+                    display: ToolButton.IconOnly
+                    enabled: !remoteView.connecting && (address.text.trim() ? portField.acceptableInput && portField.text.length > 0
+                                                           : !!remoteView.device && remoteView.device.discovered)
+                    onClicked: remoteView.connectPeer(address.text.trim(), Number(portField.text))
+                }
+            }
+
+            RowLayout
+            {
+                Layout.fillWidth: true
+                visible: remoteView.connected
+                ToolButton
+                {
+                    text: i18n("Refresh")
+                    icon.name: "view-refresh"
+                    display: ToolButton.IconOnly
+                    enabled: !remoteView.busy
+                    onClicked: remoteView.refresh()
+                }
+                ToolButton
+                {
+                    text: i18n("New Folder")
+                    icon.name: "folder-new"
+                    display: ToolButton.IconOnly
+                    visible: remoteView.writable
+                    enabled: !remoteView.busy
+                    onClicked: nameDialog.createObject(remoteView, {original: ""}).open()
+                }
+                ToolButton
+                {
+                    text: i18n("Upload File")
+                    icon.name: "go-up"
+                    display: ToolButton.IconOnly
+                    visible: remoteView.writable
+                    enabled: !remoteView.busy
+                    onClicked: picker.createObject(remoteView, {entry: null}).open()
+                }
+                BusyIndicator { running: remoteView.busy; visible: running }
+                Item { Layout.fillWidth: true }
+                ToolButton
+                {
+                    text: i18n("Disconnect")
+                    icon.name: "network-disconnect"
+                    display: ToolButton.IconOnly
+                    onClicked: sharedStorage.disconnectDevice(remoteView.peer)
+                }
+            }
+
+            Label
+            {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: remoteView.feedback || (remoteView.connecting ? i18n("Connecting…")
+                    : !remoteView.connected ? i18n("Enable storage sharing on both devices or enter the remote IP address and port.")
+                    : !remoteView.busy && !remoteView.entries.length ? (remoteView.folder ? i18n("Empty folder") : i18n("No shared folders")) : "")
+                visible: text.length > 0
+            }
+
+            Maui.ListBrowser
+            {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                model: remoteView.entries
+                delegate: Maui.ListBrowserDelegate
+                {
+                    id: remoteItem
+                    required property var modelData
+                    width: ListView.view.width
+                    enabled: !remoteView.busy
+                    iconSource: modelData.directory ? "folder" : "text-x-generic"
+                    label1.text: modelData.name
+                    label1.textFormat: Text.PlainText
+                    label2.text: !remoteView.folder ? (modelData.writable ? i18n("Read and write") : i18n("Read only"))
+                                                   : modelData.directory ? "" : Qt.locale().formattedDataSize(modelData.size)
+                    onClicked: {
+                        if (!remoteView.folder) {
+                            remoteView.writable = modelData.writable === true
+                            remoteView.folder = modelData.name
+                        } else if (modelData.directory) {
+                            remoteView.directory = remoteView.child(modelData.name)
+                        } else {
+                            remoteView.fetch(modelData, "")
+                            return
+                        }
+                        remoteView.refresh()
+                    }
+                    ToolButton
+                    {
+                        text: i18n("Download")
+                        icon.name: "download"
+                        display: ToolButton.IconOnly
+                        visible: !remoteItem.modelData.directory
+                        onClicked: picker.createObject(remoteView, {entry: remoteItem.modelData}).open()
+                    }
+                    ToolButton
+                    {
+                        text: i18n("Rename")
+                        icon.name: "edit-rename"
+                        display: ToolButton.IconOnly
+                        visible: remoteView.writable
+                        onClicked: nameDialog.createObject(remoteView, {original: remoteItem.modelData.name}).open()
+                    }
+                    ToolButton
+                    {
+                        text: i18n("Delete")
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        visible: remoteView.writable
+                        onClicked: deletion.createObject(remoteView, {name: remoteItem.modelData.name}).open()
+                    }
+                }
+            }
+
+            Component
+            {
+                id: picker
+                FB.FileDialog
+                {
+                    required property var entry
+                    singleSelection: true
+                    onUrlsSelected: urls => {
+                        if (entry)
+                            remoteView.fetch(entry, urls[0])
+                        else if (!sharedFiles.upload(remoteView.peer, remoteView.folder, remoteView.directory, urls[0]))
+                            remoteView.feedback = i18n("Choose a local file to upload.")
+                    }
+                    onClosed: destroy()
+                }
+            }
+
+            Component
+            {
+                id: nameDialog
+                Maui.InputDialog
+                {
+                    required property string original
+                    title: original ? i18n("Rename") : i18n("New Folder")
+                    textEntry.text: original
+                    onFinished: value => {
+                        if (!value || value.includes("/") || value === "." || value === "..") {
+                            remoteView.feedback = i18n("Enter a valid name.")
+                            return
+                        }
+                        const path = remoteView.child(value)
+                        remoteView.queue(original ? sharedStorage.rename(remoteView.peer, remoteView.folder, remoteView.child(original), path)
+                                                  : sharedStorage.makeDirectory(remoteView.peer, remoteView.folder, path), false)
+                    }
+                    onClosed: destroy()
+                }
+            }
+
+            Component
+            {
+                id: deletion
+                Maui.InfoDialog
+                {
+                    required property string name
+                    title: i18n("Delete Remote Item")
+                    message: i18n("Permanently delete %1 from the other device?", name)
+                    template.label2.textFormat: Text.PlainText
+                    standardButtons: Dialog.Yes | Dialog.No
+                    onAccepted: {
+                        remoteView.queue(sharedStorage.remove(remoteView.peer, remoteView.folder, remoteView.child(name)), false)
+                        close()
+                    }
+                    onRejected: close()
+                    onClosed: destroy()
+                }
+            }
+        }
+    }
+
+    Connections
+    {
+        target: sharedFiles
+        function onCompleted(device, file, preview) {
+            if (preview)
+                root.openPreview(file.toString())
+            else if (file.toString())
+                root.notify("download", i18n("Download Complete"), file.toString())
+            else if (_stackView.remote && _stackView.currentItem.peer === device)
+                _stackView.currentItem.refresh()
+        }
+        function onFailed(device) {
+            root.notify("dialog-error", i18n("Storage Sharing"), i18n("The file transfer did not complete."))
+        }
+    }
+
     Maui.SideBarView
     {
         id: _sideBarView
@@ -840,7 +1170,76 @@ Maui.ApplicationWindow
                 focus: false
                 focusPolicy: Qt.NoFocus
                 anchors.fill: parent
+                anchors.bottomMargin: sharedSection.height
                 anchors.rightMargin: 0
+            }
+
+            ColumnLayout
+            {
+                id: sharedSection
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                visible: sharedStorage.enabled && sharedStorage.devices.length > 0
+                height: visible ? Math.min(implicitHeight, parent.height / 2) : 0
+                spacing: Maui.Style.space.small
+
+                Label
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Shared Devices")
+                    font.bold: true
+                }
+
+                Maui.ListBrowser
+                {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    Layout.preferredHeight: contentHeight
+                    model: sharedStorage.devices
+
+                    delegate: Maui.ListBrowserDelegate
+                    {
+                        required property var modelData
+                        width: ListView.view.width
+                        iconSource: "computer"
+                        label1.text: modelData.name
+                        label1.textFormat: Text.PlainText
+                        id: sharedDevice
+                        readonly property string statusText: modelData.connected ? i18n("Connected")
+                            : modelData.connecting ? i18n("Connecting…")
+                            : modelData.discovered ? i18n("Available") : i18n("Offline")
+                        Accessible.description: statusText
+                        tooltipText: statusText
+
+                        Item
+                        {
+                            implicitWidth: Maui.Style.iconSize
+                            implicitHeight: implicitWidth
+
+                            Rectangle
+                            {
+                                anchors.centerIn: parent
+                                width: Maui.Style.iconSizes.small
+                                height: width
+                                radius: width / 2
+                                color: sharedDevice.modelData.connected ? Maui.Theme.positiveTextColor
+                                    : sharedDevice.modelData.connecting ? Maui.Theme.neutralTextColor
+                                    : sharedDevice.modelData.discovered ? Maui.Theme.linkColor
+                                    : sharedDevice.palette.disabled.text
+                            }
+                        }
+
+                        onClicked: {
+                            if (_stackView.depth > 1)
+                                _stackView.replace(_sharedDeviceComponent, {peer: modelData.id})
+                            else
+                                _stackView.push(_sharedDeviceComponent, {peer: modelData.id})
+                            if (_sideBarView.sideBar.collapsed)
+                                _sideBarView.sideBar.close()
+                        }
+                    }
+                }
             }
         }
 
@@ -1008,7 +1407,12 @@ Maui.ApplicationWindow
                     {
                         icon.name: "go-previous"
                         display: ToolButton.IconOnly
-                        onClicked: _stackView.pop()
+                        onClicked: {
+                            if (_stackView.remote && _stackView.currentItem.folder)
+                                _stackView.currentItem.up()
+                            else
+                                _stackView.pop()
+                        }
                     }
                 },
 
@@ -1299,6 +1703,13 @@ Maui.ApplicationWindow
 
                         MenuItem
                         {
+                            text: i18n("Receive with Fling")
+                            icon.name: "download"
+                            onTriggered: _shareSheet.receiveDirect()
+                        }
+
+                        MenuItem
+                        {
                             text: i18n("Shortcuts")
                             icon.name: "configure-shortcuts"
                             onTriggered:
@@ -1389,7 +1800,8 @@ Maui.ApplicationWindow
                 Layout.maximumWidth: _stackView.depth > 1 ? 500 : -1
                 Layout.alignment: Qt.AlignCenter
 
-                sourceComponent: (_stackView.depth > 1 || !root.currentBrowser) ? _overviewSearchComponent
+                sourceComponent: _stackView.remote ? _remotePathComponent
+                                 : (_stackView.depth > 1 || !root.currentBrowser) ? _overviewSearchComponent
                                  : root.currentBrowser.settings.searchBarVisible ? _toolbarSearchComponent : _pathBarComponent
                 onLoaded:
                 {
@@ -1513,6 +1925,17 @@ Maui.ApplicationWindow
 
             Component
             {
+                id: _remotePathComponent
+                Label
+                {
+                    text: _stackView.remote ? _stackView.currentItem.location : ""
+                    textFormat: Text.PlainText
+                    elide: Text.ElideMiddle
+                }
+            }
+
+            Component
+            {
                 id: _overviewSearchComponent
 
                 Maui.SearchField
@@ -1531,6 +1954,7 @@ Maui.ApplicationWindow
             StackView
             {
                 id: _stackView
+                readonly property bool remote: depth > 1 && currentItem !== _homeViewComponent && !!currentItem
                 anchors.fill: parent
                 clip: false
                 Keys.enabled: true
@@ -1848,7 +2272,12 @@ Maui.ApplicationWindow
             return
         }
 
-        Maui.Platform.shareFiles(urls)
+        const files = []
+        for (const url of urls) {
+            const path = String(url)
+            files.push(path.startsWith("/") ? sharedFiles.folderUrl(path) : url)
+        }
+        _shareSheet.shareFiles(files)
     }
 
     function openPreview(url)

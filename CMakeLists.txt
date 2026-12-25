@@ -68,11 +68,16 @@ set(QT_NO_PRIVATE_MODULE_WARNING ON CACHE BOOL
     "MauiKit uses Qt's private WaylandClient API" FORCE)
 find_package(MauiKit4 ${REQUIRED_MAUIKIT_VERSION} REQUIRED COMPONENTS FileBrowsing Archiver Documents Terminal TextEditor)
 find_package(MauiKitAccounts4 ${REQUIRED_MAUIKIT_VERSION} REQUIRED)
+find_package(MauiKitShare4 ${REQUIRED_MAUIKIT_VERSION} CONFIG REQUIRED)
+if(NOT TARGET MauiKit::ShareStorage)
+    message(FATAL_ERROR "Index requires MauiKit Share built with BUILD_SHARE_STORAGE=ON")
+endif()
 
 ecm_find_qmlmodule(org.mauikit.terminal)
 
 ecm_find_qmlmodule(org.mauikit.controls)
 ecm_find_qmlmodule(org.mauikit.filebrowsing)
+ecm_find_qmlmodule(org.mauikit.share)
 
 if(ECM_SOURCE_UNDER_VERSION_CONTROL)
     execute_process(
