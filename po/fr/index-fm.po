@@ -1702,6 +1702,42 @@ msgstr "Aucun"
 #~ msgid "Find Tab"
 #~ msgstr "Trouver un onglet"
 
+#: ../mauikit-src/src/controls.6/FontPicker.qml:102
+msgid "Family"
+msgstr "Famille"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:103
+msgid "Pick the font family."
+msgstr "Choisissez la famille de polices."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:126
+msgid "Style"
+msgstr "Style"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:127
+msgid "Font style."
+msgstr "Style de la police."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:147
+msgid "Font size from recommended values."
+msgstr "Choisissez une taille de police parmi les valeurs recommandées."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:166
+msgid "Monospaced Fonts"
+msgstr "Polices à chasse fixe"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:167
+msgid "Display only monospaced fonts."
+msgstr "Afficher uniquement les polices à chasse fixe."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:179
+msgid "Test the font."
+msgstr "Essayez la police."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:186
+msgid "The Quick Brown Fox Jumps Over The Lazy Dog"
+msgstr "Portez ce vieux whisky au juge blond qui fume."
+
 #~ msgid "Users"
 #~ msgstr "Utilisateurs"
 
