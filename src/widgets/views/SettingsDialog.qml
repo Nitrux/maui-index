@@ -10,7 +10,12 @@ Maui.SettingsDialog
 {
     id: control
 
-    onOpened: inx.refreshTerminalShaders()
+    property bool showSafeFolder: false
+    onOpened: {
+        inx.refreshTerminalShaders()
+        if (showSafeFolder)
+            control.addPage(safePage)
+    }
 
     function cleanNetworkAddress(address)
     {
@@ -483,6 +488,17 @@ Maui.SettingsDialog
 
         Maui.FlexSectionItem
         {
+            label1.text: i18n("Safe Folder")
+            label2.text: i18n("Manage automatic locking and your passphrase.")
+            ToolButton
+            {
+                icon.name: "go-next"
+                onClicked: control.addPage(safePage)
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
             label1.text: i18n("Storage Sharing")
             label2.text: i18n("Share storage between devices with Fling™.")
             ToolButton
@@ -575,6 +591,112 @@ Maui.SettingsDialog
                     return 0
                 }
                 onActivated: (index) => appSettings.terminalShaderFile = inx.terminalShaders[index].fileName
+            }
+        }
+    }
+
+    Component
+    {
+        id: safePage
+        Maui.SettingsPage
+        {
+            title: i18n("Safe Folder")
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Lock after inactivity")
+                    label2.text: i18n("Time since your last interaction with Index.")
+                    label1.wrapMode: Text.Wrap
+                    label2.wrapMode: Text.Wrap
+                    ComboBox
+                    {
+                        implicitContentWidthPolicy: ComboBox.WidestText
+                        implicitWidth: implicitContentWidth + leftPadding + rightPadding + implicitIndicatorWidth + spacing
+                        readonly property var minutes: [0, 1, 5, 15, 30, 60]
+                        model: [i18n("Never"), i18n("1 minute"), i18n("5 minutes"), i18n("15 minutes"), i18n("30 minutes"), i18n("1 hour")]
+                        currentIndex: minutes.indexOf(Number(safeFolder.preferences.idle))
+                        onActivated: index => safeFolder.setPreference("idle", minutes[index])
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Lock when Index closes")
+                    label2.text: i18n("Lock the folder when you close the last window.")
+                    label2.wrapMode: Text.Wrap
+                    Switch
+                    {
+                        checked: safeFolder.preferences.close
+                        onToggled: safeFolder.setPreference("close", checked)
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Lock when the session locks")
+                    label2.text: i18n("Require the passphrase again after unlocking the screen.")
+                    label2.wrapMode: Text.Wrap
+                    Switch
+                    {
+                        checked: safeFolder.preferences.session
+                        onToggled: safeFolder.setPreference("session", checked)
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Lock before suspend")
+                    label2.text: i18n("Try to lock the folder before the computer goes to sleep.")
+                    label2.wrapMode: Text.Wrap
+                    Switch
+                    {
+                        checked: safeFolder.preferences.sleep
+                        onToggled: safeFolder.setPreference("sleep", checked)
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Change Passphrase")
+                    label2.text: i18n("Enter your current passphrase to set a new one.")
+                    label2.wrapMode: Text.Wrap
+                    Button
+                    {
+                        text: i18n("Change")
+                        enabled: safeFolder.initialized && !safeFolder.busy && !safeFolder.locking
+                        onClicked: safeAuth.createObject(root, {changing: true}).open()
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Reset Safe Folder")
+                    label2.text: i18n("Permanently delete all contents and start over without the current passphrase.")
+                    label2.wrapMode: Text.Wrap
+                    Button
+                    {
+                        text: i18n("Reset")
+                        enabled: safeFolder.initialized && !safeFolder.busy && !safeFolder.locking
+                        onClicked: resetConfirmation.open()
+
+                        Maui.InfoDialog
+                        {
+                            id: resetConfirmation
+                            title: i18n("Reset Safe Folder?")
+                            template.iconSource: "dialog-warning"
+                            message: i18n("All files and folders stored in Safe Folder will be permanently deleted. This action cannot be undone.")
+                            standardButtons: Dialog.Discard | Dialog.Cancel
+                            Component.onCompleted: standardButton(Dialog.Discard).text = i18n("Reset")
+                            onDiscarded: {
+                                close()
+                                safeFolder.reset()
+                            }
+                        }
+                    }
+                }
             }
         }
     }

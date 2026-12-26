@@ -11,5 +11,5 @@ Poppler.PDFViewer
     showSearchControls: false
     footBar.visible: false
 
-    path : currentUrl
+    path : contentUrl
 }

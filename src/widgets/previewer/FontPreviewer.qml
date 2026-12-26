@@ -14,7 +14,7 @@ Maui.Page
     FontLoader
     {
         id: _font
-        source: currentUrl
+        source: contentUrl
     }
 
     readonly property string abc : "a b c d e f g h i j k l m n o p q r s t u v w x y z"
@@ -24,7 +24,7 @@ Maui.Page
     readonly property string paragraph : "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur faucibus, arcu quis interdum congue, ligula nisl facilisis felis, id faucibus urna lacus at ipsum. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Suspendisse nec enim augue. Nullam in convallis odio, quis commodo lectus. Nulla id facilisis nulla. Mauris cursus pulvinar mi in facilisis. Phasellus id venenatis nibh. Etiam eget dignissim nulla."
 
     background: null
-    footBar.visible: true
+    footBar.visible: !safeFolder.contains(currentUrl)
     footBar.background:  null
     footBar.rightContent: Button
     {

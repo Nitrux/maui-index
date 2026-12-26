@@ -25,7 +25,41 @@ Maui.SplitViewItem
     readonly property alias settings : _browser.settings
     readonly property alias title : _browser.title
     readonly property alias emptyTrashAction : _emptyTrashAction
-    readonly property bool supportsTerminal: control.currentPath.startsWith("file://")
+    readonly property bool protectedLocation: safeFolder.contains(currentPath)
+    Connections
+    {
+        target: safeFolder
+        function onContentsChanged() {
+            if (control.protectedLocation && _browser.currentFMList)
+                _browser.currentFMList.refresh()
+        }
+        function onSourcesRemoved(urls, destination) {
+            const list = _browser.currentFMList
+            if (!list)
+                return
+            if (!_browser.isSearchView && String(control.currentPath).replace(/\/$/, "") === String(destination).replace(/\/$/, "")) {
+                list.refresh()
+                return
+            }
+            for (const url of urls) {
+                const index = list.indexOfFile(url)
+                if (index >= 0 && !FB.FM.fileExists(url))
+                    list.remove(index)
+            }
+        }
+        function onPrepareLock() {
+            if (control.protectedLocation) {
+                if (_browser.isSearchView)
+                    _browser.cancelSearch()
+                itemMenu.close()
+                _browser.openFolder(FB.FM.homePath())
+            }
+            if (_browser.currentFMList)
+                _browser.currentFMList.forgetLocation(safeFolder.mountPath)
+        }
+    }
+
+    readonly property bool supportsTerminal: !protectedLocation && control.currentPath.startsWith("file://")
     readonly property bool isNetworkView: String(control.currentPath).startsWith("remote:")
     readonly property bool isRemoteConnection: ["smb", "sftp", "ftp", "ftps", "dav", "davs", "fish"].indexOf(String(control.currentPath).split(":")[0]) >= 0
     readonly property bool remoteLoading: control.isRemoteConnection
@@ -163,6 +197,7 @@ Maui.SplitViewItem
         {
             visible: supportsTerminal && !Maui.Handy.isMobile
             enabled: supportsTerminal && !Maui.Handy.isMobile
+            height: visible ? implicitHeight : -_emptyAreaMenu.spacing
             text: i18n("Open Terminal Here")
             icon.name: "dialog-scripts"
             onTriggered: inx.openTerminal(_browser.currentPath, appSettings.terminalExecutable)
@@ -304,7 +339,7 @@ Maui.SplitViewItem
                             }
 
             selectionMode: root.selectionMode
-            deleteToTrash: appSettings.deleteToTrash
+            deleteToTrash: !control.protectedLocation && appSettings.deleteToTrash
             onSelectionModeChanged:
             {
                 root.selectionMode = selectionMode
@@ -312,7 +347,7 @@ Maui.SplitViewItem
             } // rebind this property in case filebrowser breaks it
 
             settings.showHiddenFiles: appSettings.showHiddenFiles
-            settings.showThumbnails: appSettings.showThumbnails
+            settings.showThumbnails: !control.protectedLocation && appSettings.showThumbnails
             settings.foldersFirst: sortSettings.foldersFirst
             settings.group: sortSettings.group
 
@@ -321,13 +356,27 @@ Maui.SplitViewItem
 
             audioFallbackImageSource: (settings.viewType === FB.FMList.LIST_VIEW || settings.viewType === FB.FMList.MILLER_VIEW) ? "qrc:/assets/cover_32x32.svg" : "qrc:/assets/cover_64x64.svg"
 
+            moveHandler: (urls, destination) => {
+                const inside = safeFolder.contains(destination)
+                if (!Array.from(urls).some(url => safeFolder.contains(url) !== inside))
+                    return false
+                const sources = Array.from(urls)
+                root.accessSafeFolder(() => safeFolder.transfer(sources, destination))
+                return true
+            }
+            fileOpenHandler: path => {
+                if (safeFolder.contains(path))
+                    root.openPreview(path)
+                else
+                    FB.FM.openUrl(path)
+            }
             onFileRequested: (path) => openPreview(path)
 
             Index.FolderConfig
             {
                 id:  _dirConf
                 path: control.currentPath
-                enabled: appSettings.dirConf
+                enabled: !control.protectedLocation && appSettings.dirConf
                 fallbackSortKey: sortSettings.sortBy
                 fallbackViewType: appSettings.viewType
             }
@@ -737,7 +786,7 @@ Maui.SplitViewItem
 
     Component.onCompleted:
     {
-        _browser.millerPreviewComponent = _millerPreviewComponent
+        _browser.millerPreviewComponent = Qt.binding(() => control.protectedLocation ? null : _millerPreviewComponent)
 
         //set these values in here to avoid global binding them, so each view can have different sorting settings
         settings.foldersFirst = sortSettings.foldersFirst
@@ -750,7 +799,7 @@ Maui.SplitViewItem
 
     function syncTerminal(path)
     {
-        if (terminalLoader.item && appSettings.syncTerminal && FB.FM.fileExists(path))
+        if (!safeFolder.contains(path) && terminalLoader.item && appSettings.syncTerminal && FB.FM.fileExists(path))
             terminalLoader.item.session.changeDir(path.replace("file://", ""))
     }
 

@@ -2,6 +2,8 @@
 // Copyright 2018-2023 Nitrux Latinoamericana S.C.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include <index-safefolder.h>
+#include <MauiKit4/SafeStorage/moduleinfo.h>
 #include <QCommandLineParser>
 #include <QDate>
 #include <QIcon>
@@ -9,6 +11,7 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QSurfaceFormat>
+#include <QScopeGuard>
 #include <QUrl>
 
 #include <MauiKit4/Core/mauiapp.h>
@@ -16,7 +19,10 @@
 #include <MauiKit4/Archiver/moduleinfo.h>
 #include <MauiKit4/Documents/moduleinfo.h>
 #include <MauiKit4/FileBrowsing/moduleinfo.h>
+#include <MauiKit4/FileBrowsing/fmstatic.h>
+#if __has_include(<MauiKit4/Share/moduleinfo.h>)
 #include <MauiKit4/Share/moduleinfo.h>
+#endif
 #include <MauiKit4/Terminal/moduleinfo.h>
 #include <MauiKit4/TextEditor/moduleinfo.h>
 
@@ -82,7 +88,10 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     addModule(MauiKitArchiver::aboutData(), MauiKitArchiver::buildVersion());
     addModule(MauiKitDocuments::aboutData(), MauiKitDocuments::buildVersion());
     addModule(MauiKitFileBrowsing::aboutData(), MauiKitFileBrowsing::buildVersion());
+#if __has_include(<MauiKit4/Share/moduleinfo.h>)
     addModule(MauiKitShare::aboutData(), MauiKitShare::buildVersion());
+#endif
+    addModule(MauiKitSafeStorage::aboutData(), MauiKitSafeStorage::buildVersion());
     addModule(MauiKitTerminal::aboutData(), MauiKitTerminal::buildVersion());
     addModule(MauiKitTextEditor::aboutData(), MauiKitTextEditor::buildVersion());
 
@@ -123,7 +132,14 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
 
     MauiKit::Share::StorageSession sharedStorage;
     SharedFiles sharedFiles(sharedStorage);
+    SafeFolderController safeFolder(safeFolderConfiguration());
+    FMStatic::setPrivateLocation(safeFolder.mountPath());
+    FMStatic::setPrivateHandler([&safeFolder](const QString &op, const QUrl &url, const QVariant &argument) {
+        return safeFolder.request(op, url, argument);
+    });
+    const auto unregisterFolder = qScopeGuard([] { FMStatic::setPrivateHandler({}); });
     QQmlApplicationEngine engine;
+    engine.rootContext()->setContextProperty("safeFolder", &safeFolder);
     engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
 
     engine.rootContext()->setContextProperty("inx", index.get());

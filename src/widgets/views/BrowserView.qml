@@ -29,6 +29,8 @@ Maui.Page
     footer: Maui.SelectionBar
     {
         id: _selectionBar
+        readonly property bool protectedSelection: count > 0 && Array.from(uris).some(url => safeFolder.contains(url))
+        dragEnabled: !protectedSelection
         anchors.horizontalCenter: parent.horizontalCenter
         width: Math.min(((parent ? parent.width : 0) - (Maui.Style.space.medium * 2)), implicitWidth)
 
@@ -64,7 +66,7 @@ Maui.Page
             Maui.Theme.inherit: true
             width: ListView.view.width
             height: Maui.Style.iconSizes.big + Maui.Style.space.big
-            imageSource: root.showThumbnails ? model.thumbnail : ""
+            imageSource: root.showThumbnails && !safeFolder.contains(model.path) ? model.thumbnail : ""
             iconSource: model.icon
             label1.text: model.label
             label2.text: model.path
@@ -98,13 +100,14 @@ Maui.Page
         {
             text: i18n("Share")
             icon.name: "document-share"
-            enabled: _selectionBar.count > 0
+            enabled: _selectionBar.count > 0 && !_selectionBar.protectedSelection
             onTriggered: root.shareFiles(_selectionBar.uris)
         }
 
         Action
         {
             text: i18n("Compress")
+            enabled: !_selectionBar.protectedSelection
             icon.name: "utilities-file-archiver"
             onTriggered:
             {
@@ -116,6 +119,7 @@ Maui.Page
         Action
         {
             text: i18n("Tags")
+            enabled: !_selectionBar.protectedSelection
             icon.name: "tag"
             onTriggered:
             {

@@ -48,6 +48,15 @@ Item
       * url : string
       */
     property url url
+    readonly property string safeRoot: safeFolder.mountPath.toString()
+    readonly property string trashLabel: i18nd("mauikitfilebrowsing", "Trash")
+    readonly property string safeLabel: i18n("Safe Folder")
+    readonly property string breadcrumbPath: {
+        const path = url.toString()
+        if (path === safeRoot || path.startsWith(safeRoot + "/"))
+            return "safe:/" + path.slice(safeRoot.length + 1)
+        return path
+    }
 
     /**
       * pathEntry : bool
@@ -95,7 +104,7 @@ Item
                 anchors.fill: parent
                 visible: pathEntry
                 enabled: visible
-                text: control.displayPath(control.url)
+                text: control.displayPath(control.breadcrumbPath)
                 inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
                 implicitWidth: 500
                 horizontalAlignment: Qt.AlignLeft
@@ -243,31 +252,34 @@ Item
                             list: Index.PathList
                             {
                                 id: _pathList
-                                path: control.url
+                                path: control.breadcrumbPath
                             }
                         }
 
                         delegate: PathBarDelegate
                         {
                             height: ListView.view.height
-                            text: model.label
+                            readonly property string location: model.path.startsWith("safe:/")
+                                ? control.safeRoot + model.path.slice(5).replace(/^\/$/, "") : model.path
+                            text: model.path === "trash:/" ? control.trashLabel
+                                : model.path === "safe:/" ? control.safeLabel : model.label
                             delegateIndex: index
                             tooltipText: control.displayPath(model.path)
                             width: Math.max(Maui.Style.iconSizes.medium * 2, implicitWidth)
 
                             onClicked:
                             {
-                                control.placeClicked(model.path)
+                                control.placeClicked(location)
                             }
 
                             onRightClicked:
                             {
-                                control.placeRightClicked(model.path)
+                                control.placeRightClicked(location)
                             }
 
                             onPressAndHold:
                             {
-                                control.placeRightClicked(model.path)
+                                control.placeRightClicked(location)
                             }
                         }
                     }
@@ -287,6 +299,10 @@ Item
     function displayPath(path)
     {
         const value = path ? path.toString() : ""
+        if (value.startsWith("trash:/"))
+            return control.trashLabel + decodeURIComponent(value.slice(6)).replace(/^\/+$/, "")
+        if (value.startsWith("safe:/"))
+            return control.safeLabel + decodeURIComponent(value.slice(5)).replace(/^\/$/, "")
         if(value.startsWith("file://"))
             return decodeURIComponent(value.replace(/^file:\/\//, ""))
 
@@ -296,6 +312,12 @@ Item
     function normalizePathInput(path)
     {
         const value = path ? path.toString().trim() : ""
+
+        if (control.breadcrumbPath.startsWith("trash:/") && (value === control.trashLabel || value.startsWith(control.trashLabel + "/")))
+            return "trash:/" + value.slice(control.trashLabel.length + 1).split("/").map(part => encodeURIComponent(part)).join("/")
+
+        if (control.breadcrumbPath.startsWith("safe:/") && (value === control.safeLabel || value.startsWith(control.safeLabel + "/")))
+            return control.safeRoot + value.slice(control.safeLabel.length).split("/").map(part => encodeURIComponent(part)).join("/")
 
         if(value.startsWith("/") && !value.startsWith("//"))
             return "file://" + encodeURI(value)

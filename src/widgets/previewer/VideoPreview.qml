@@ -16,7 +16,7 @@ Maui.Page
     MediaPlayer
     {
         id: player
-        source: currentUrl
+        source: contentUrl
         autoPlay: appSettings.autoPlayPreviews
         loops: 3
         audioOutput: AudioOutput {}

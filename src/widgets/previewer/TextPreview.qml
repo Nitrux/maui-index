@@ -8,7 +8,7 @@ import org.maui.index as Index
 TE.TextViewer
 {
     id: control
-    readonly property url previewUrl: currentUrl
+    readonly property url previewUrl: contentUrl
     onPreviewUrlChanged: textPreview.loadTextPreview(previewUrl)
     Component.onCompleted: textPreview.loadTextPreview(previewUrl)
     body.text: textPreview.text

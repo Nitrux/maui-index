@@ -14,7 +14,8 @@ Loader
         Maui.AnimatedImageViewer
         {
             clip: true
-            source: currentUrl
+            cache: !safeFolder.contains(currentUrl)
+            source: contentUrl
         }
     }
 
@@ -24,6 +25,7 @@ Loader
         Maui.ImageViewer
         {
             clip: true
+            cache: !safeFolder.contains(currentUrl)
             readonly property bool needsThumbnailDecoder: String(iteminfo.mime || "") === "image/webp"
 
             readonly property string thumbnailSource: String(iteminfo.thumbnail || "")
@@ -31,7 +33,7 @@ Loader
                 ? "image://thumbnailer/preview/" + thumbnailSource.slice("image://thumbnailer/priority/".length)
                 : "image://thumbnailer/preview/" + currentUrl
 
-            source: needsThumbnailDecoder ? (String(iteminfo.thumbnail || "") || currentUrl)
+            source: safeFolder.contains(currentUrl) ? contentUrl : needsThumbnailDecoder ? (String(iteminfo.thumbnail || "") || currentUrl)
                 : String(currentUrl).startsWith("file:") ? fullResolutionSource : currentUrl
             sourceSize: needsThumbnailDecoder
                 ? Qt.size(Math.max(1, width), Math.max(1, height))

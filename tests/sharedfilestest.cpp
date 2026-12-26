@@ -8,7 +8,7 @@ using MauiKit::Share::StorageSession;
 class SharedFilesTest : public QObject
 {
     Q_OBJECT
-private slots:
+private Q_SLOTS:
     void transfer()
     {
         QTemporaryDir config, source, remote, destination;

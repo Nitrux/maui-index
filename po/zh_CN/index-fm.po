@@ -1778,3 +1778,486 @@ msgstr "试用字体。"
 #: ../mauikit-src/src/controls.6/FontPicker.qml:186
 msgid "The Quick Brown Fox Jumps Over The Lazy Dog"
 msgstr "敏捷的棕色狐狸跳过了懒狗。"
+
+#: src/controllers/safefoldercontroller.cpp:141
+msgid "Safe Folder locking requested."
+msgstr "已请求锁定安全文件夹。"
+
+#: src/controllers/safefoldercontroller.cpp:175
+msgid "A Safe Folder move was interrupted. Check both locations for incomplete copies before retrying."
+msgstr "安全文件夹的移动操作已中断。请检查两个位置是否有不完整的副本，然后重试。"
+
+#: src/controllers/safefoldercontroller.cpp:249
+msgid "Lock Safe Folder before suspend"
+msgstr "挂起前锁定安全文件夹"
+
+#: src/controllers/safefoldercontroller.cpp:259
+msgid "Index could not request extra time to lock Safe Folder before suspend."
+msgstr "Index 无法申请额外时间在挂起前锁定安全文件夹。"
+
+#: src/controllers/safefoldercontroller.cpp:295
+msgid "Safe Folder requires gocryptfs, FUSE 3 and a private runtime directory."
+msgstr "安全文件夹需要 gocryptfs、FUSE 3 和专用运行时目录。"
+
+#: src/controllers/safefoldercontroller.cpp:303
+msgid "Another Index instance is using Safe Folder."
+msgstr "另一个 Index 实例正在使用安全文件夹。"
+
+#: src/controllers/safefoldercontroller.cpp:317
+msgid "Use at least 12 characters for your new passphrase."
+msgstr "新密码短语至少需要 12 个字符。"
+
+#: src/controllers/safefoldercontroller.cpp:319
+msgid "Enter a single-line passphrase."
+msgstr "请输入单行密码短语。"
+
+#: src/controllers/safefoldercontroller.cpp:321
+msgid "Cannot access private encrypted storage."
+msgstr "无法访问加密的私有存储空间。"
+
+#: src/controllers/safefoldercontroller.cpp:325
+msgid "Could not change the passphrase. Check your current passphrase."
+msgstr "无法更改密码短语。请检查当前密码短语。"
+
+#: src/controllers/safefoldercontroller.cpp:329
+msgid "The Safe Folder mount location is unavailable."
+msgstr "安全文件夹的挂载点不可用。"
+
+#: src/controllers/safefoldercontroller.cpp:346
+msgid "Could not initialize Safe Folder."
+msgstr "无法初始化安全文件夹。"
+
+#: src/controllers/safefoldercontroller.cpp:349
+msgid "Could not unlock Safe Folder. Check your passphrase and FUSE installation."
+msgstr "无法解锁安全文件夹。请检查密码短语和 FUSE 安装。"
+
+#: src/controllers/safefoldercontroller.cpp:369
+msgid "Safe Folder is still mounted. Close files in other applications and try again."
+msgstr "安全文件夹仍处于挂载状态。请关闭其他应用中的文件后重试。"
+
+#: src/controllers/safefoldercontroller.cpp:429
+msgid "Some thumbnails or recent-file entries could not be removed."
+msgstr "无法移除部分缩略图或最近使用的文件记录。"
+
+#: src/controllers/safefoldercontroller.cpp:438
+msgid "Move interrupted to lock Safe Folder. Check both locations before retrying."
+msgstr "移动操作已中断，以便锁定安全文件夹。请检查两个位置后重试。"
+
+#: src/controllers/safefoldercontroller.cpp:439
+msgid "Move incomplete. Check both locations, available space, permissions, links and duplicate names."
+msgstr "移动未完成。请检查两个位置、可用空间、权限、链接和重复名称。"
+
+#: src/main.qml:32 src/main.qml:36 src/main.qml:71 src/main.qml:78 src/main.qml:84 src/main.qml:832 src/widgets/views/PathBar.qml:52 src/widgets/views/PlacesSideBar.qml:19 src/widgets/views/SettingsDialog.qml:491 src/widgets/views/SettingsDialog.qml:603
+msgid "Safe Folder"
+msgstr "安全文件夹"
+
+#: src/main.qml:32
+msgid "Index could not verify the Safe Folder mount."
+msgstr "Index 无法验证安全文件夹的挂载状态。"
+
+#: src/main.qml:36
+msgid "Install gocryptfs and FUSE 3 to use Safe Folder."
+msgstr "请安装 gocryptfs 和 FUSE 3 以使用安全文件夹。"
+
+#: src/main.qml:84
+msgid "Move complete."
+msgstr "移动完成。"
+
+#: src/main.qml:84
+msgid "Passphrase changed."
+msgstr "密码短语已更改。"
+
+#: src/main.qml:127
+msgid "Open outside Index?"
+msgstr "在 Index 外部打开？"
+
+#: src/main.qml:128
+msgid "Other applications may keep recent files, previews or temporary copies after Safe Folder locks."
+msgstr "安全文件夹锁定后，其他应用可能仍会保留最近使用的文件记录、预览或临时副本。"
+
+#: src/main.qml:148 src/widgets/views/SettingsDialog.qml:662
+msgid "Change Passphrase"
+msgstr "更改密码短语"
+
+#: src/main.qml:148
+msgid "Set up Safe Folder"
+msgstr "设置安全文件夹"
+
+#: src/main.qml:148
+msgid "Unlock Safe Folder"
+msgstr "解锁安全文件夹"
+
+#: src/main.qml:149
+msgid "If you forget your passphrase, you may permanently lose access to your files."
+msgstr "如果忘记密码短语，您可能会永久失去对文件的访问权限。"
+
+#: src/main.qml:170
+msgid "Change"
+msgstr "更改"
+
+#: src/main.qml:170
+msgid "Create"
+msgstr "创建"
+
+#: src/main.qml:170 src/widgets/views/PlacesSideBar.qml:83
+msgid "Unlock"
+msgstr "解锁"
+
+#: src/main.qml:194
+msgid "Keep your passphrase safe"
+msgstr "请妥善保管密码短语"
+
+#: src/main.qml:206
+msgid "Current passphrase"
+msgstr "当前密码短语"
+
+#: src/main.qml:207
+msgid "Enter the passphrase you use to unlock Safe Folder."
+msgstr "请输入用于解锁安全文件夹的密码短语。"
+
+#: src/main.qml:223
+msgid "Passphrase"
+msgstr "密码短语"
+
+#: src/main.qml:224
+msgid "Use a unique passphrase of at least 12 characters."
+msgstr "请使用至少包含 12 个字符的唯一密码短语。"
+
+#: src/main.qml:224
+msgid "Enter your Safe Folder passphrase."
+msgstr "请输入安全文件夹的密码短语。"
+
+#: src/main.qml:241
+msgid "Confirm passphrase"
+msgstr "确认密码短语"
+
+#: src/main.qml:242
+msgid "Enter the same passphrase again."
+msgstr "请再次输入相同的密码短语。"
+
+#: src/main.qml:832
+msgid "Waiting for Safe Folder operations to finish."
+msgstr "正在等待安全文件夹操作完成。"
+
+#: src/main.qml:1085
+msgid "Could not connect. Check the address, port and device authorization."
+msgstr "无法连接。请检查地址、端口和设备授权。"
+
+#: src/main.qml:1091
+msgid "The device is busy or disconnected."
+msgstr "设备正忙或已断开连接。"
+
+#: src/main.qml:1118
+msgid "Cannot save this file. Check the destination and existing files."
+msgstr "无法保存此文件。请检查目标位置和现有文件。"
+
+#: src/main.qml:1151
+msgid "Connection failed. Verify both device IDs and network settings."
+msgstr "连接失败。请检查两台设备的 ID 和网络设置。"
+
+#: src/main.qml:1159
+msgid "The remote operation failed. Check access and file names."
+msgstr "远程操作失败。请检查访问权限和文件名。"
+
+#: src/main.qml:1179
+msgid "IP address"
+msgstr "IP 地址"
+
+#: src/main.qml:1185
+msgid "TCP port"
+msgstr "TCP 端口"
+
+#: src/main.qml:1205
+msgid "Refresh"
+msgstr "刷新"
+
+#: src/main.qml:1213 src/main.qml:1328
+msgid "New Folder"
+msgstr "新建文件夹"
+
+#: src/main.qml:1222
+msgid "Upload File"
+msgstr "上传文件"
+
+#: src/main.qml:1245
+msgid "Enable storage sharing on both devices or enter the remote IP address and port."
+msgstr "请在两台设备上启用存储共享，或输入远程设备的 IP 地址和端口。"
+
+#: src/main.qml:1246
+msgid "Empty folder"
+msgstr "空文件夹"
+
+#: src/main.qml:1246
+msgid "No shared folders"
+msgstr "没有共享文件夹"
+
+#: src/main.qml:1264
+msgid "Read and write"
+msgstr "读写"
+
+#: src/main.qml:1264
+msgid "Read only"
+msgstr "只读"
+
+#: src/main.qml:1316
+msgid "Choose a local file to upload."
+msgstr "请选择要上传的本地文件。"
+
+#: src/main.qml:1332
+msgid "Enter a valid name."
+msgstr "请输入有效名称。"
+
+#: src/main.qml:1349
+msgid "Delete Remote Item"
+msgstr "删除远程项目"
+
+#: src/main.qml:1350
+#, kde-format
+msgid "Permanently delete %1 from the other device?"
+msgstr "要从另一台设备永久删除 %1 吗？"
+
+#: src/main.qml:1371
+msgid "Download Complete"
+msgstr "下载完成"
+
+#: src/main.qml:1376
+msgid "The file transfer did not complete."
+msgstr "文件传输未完成。"
+
+#: src/main.qml:1423
+msgid "Shared Devices"
+msgstr "共享设备"
+
+#: src/widgets/previewer/TextPreview.qml:21
+#, kde-format
+msgid "Showing the first %1"
+msgstr "仅显示前 %1"
+
+#: src/widgets/views/FileMenu.qml:173
+msgid "Move out of Safe Folder"
+msgstr "移出安全文件夹"
+
+#: src/widgets/views/FileMenu.qml:173
+msgid "Move to Safe Folder"
+msgstr "移入安全文件夹"
+
+#: src/widgets/views/PlacesSideBar.qml:83
+msgid "Lock"
+msgstr "锁定"
+
+#: src/widgets/views/SettingsDialog.qml:492
+msgid "Manage automatic locking and your passphrase."
+msgstr "管理自动锁定和密码短语。"
+
+#: src/widgets/views/SettingsDialog.qml:610
+msgid "Lock after inactivity"
+msgstr "闲置后锁定"
+
+#: src/widgets/views/SettingsDialog.qml:611
+msgid "Time since your last interaction with Index."
+msgstr "自上次操作 Index 以来的时间。"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "Never"
+msgstr "从不"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "1 minute"
+msgstr "1 分钟"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "5 minutes"
+msgstr "5 分钟"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "15 minutes"
+msgstr "15 分钟"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "30 minutes"
+msgstr "30 分钟"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "1 hour"
+msgstr "1 小时"
+
+#: src/widgets/views/SettingsDialog.qml:623
+msgid "Lock when Index closes"
+msgstr "关闭 Index 时锁定"
+
+#: src/widgets/views/SettingsDialog.qml:633
+msgid "Lock when the session locks"
+msgstr "锁定会话时锁定"
+
+#: src/widgets/views/SettingsDialog.qml:643
+msgid "Lock before suspend"
+msgstr "挂起前锁定"
+
+#: src/widgets/views/SettingsDialog.qml:653
+msgid "Warn before opening files in other applications"
+msgstr "在其他应用中打开文件前提醒"
+
+
+#: src/widgets/views/SettingsDialog.qml:709
+#, kde-format
+msgid "Listening on TCP port %1"
+msgstr "正在监听 TCP 端口 %1"
+
+#: src/widgets/views/SettingsDialog.qml:714
+msgid "Both devices must enable sharing and authorize each other. Only folders you select are accessible."
+msgstr "两台设备都必须启用共享并相互授权。只能访问您选择的文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:720
+msgid "Could not start storage sharing."
+msgstr "无法启动存储共享。"
+
+#: src/widgets/views/SettingsDialog.qml:735
+msgid "Device identity unavailable"
+msgstr "设备身份不可用"
+
+#: src/widgets/views/SettingsDialog.qml:736
+msgid "This device’s ID"
+msgstr "此设备的 ID"
+
+#: src/widgets/views/SettingsDialog.qml:787
+msgid "Check the device ID and make sure it is not already authorized."
+msgstr "请检查设备 ID，确保该设备尚未获得授权。"
+
+#: src/widgets/views/SettingsDialog.qml:799
+msgid "Authorized Devices"
+msgstr "已授权设备"
+
+#: src/widgets/views/SettingsDialog.qml:821
+msgid "Shared Folders"
+msgstr "共享文件夹"
+
+#: src/widgets/views/SettingsDialog.qml:839
+msgid "Changing permissions disconnects this device. Write access allows creating, renaming and deleting files."
+msgstr "更改权限会断开此设备的连接。写入权限允许创建、重命名和删除文件。"
+
+#: src/widgets/views/SettingsDialog.qml:844
+msgid "Could not change permissions."
+msgstr "无法更改权限。"
+
+#: src/widgets/views/SettingsDialog.qml:849
+msgid "Stop Sharing"
+msgstr "停止共享"
+
+#: src/widgets/views/SettingsDialog.qml:852
+msgid "Could not stop sharing the folder."
+msgstr "无法停止共享文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:861
+msgid "Name to show on the other device"
+msgstr "在另一台设备上显示的名称"
+
+#: src/widgets/views/SettingsDialog.qml:867
+msgid "Choose a Folder to Share"
+msgstr "选择要共享的文件夹"
+
+#: src/widgets/views/SettingsDialog.qml:876
+msgid "Revoke Device Access"
+msgstr "撤销设备访问权限"
+
+#: src/widgets/views/SettingsDialog.qml:879
+msgid "Could not revoke access."
+msgstr "无法撤销访问权限。"
+
+#: src/widgets/views/SettingsDialog.qml:904
+msgid "Choose a local folder that can be shared."
+msgstr "请选择可共享的本地文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:628
+msgid "Lock the folder when you close the last window."
+msgstr "关闭最后一个窗口时锁定文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:640
+msgid "Require the passphrase again after unlocking the screen."
+msgstr "解锁屏幕后需重新输入密码短语。"
+
+#: src/widgets/views/SettingsDialog.qml:652
+msgid "Try to lock the folder before the computer goes to sleep."
+msgstr "在计算机进入睡眠状态前尝试锁定文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:664
+msgid "Other applications may keep previews or temporary copies."
+msgstr "其他应用可能会保留预览或临时副本。"
+
+#: src/widgets/views/SettingsDialog.qml:675
+msgid "Enter your current passphrase to set a new one."
+msgstr "输入当前密码短语以设置新的密码短语。"
+
+#: src/controllers/safefoldercontroller.cpp:238
+#, kde-format
+msgid "Move interrupted. Review %1 in Safe Folder before retrying."
+msgstr "移动已中断。请先查看安全文件夹中的 %1，然后重试。"
+
+#: src/controllers/safefoldercontroller.cpp:609
+msgid "Rollback incomplete. Check both locations before retrying."
+msgstr "未能撤销所有更改。请检查两个位置后重试。"
+
+#: src/widgets/views/PlacesSideBar.qml:83
+msgid "Locking…"
+msgstr "正在锁定…"
+
+#: src/main.qml:151
+msgid "Close Index anyway?"
+msgstr "仍要关闭 Index 吗？"
+
+#: src/main.qml:152
+msgid "Index cannot verify that Safe Folder is locked. Its files may remain accessible after Index closes."
+msgstr "Index 无法确认安全文件夹是否已锁定。关闭 Index 后，其中的文件可能仍可访问。"
+
+#: src/main.qml:232
+msgid "Protecting your privacy"
+msgstr "保护您的隐私"
+
+#: src/main.qml:233
+msgid "Moving files to Safe Folder may leave behind previously generated thumbnails, search index entries, or copies created by other applications."
+msgstr "将文件移至安全文件夹后，之前生成的缩略图、搜索索引条目或其他应用创建的副本可能仍会保留。"
+
+#: src/widgets/views/SettingsDialog.qml:687
+msgid "Reset Safe Folder"
+msgstr "重置安全文件夹"
+
+#: src/widgets/views/SettingsDialog.qml:688
+msgid "Permanently delete all contents and start over without the current passphrase."
+msgstr "永久删除所有内容并重新设置，无需当前密码短语。"
+
+#: src/widgets/views/SettingsDialog.qml:692 src/widgets/views/SettingsDialog.qml:702
+msgid "Reset"
+msgstr "重置"
+
+#: src/widgets/views/SettingsDialog.qml:699
+msgid "Reset Safe Folder?"
+msgstr "重置安全文件夹吗？"
+
+#: src/widgets/views/SettingsDialog.qml:700
+msgid "All files and folders stored in Safe Folder will be permanently deleted. This action cannot be undone."
+msgstr "安全文件夹中的所有文件和文件夹都将被永久删除。此操作无法撤销。"
+
+#: src/controllers/safefoldercontroller.cpp:278
+#, kde-format
+msgid " Top-level items found at source only: %1, destination only: %2, both: %3, unconfirmed: %4."
+msgstr " 顶层项目中，仅在源位置找到 %1 项，仅在目标位置找到 %2 项，两处均找到 %3 项，未确认 %4 项。"
+
+#: src/controllers/safefoldercontroller.cpp:534 src/controllers/safefoldercontroller.cpp:540
+msgid "Close other Index instances before resetting Safe Folder."
+msgstr "重置安全文件夹前，请关闭其他 Index 实例。"
+
+#: src/controllers/safefoldercontroller.cpp:552
+msgid "Could not finish resetting Safe Folder. Some files may already have been deleted."
+msgstr "未能完成安全文件夹重置。部分文件可能已被删除。"
+
+#: src/controllers/safefoldercontroller.cpp:554
+msgid "Could not remove the Safe Folder recovery marker."
+msgstr "无法删除安全文件夹的恢复标记。"
+
+#: src/controllers/safefoldercontroller.cpp:296
+msgid "AppArmor must enforce the nitrux-index-safefolder profile. Check that the updated Nitrux profiles are installed and loaded."
+msgstr "AppArmor 必须以强制模式运行 nitrux-index-safefolder 配置文件。请检查是否已安装并加载最新的 Nitrux 配置文件。"
+
+#: src/controllers/safefoldercontroller.cpp:300 src/controllers/safefoldercontroller.cpp:303
+#, kde-format
+msgid "Safe Folder helper failed at %1."
+msgstr "安全文件夹辅助程序在 %1 处失败。"

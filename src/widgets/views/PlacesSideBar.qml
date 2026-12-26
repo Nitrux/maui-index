@@ -16,6 +16,7 @@ FB.PlacesSideBar
     asynchronous: false
     active: (enabled && visible) || item
     groups: appSettings.normalizeSidebarSections(appSettings.sidebarSections)
+    permanentBookmark: ({path: "safe:/", label: i18n("Safe Folder"), icon: safeFolder.mountError || safeFolder.lockFailed ? "dialog-warning" : safeFolder.locking ? "chronometer" : safeFolder.locked ? "object-locked" : "object-unlocked"})
     quickPlaces: inx.quickPaths()
     quickPlacesEnabled: appSettings.quickSidebarSection
     showStoragePartitions: appSettings.showStoragePartitions
@@ -33,6 +34,11 @@ FB.PlacesSideBar
 
     onPlaceClicked: (path, mouse) =>
     {
+        if (path === "safe:/") {
+            const modifiers = mouse.modifiers
+            root.accessSafeFolder(() => openPlace(safeFolder.mountPath.toString(), {modifiers: modifiers}))
+            return
+        }
         if (path === "overview:///")
         {
             if (_stackView.remote)
@@ -52,10 +58,32 @@ FB.PlacesSideBar
         if (path === "overview:///")
             return
 
+        if (path === "safe:/") {
+            safeMenu.show()
+            return
+        }
+
         menu.path = path
         menu.placeType = type
         menu.bookmarkIndex = index
         menu.show()
+    }
+
+    Maui.ContextualMenu
+    {
+        id: safeMenu
+        MenuItem
+        {
+            text: i18n("Open")
+            enabled: !safeFolder.busy && !safeFolder.locking
+            onTriggered: root.accessSafeFolder(() => control.openPlace(safeFolder.mountPath.toString(), {modifiers: Qt.NoModifier}))
+        }
+        MenuItem
+        {
+            text: safeFolder.locking ? i18n("Locking…") : safeFolder.locked ? i18n("Unlock") : i18n("Lock")
+            enabled: !safeFolder.busy && !safeFolder.locking
+            onTriggered: safeFolder.locked ? root.accessSafeFolder(null) : safeFolder.lock()
+        }
     }
 
     onOperationError: (message) =>

@@ -1968,3 +1968,486 @@ msgstr "Symbolischer Link"
 #: src/widgets/previewer/FilePreviewer.qml:221
 msgid "Path"
 msgstr "Pfad"
+
+#: src/controllers/safefoldercontroller.cpp:141
+msgid "Safe Folder locking requested."
+msgstr "Sperren des sicheren Ordners angefordert."
+
+#: src/controllers/safefoldercontroller.cpp:175
+msgid "A Safe Folder move was interrupted. Check both locations for incomplete copies before retrying."
+msgstr "Ein Verschiebevorgang im sicheren Ordner wurde unterbrochen. Prüfen Sie vor einem erneuten Versuch beide Orte auf unvollständige Kopien."
+
+#: src/controllers/safefoldercontroller.cpp:249
+msgid "Lock Safe Folder before suspend"
+msgstr "Sicheren Ordner vor dem Standby-Modus sperren"
+
+#: src/controllers/safefoldercontroller.cpp:259
+msgid "Index could not request extra time to lock Safe Folder before suspend."
+msgstr "Index konnte vor dem Standby-Modus keine zusätzliche Zeit zum Sperren des sicheren Ordners anfordern."
+
+#: src/controllers/safefoldercontroller.cpp:295
+msgid "Safe Folder requires gocryptfs, FUSE 3 and a private runtime directory."
+msgstr "Der sichere Ordner erfordert gocryptfs, FUSE 3 und ein privates Laufzeitverzeichnis."
+
+#: src/controllers/safefoldercontroller.cpp:303
+msgid "Another Index instance is using Safe Folder."
+msgstr "Eine andere Instanz von Index verwendet den sicheren Ordner."
+
+#: src/controllers/safefoldercontroller.cpp:317
+msgid "Use at least 12 characters for your new passphrase."
+msgstr "Verwenden Sie mindestens 12 Zeichen für die neue Passphrase."
+
+#: src/controllers/safefoldercontroller.cpp:319
+msgid "Enter a single-line passphrase."
+msgstr "Geben Sie eine einzeilige Passphrase ein."
+
+#: src/controllers/safefoldercontroller.cpp:321
+msgid "Cannot access private encrypted storage."
+msgstr "Kein Zugriff auf den privaten verschlüsselten Speicher."
+
+#: src/controllers/safefoldercontroller.cpp:325
+msgid "Could not change the passphrase. Check your current passphrase."
+msgstr "Die Passphrase konnte nicht geändert werden. Prüfen Sie die aktuelle Passphrase."
+
+#: src/controllers/safefoldercontroller.cpp:329
+msgid "The Safe Folder mount location is unavailable."
+msgstr "Der Einhängepunkt des sicheren Ordners ist nicht verfügbar."
+
+#: src/controllers/safefoldercontroller.cpp:346
+msgid "Could not initialize Safe Folder."
+msgstr "Der sichere Ordner konnte nicht initialisiert werden."
+
+#: src/controllers/safefoldercontroller.cpp:349
+msgid "Could not unlock Safe Folder. Check your passphrase and FUSE installation."
+msgstr "Der sichere Ordner konnte nicht entsperrt werden. Prüfen Sie die Passphrase und die FUSE-Installation."
+
+#: src/controllers/safefoldercontroller.cpp:369
+msgid "Safe Folder is still mounted. Close files in other applications and try again."
+msgstr "Der sichere Ordner ist noch eingehängt. Schließen Sie die Dateien in anderen Anwendungen und versuchen Sie es erneut."
+
+#: src/controllers/safefoldercontroller.cpp:429
+msgid "Some thumbnails or recent-file entries could not be removed."
+msgstr "Einige Vorschaubilder oder Einträge in der Liste der zuletzt verwendeten Dateien konnten nicht entfernt werden."
+
+#: src/controllers/safefoldercontroller.cpp:438
+msgid "Move interrupted to lock Safe Folder. Check both locations before retrying."
+msgstr "Verschieben zum Sperren des sicheren Ordners unterbrochen. Prüfen Sie beide Orte vor einem erneuten Versuch."
+
+#: src/controllers/safefoldercontroller.cpp:439
+msgid "Move incomplete. Check both locations, available space, permissions, links and duplicate names."
+msgstr "Verschieben unvollständig. Prüfen Sie beide Orte, den freien Speicherplatz, Berechtigungen, Verknüpfungen und doppelte Namen."
+
+#: src/main.qml:32 src/main.qml:36 src/main.qml:71 src/main.qml:78 src/main.qml:84 src/main.qml:832 src/widgets/views/PathBar.qml:52 src/widgets/views/PlacesSideBar.qml:19 src/widgets/views/SettingsDialog.qml:491 src/widgets/views/SettingsDialog.qml:603
+msgid "Safe Folder"
+msgstr "Sicherer Ordner"
+
+#: src/main.qml:32
+msgid "Index could not verify the Safe Folder mount."
+msgstr "Index konnte den Einhängepunkt des sicheren Ordners nicht überprüfen."
+
+#: src/main.qml:36
+msgid "Install gocryptfs and FUSE 3 to use Safe Folder."
+msgstr "Installieren Sie gocryptfs und FUSE 3, um den sicheren Ordner zu verwenden."
+
+#: src/main.qml:84
+msgid "Move complete."
+msgstr "Verschieben abgeschlossen."
+
+#: src/main.qml:84
+msgid "Passphrase changed."
+msgstr "Passphrase geändert."
+
+#: src/main.qml:127
+msgid "Open outside Index?"
+msgstr "Außerhalb von Index öffnen?"
+
+#: src/main.qml:128
+msgid "Other applications may keep recent files, previews or temporary copies after Safe Folder locks."
+msgstr "Andere Anwendungen können nach dem Sperren des sicheren Ordners Einträge in der Dateiliste, Vorschauen oder temporäre Kopien behalten."
+
+#: src/main.qml:148 src/widgets/views/SettingsDialog.qml:662
+msgid "Change Passphrase"
+msgstr "Passphrase ändern"
+
+#: src/main.qml:148
+msgid "Set up Safe Folder"
+msgstr "Sicheren Ordner einrichten"
+
+#: src/main.qml:148
+msgid "Unlock Safe Folder"
+msgstr "Sicheren Ordner entsperren"
+
+#: src/main.qml:149
+msgid "If you forget your passphrase, you may permanently lose access to your files."
+msgstr "Wenn Sie Ihre Passphrase vergessen, verlieren Sie möglicherweise dauerhaft den Zugriff auf Ihre Dateien."
+
+#: src/main.qml:170
+msgid "Change"
+msgstr "Ändern"
+
+#: src/main.qml:170
+msgid "Create"
+msgstr "Erstellen"
+
+#: src/main.qml:170 src/widgets/views/PlacesSideBar.qml:83
+msgid "Unlock"
+msgstr "Entsperren"
+
+#: src/main.qml:194
+msgid "Keep your passphrase safe"
+msgstr "Bewahren Sie Ihre Passphrase sicher auf"
+
+#: src/main.qml:206
+msgid "Current passphrase"
+msgstr "Aktuelle Passphrase"
+
+#: src/main.qml:207
+msgid "Enter the passphrase you use to unlock Safe Folder."
+msgstr "Geben Sie die Passphrase zum Entsperren des sicheren Ordners ein."
+
+#: src/main.qml:223
+msgid "Passphrase"
+msgstr "Passphrase"
+
+#: src/main.qml:224
+msgid "Use a unique passphrase of at least 12 characters."
+msgstr "Verwenden Sie eine einzigartige Passphrase mit mindestens 12 Zeichen."
+
+#: src/main.qml:224
+msgid "Enter your Safe Folder passphrase."
+msgstr "Geben Sie die Passphrase für den sicheren Ordner ein."
+
+#: src/main.qml:241
+msgid "Confirm passphrase"
+msgstr "Passphrase bestätigen"
+
+#: src/main.qml:242
+msgid "Enter the same passphrase again."
+msgstr "Geben Sie dieselbe Passphrase erneut ein."
+
+#: src/main.qml:832
+msgid "Waiting for Safe Folder operations to finish."
+msgstr "Warten auf den Abschluss der Vorgänge im sicheren Ordner."
+
+#: src/main.qml:1085
+msgid "Could not connect. Check the address, port and device authorization."
+msgstr "Verbindung fehlgeschlagen. Prüfen Sie Adresse, Port und Geräteautorisierung."
+
+#: src/main.qml:1091
+msgid "The device is busy or disconnected."
+msgstr "Das Gerät ist beschäftigt oder nicht verbunden."
+
+#: src/main.qml:1118
+msgid "Cannot save this file. Check the destination and existing files."
+msgstr "Die Datei kann nicht gespeichert werden. Prüfen Sie das Ziel und vorhandene Dateien."
+
+#: src/main.qml:1151
+msgid "Connection failed. Verify both device IDs and network settings."
+msgstr "Verbindung fehlgeschlagen. Prüfen Sie beide Geräte-IDs und die Netzwerkeinstellungen."
+
+#: src/main.qml:1159
+msgid "The remote operation failed. Check access and file names."
+msgstr "Der entfernte Vorgang ist fehlgeschlagen. Prüfen Sie Zugriffsrechte und Dateinamen."
+
+#: src/main.qml:1179
+msgid "IP address"
+msgstr "IP-Adresse"
+
+#: src/main.qml:1185
+msgid "TCP port"
+msgstr "TCP-Port"
+
+#: src/main.qml:1205
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#: src/main.qml:1213 src/main.qml:1328
+msgid "New Folder"
+msgstr "Neuer Ordner"
+
+#: src/main.qml:1222
+msgid "Upload File"
+msgstr "Datei hochladen"
+
+#: src/main.qml:1245
+msgid "Enable storage sharing on both devices or enter the remote IP address and port."
+msgstr "Aktivieren Sie die Speicherfreigabe auf beiden Geräten oder geben Sie die IP-Adresse und den Port des anderen Geräts ein."
+
+#: src/main.qml:1246
+msgid "Empty folder"
+msgstr "Leerer Ordner"
+
+#: src/main.qml:1246
+msgid "No shared folders"
+msgstr "Keine freigegebenen Ordner"
+
+#: src/main.qml:1264
+msgid "Read and write"
+msgstr "Lesen und Schreiben"
+
+#: src/main.qml:1264
+msgid "Read only"
+msgstr "Nur lesen"
+
+#: src/main.qml:1316
+msgid "Choose a local file to upload."
+msgstr "Wählen Sie eine lokale Datei zum Hochladen aus."
+
+#: src/main.qml:1332
+msgid "Enter a valid name."
+msgstr "Geben Sie einen gültigen Namen ein."
+
+#: src/main.qml:1349
+msgid "Delete Remote Item"
+msgstr "Entferntes Element löschen"
+
+#: src/main.qml:1350
+#, kde-format
+msgid "Permanently delete %1 from the other device?"
+msgstr "%1 dauerhaft vom anderen Gerät löschen?"
+
+#: src/main.qml:1371
+msgid "Download Complete"
+msgstr "Download abgeschlossen"
+
+#: src/main.qml:1376
+msgid "The file transfer did not complete."
+msgstr "Die Dateiübertragung wurde nicht abgeschlossen."
+
+#: src/main.qml:1423
+msgid "Shared Devices"
+msgstr "Freigegebene Geräte"
+
+#: src/widgets/previewer/TextPreview.qml:21
+#, kde-format
+msgid "Showing the first %1"
+msgstr "Die ersten %1 werden angezeigt"
+
+#: src/widgets/views/FileMenu.qml:173
+msgid "Move out of Safe Folder"
+msgstr "Aus dem sicheren Ordner verschieben"
+
+#: src/widgets/views/FileMenu.qml:173
+msgid "Move to Safe Folder"
+msgstr "In den sicheren Ordner verschieben"
+
+#: src/widgets/views/PlacesSideBar.qml:83
+msgid "Lock"
+msgstr "Sperren"
+
+#: src/widgets/views/SettingsDialog.qml:492
+msgid "Manage automatic locking and your passphrase."
+msgstr "Automatische Sperre und Passphrase verwalten."
+
+#: src/widgets/views/SettingsDialog.qml:610
+msgid "Lock after inactivity"
+msgstr "Bei Inaktivität sperren"
+
+#: src/widgets/views/SettingsDialog.qml:611
+msgid "Time since your last interaction with Index."
+msgstr "Zeit seit der letzten Interaktion mit Index."
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "Never"
+msgstr "Nie"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "1 minute"
+msgstr "1 Minute"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "5 minutes"
+msgstr "5 Minuten"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "15 minutes"
+msgstr "15 Minuten"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "30 minutes"
+msgstr "30 Minuten"
+
+#: src/widgets/views/SettingsDialog.qml:615
+msgid "1 hour"
+msgstr "1 Stunde"
+
+#: src/widgets/views/SettingsDialog.qml:623
+msgid "Lock when Index closes"
+msgstr "Beim Schließen von Index sperren"
+
+#: src/widgets/views/SettingsDialog.qml:633
+msgid "Lock when the session locks"
+msgstr "Beim Sperren der Sitzung sperren"
+
+#: src/widgets/views/SettingsDialog.qml:643
+msgid "Lock before suspend"
+msgstr "Vor dem Standby-Modus sperren"
+
+#: src/widgets/views/SettingsDialog.qml:653
+msgid "Warn before opening files in other applications"
+msgstr "Vor dem Öffnen von Dateien in anderen Anwendungen warnen"
+
+
+#: src/widgets/views/SettingsDialog.qml:709
+#, kde-format
+msgid "Listening on TCP port %1"
+msgstr "Lauscht auf TCP-Port %1"
+
+#: src/widgets/views/SettingsDialog.qml:714
+msgid "Both devices must enable sharing and authorize each other. Only folders you select are accessible."
+msgstr "Beide Geräte müssen die Freigabe aktivieren und sich gegenseitig autorisieren. Nur ausgewählte Ordner sind zugänglich."
+
+#: src/widgets/views/SettingsDialog.qml:720
+msgid "Could not start storage sharing."
+msgstr "Die Speicherfreigabe konnte nicht gestartet werden."
+
+#: src/widgets/views/SettingsDialog.qml:735
+msgid "Device identity unavailable"
+msgstr "Geräteidentität nicht verfügbar"
+
+#: src/widgets/views/SettingsDialog.qml:736
+msgid "This device’s ID"
+msgstr "ID dieses Geräts"
+
+#: src/widgets/views/SettingsDialog.qml:787
+msgid "Check the device ID and make sure it is not already authorized."
+msgstr "Prüfen Sie die Geräte-ID und stellen Sie sicher, dass das Gerät noch nicht autorisiert ist."
+
+#: src/widgets/views/SettingsDialog.qml:799
+msgid "Authorized Devices"
+msgstr "Autorisierte Geräte"
+
+#: src/widgets/views/SettingsDialog.qml:821
+msgid "Shared Folders"
+msgstr "Freigegebene Ordner"
+
+#: src/widgets/views/SettingsDialog.qml:839
+msgid "Changing permissions disconnects this device. Write access allows creating, renaming and deleting files."
+msgstr "Durch das Ändern der Berechtigungen wird die Verbindung zu diesem Gerät getrennt. Schreibzugriff erlaubt das Erstellen, Umbenennen und Löschen von Dateien."
+
+#: src/widgets/views/SettingsDialog.qml:844
+msgid "Could not change permissions."
+msgstr "Berechtigungen konnten nicht geändert werden."
+
+#: src/widgets/views/SettingsDialog.qml:849
+msgid "Stop Sharing"
+msgstr "Freigabe beenden"
+
+#: src/widgets/views/SettingsDialog.qml:852
+msgid "Could not stop sharing the folder."
+msgstr "Die Ordnerfreigabe konnte nicht beendet werden."
+
+#: src/widgets/views/SettingsDialog.qml:861
+msgid "Name to show on the other device"
+msgstr "Anzeigename auf dem anderen Gerät"
+
+#: src/widgets/views/SettingsDialog.qml:867
+msgid "Choose a Folder to Share"
+msgstr "Ordner zur Freigabe auswählen"
+
+#: src/widgets/views/SettingsDialog.qml:876
+msgid "Revoke Device Access"
+msgstr "Gerätezugriff widerrufen"
+
+#: src/widgets/views/SettingsDialog.qml:879
+msgid "Could not revoke access."
+msgstr "Zugriff konnte nicht widerrufen werden."
+
+#: src/widgets/views/SettingsDialog.qml:904
+msgid "Choose a local folder that can be shared."
+msgstr "Wählen Sie einen lokalen Ordner aus, der freigegeben werden kann."
+
+#: src/widgets/views/SettingsDialog.qml:628
+msgid "Lock the folder when you close the last window."
+msgstr "Den Ordner beim Schließen des letzten Fensters sperren."
+
+#: src/widgets/views/SettingsDialog.qml:640
+msgid "Require the passphrase again after unlocking the screen."
+msgstr "Nach dem Entsperren des Bildschirms die Passphrase erneut anfordern."
+
+#: src/widgets/views/SettingsDialog.qml:652
+msgid "Try to lock the folder before the computer goes to sleep."
+msgstr "Vor dem Wechsel in den Standby-Modus versuchen, den Ordner zu sperren."
+
+#: src/widgets/views/SettingsDialog.qml:664
+msgid "Other applications may keep previews or temporary copies."
+msgstr "Andere Anwendungen können Vorschauen oder temporäre Kopien behalten."
+
+#: src/widgets/views/SettingsDialog.qml:675
+msgid "Enter your current passphrase to set a new one."
+msgstr "Geben Sie Ihre aktuelle Passphrase ein, um eine neue festzulegen."
+
+#: src/controllers/safefoldercontroller.cpp:238
+#, kde-format
+msgid "Move interrupted. Review %1 in Safe Folder before retrying."
+msgstr "Verschieben unterbrochen. Prüfen Sie vor einem erneuten Versuch %1 im sicheren Ordner."
+
+#: src/controllers/safefoldercontroller.cpp:609
+msgid "Rollback incomplete. Check both locations before retrying."
+msgstr "Die Änderungen konnten nicht vollständig rückgängig gemacht werden. Prüfen Sie beide Orte vor einem erneuten Versuch."
+
+#: src/widgets/views/PlacesSideBar.qml:83
+msgid "Locking…"
+msgstr "Wird gesperrt…"
+
+#: src/main.qml:151
+msgid "Close Index anyway?"
+msgstr "Index trotzdem schließen?"
+
+#: src/main.qml:152
+msgid "Index cannot verify that Safe Folder is locked. Its files may remain accessible after Index closes."
+msgstr "Index kann nicht überprüfen, ob der sichere Ordner gesperrt ist. Seine Dateien bleiben möglicherweise nach dem Schließen von Index zugänglich."
+
+#: src/main.qml:232
+msgid "Protecting your privacy"
+msgstr "Schutz Ihrer Privatsphäre"
+
+#: src/main.qml:233
+msgid "Moving files to Safe Folder may leave behind previously generated thumbnails, search index entries, or copies created by other applications."
+msgstr "Beim Verschieben von Dateien in den sicheren Ordner können zuvor erzeugte Vorschaubilder, Einträge im Suchindex oder Kopien aus anderen Anwendungen zurückbleiben."
+
+#: src/widgets/views/SettingsDialog.qml:687
+msgid "Reset Safe Folder"
+msgstr "Sicheren Ordner zurücksetzen"
+
+#: src/widgets/views/SettingsDialog.qml:688
+msgid "Permanently delete all contents and start over without the current passphrase."
+msgstr "Alle Inhalte dauerhaft löschen und ohne die aktuelle Passphrase neu beginnen."
+
+#: src/widgets/views/SettingsDialog.qml:692 src/widgets/views/SettingsDialog.qml:702
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: src/widgets/views/SettingsDialog.qml:699
+msgid "Reset Safe Folder?"
+msgstr "Sicheren Ordner zurücksetzen?"
+
+#: src/widgets/views/SettingsDialog.qml:700
+msgid "All files and folders stored in Safe Folder will be permanently deleted. This action cannot be undone."
+msgstr "Alle Dateien und Ordner im sicheren Ordner werden dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
+
+#: src/controllers/safefoldercontroller.cpp:278
+#, kde-format
+msgid " Top-level items found at source only: %1, destination only: %2, both: %3, unconfirmed: %4."
+msgstr " Elemente auf oberster Ebene nur an der Quelle: %1, nur am Ziel: %2, an beiden Orten: %3, unbestätigt: %4."
+
+#: src/controllers/safefoldercontroller.cpp:534 src/controllers/safefoldercontroller.cpp:540
+msgid "Close other Index instances before resetting Safe Folder."
+msgstr "Schließen Sie alle anderen Instanzen von Index, bevor Sie den sicheren Ordner zurücksetzen."
+
+#: src/controllers/safefoldercontroller.cpp:552
+msgid "Could not finish resetting Safe Folder. Some files may already have been deleted."
+msgstr "Der sichere Ordner konnte nicht vollständig zurückgesetzt werden. Einige Dateien wurden möglicherweise bereits gelöscht."
+
+#: src/controllers/safefoldercontroller.cpp:554
+msgid "Could not remove the Safe Folder recovery marker."
+msgstr "Die Wiederherstellungsmarkierung des sicheren Ordners konnte nicht entfernt werden."
+
+#: src/controllers/safefoldercontroller.cpp:296
+msgid "AppArmor must enforce the nitrux-index-safefolder profile. Check that the updated Nitrux profiles are installed and loaded."
+msgstr "AppArmor muss das Profil nitrux-index-safefolder erzwingen. Prüfen Sie, ob die aktuellen Nitrux-Profile installiert und geladen sind."
+
+#: src/controllers/safefoldercontroller.cpp:300 src/controllers/safefoldercontroller.cpp:303
+#, kde-format
+msgid "Safe Folder helper failed at %1."
+msgstr "Der Hilfsprozess für den sicheren Ordner ist bei %1 fehlgeschlagen."

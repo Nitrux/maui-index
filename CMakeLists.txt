@@ -68,6 +68,7 @@ set(QT_NO_PRIVATE_MODULE_WARNING ON CACHE BOOL
     "MauiKit uses Qt's private WaylandClient API" FORCE)
 find_package(MauiKit4 ${REQUIRED_MAUIKIT_VERSION} REQUIRED COMPONENTS FileBrowsing Archiver Documents Terminal TextEditor)
 find_package(MauiKitAccounts4 ${REQUIRED_MAUIKIT_VERSION} REQUIRED)
+find_package(MauiKitSafeStorage4 ${REQUIRED_MAUIKIT_VERSION} CONFIG REQUIRED)
 find_package(MauiKitShare4 ${REQUIRED_MAUIKIT_VERSION} CONFIG REQUIRED)
 if(NOT TARGET MauiKit::Share)
     message(FATAL_ERROR "Index requires MauiKit Share built with BUILD_SHARE_UI=ON")
@@ -116,9 +117,20 @@ if (QT_KNOWN_POLICY_QTP0004)
     qt_policy(SET QTP0004 NEW)
 endif()
 
+include(GNUInstallDirs)
+option(INDEX_BUILD_TESTS "Build Index tests" ON)
+if(INDEX_BUILD_TESTS)
+    set(index_safe_test_helper TEST_TARGET index-safefolder-test)
+endif()
+mauikit_add_safestorage_helper(
+    TARGET index-safefolder
+    APPLICATION index
+    ORGANIZATION Maui
+    RUNTIME Index
+    PROFILE nitrux-index-safefolder
+    ${index_safe_test_helper})
 add_subdirectory(src)
 
-option(INDEX_BUILD_TESTS "Build asynchronous preview tests" OFF)
 if(INDEX_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)

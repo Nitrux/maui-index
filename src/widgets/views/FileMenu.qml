@@ -14,11 +14,12 @@ Maui.ContextualMenu
 {
     id: control
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-    readonly property bool canBookmark: !control.isExec && control.isDir
+    readonly property bool protectedItem: safeFolder.contains(itemUrl)
+    readonly property bool canBookmark: !protectedItem && !control.isExec && control.isDir
     readonly property bool hasDirectoryActions: control.isDir
     readonly property url itemUrl: control.item && control.item.path ? control.item.path : ""
     readonly property bool canDownload: !control.isDir && ["smb", "sftp", "ftp", "ftps", "dav", "davs", "fish"].indexOf(String(control.itemUrl).split(":")[0]) >= 0
-    readonly property bool canExtract: String(control.itemUrl).length > 0 && Arc.StaticArchive.isSupported(control.itemUrl)
+    readonly property bool canExtract: !protectedItem && String(control.itemUrl).length > 0 && Arc.StaticArchive.isSupported(control.itemUrl)
     readonly property bool showDirectorySection: canBookmark || hasDirectoryActions
     readonly property var selectedUris: control.item && control.item.path ? _browser.filterSelection(targetList ? String(targetList.path) : currentPath, String(control.item.path)) : []
 
@@ -72,7 +73,7 @@ Maui.ContextualMenu
     MenuItem
     {
         id: openWithMenuItem
-        enabled: !control.isExec
+        enabled: !control.isExec && !control.protectedItem
         text: i18n("Open With")
         icon.name: "document-open"
 
@@ -86,7 +87,7 @@ Maui.ContextualMenu
     {
         text: i18n("Share")
         icon.name: "document-share"
-        enabled: control.selectedUris.length > 0
+        enabled: !control.protectedItem && control.selectedUris.length > 0
         onTriggered: root.shareFiles(control.selectedUris)
     }
 
@@ -137,7 +138,7 @@ Maui.ContextualMenu
 
     MenuItem
     {
-        enabled: !control.isExec
+        enabled: !control.isExec && !control.protectedItem
         text: i18n("Copy")
         icon.name: "edit-copy"
         onTriggered:
@@ -148,7 +149,7 @@ Maui.ContextualMenu
 
     MenuItem
     {
-        enabled: !control.isExec
+        enabled: !control.isExec && !control.protectedItem
         text: i18n("Cut")
         icon.name: "edit-cut"
         onTriggered:
@@ -163,6 +164,19 @@ Maui.ContextualMenu
         text: i18n("Paste")
         icon.name: "edit-paste"
         onTriggered: _browser.paste()
+    }
+
+    MenuItem
+    {
+        visible: String(control.itemUrl).startsWith("file:///")
+        enabled: visible && !safeFolder.locking && !safeFolder.busy && control.selectedUris.length > 0
+        text: control.protectedItem ? i18n("Move out of Safe Folder") : i18n("Move to Safe Folder")
+        icon.name: control.protectedItem ? "object-unlocked" : "object-locked"
+        onTriggered: {
+            const urls = Array.from(control.selectedUris)
+            const exporting = control.protectedItem
+            control.runAfterClose(() => root.moveSafeFiles(urls, exporting))
+        }
     }
 
     MenuItem

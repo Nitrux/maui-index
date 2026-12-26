@@ -24,6 +24,241 @@ Maui.ApplicationWindow
 {
     id: root
     property var initPaths: []
+    property var afterUnlock: null
+    property bool closingAfterLock: false
+
+    function accessSafeFolder(callback) {
+        if (safeFolder.mountError) {
+            root.notify("dialog-error", i18n("Safe Folder"), i18n("Index could not verify the Safe Folder mount."))
+            return
+        }
+        if (!safeFolder.available) {
+            root.notify("dialog-error", i18n("Safe Folder"), i18n("Install gocryptfs and FUSE 3 to use Safe Folder."))
+            return
+        }
+        if (safeFolder.busy || safeFolder.locking)
+            return
+        if (!safeFolder.locked) {
+            if (callback)
+                callback()
+            return
+        }
+        safeAuth.createObject(root, {continuation: callback}).open()
+    }
+
+    function moveSafeFiles(urls, exporting) {
+        if (exporting)
+            safeDestination.createObject(root, {sources: urls}).open()
+        else
+            accessSafeFolder(() => safeFolder.transfer(urls, ""))
+    }
+
+    Connections
+    {
+        target: safeFolder
+        function onPrepareLock() {
+            if (root.selectionBar && Array.from(root.selectionBar.uris).some(url => safeFolder.contains(url)))
+                root.selectionBar.clear()
+        }
+        function onSourcesRemoved(urls) {
+            if (!root.selectionBar)
+                return
+            for (const uri of Array.from(root.selectionBar.uris)) {
+                if (urls.includes(String(uri)))
+                    root.selectionBar.removeAtUri(uri)
+            }
+        }
+        function onWarning(message) {
+            root.notify("dialog-warning", i18n("Safe Folder"), message)
+        }
+        function onFinished(action, error) {
+            const next = root.afterUnlock
+            root.afterUnlock = null
+            if (error.length) {
+                root.closingAfterLock = false
+                root.notify("dialog-error", i18n("Safe Folder"), error)
+                return
+            }
+            if (action === "unlock" && next && !root.closingAfterLock)
+                next()
+            if (action === "transfer" || action === "change") {
+                root.notify("object-locked", i18n("Safe Folder"), action === "transfer" ? i18n("Move complete.") : i18n("Passphrase changed."))
+            }
+            if (root.closingAfterLock) {
+                root.closingAfterLock = false
+                Qt.callLater(() => root.close())
+            }
+        }
+    }
+
+    Component
+    {
+        id: safeDestination
+        FB.FileDialog
+        {
+            id: destinationDialog
+            required property var sources
+            singleSelection: true
+            Component.onCompleted: {
+                browser.settings.onlyDirs = true
+                browser.settings.showThumbnails = Qt.binding(() => !safeFolder.contains(browser.currentPath) && appSettings.showThumbnails)
+            }
+            onUrlsSelected: urls => {
+                if (urls.length === 1 && !safeFolder.locked)
+                    safeFolder.transfer(sources, urls[0])
+            }
+            onClosed: destroy()
+            Connections {
+                target: safeFolder
+                function onPrepareLock() { destinationDialog.close() }
+            }
+        }
+    }
+
+    Maui.InfoDialog
+    {
+        id: unverifiedClose
+        property bool acknowledged: false
+        title: i18n("Close Index anyway?")
+        message: i18n("Index cannot verify that Safe Folder is locked. Its files may remain accessible after Index closes.")
+        standardButtons: Dialog.Yes | Dialog.Cancel
+        onAccepted: {
+            acknowledged = true
+            root.close()
+            acknowledged = false
+        }
+    }
+
+    Component
+    {
+        id: safeAuth
+        Maui.InfoDialog
+        {
+            id: auth
+            Connections {
+                target: safeFolder
+                function onPrepareLock() { auth.close() }
+            }
+            property bool changing: false
+            property var continuation: null
+            readonly property bool creating: !safeFolder.initialized
+            title: changing ? i18n("Change Passphrase") : creating ? i18n("Set up Safe Folder") : i18n("Unlock Safe Folder")
+            readonly property string passphraseWarning: i18n("If you forget your passphrase, you may permanently lose access to your files.")
+            message: changing ? passphraseWarning : ""
+            padding: 0
+            spacing: Maui.Style.space.small
+            width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+            height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+            Binding
+            {
+                target: auth.contentItem
+                property: "rightPadding"
+                value: Maui.Style.contentMargins + auth.contentItem.effectiveScrollBarWidth
+            }
+            Binding
+            {
+                target: auth.footer
+                property: "padding"
+                value: Maui.Style.contentMargins
+            }
+            standardButtons: Dialog.Apply | Dialog.Cancel
+            Component.onCompleted: {
+                const button = standardButton(Dialog.Apply)
+                button.text = changing ? i18n("Change") : creating ? i18n("Create") : i18n("Unlock")
+                button.enabled = Qt.binding(() => !safeFolder.busy && secret.text.length > 0
+                    && (!changing || currentSecret.text.length > 0)
+                    && (!(creating || changing) || (secret.text.length >= 12 && secret.text === confirmSecret.text)))
+            }
+            onOpened: (changing ? currentSecret : secret).forceActiveFocus()
+            onApplied: {
+                confirmSecret.clear()
+                root.afterUnlock = continuation
+                safeFolder.authenticate(changing ? currentSecret.text : secret.text, changing ? secret.text : "")
+                close()
+            }
+            onAboutToHide: {
+                currentSecret.clear()
+                secret.clear()
+                confirmSecret.clear()
+            }
+            onClosed: destroy()
+
+            Maui.FlexSectionItem
+            {
+                Layout.fillWidth: true
+                visible: auth.creating && !auth.changing
+                flat: false
+                iconSource: "emblem-warning"
+                label1.text: i18n("Keep your passphrase safe")
+                label2.text: auth.passphraseWarning
+                label2.wrapMode: Text.Wrap
+            }
+
+            Maui.FlexSectionItem
+            {
+                Layout.fillWidth: true
+                visible: auth.creating && !auth.changing
+                flat: false
+                iconSource: "emblem-warning"
+                label1.text: i18n("Protecting your privacy")
+                label2.text: i18n("Moving files to Safe Folder may leave behind previously generated thumbnails, search index entries, or copies created by other applications.")
+                label2.wrapMode: Text.Wrap
+            }
+
+            Maui.FlexSectionItem
+            {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
+                visible: auth.changing
+                label1.text: i18n("Current passphrase")
+                label2.text: i18n("Enter the passphrase you use to unlock Safe Folder.")
+                Maui.PasswordField
+                {
+                    id: currentSecret
+                    Layout.fillWidth: true
+                    inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase
+                    echoMode: TextInput.Password
+                }
+            }
+
+            Maui.FlexSectionItem
+            {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
+                label1.text: i18n("Passphrase")
+                label2.text: auth.creating || auth.changing ? i18n("Use a unique passphrase of at least 12 characters.") : i18n("Enter your Safe Folder passphrase.")
+                Maui.PasswordField
+                {
+                    id: secret
+                    Layout.fillWidth: true
+                    inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase
+                    echoMode: TextInput.Password
+                }
+            }
+
+            Maui.FlexSectionItem
+            {
+                flat: true
+                wide: false
+                leftPadding: 0
+                rightPadding: 0
+                visible: auth.creating || auth.changing
+                label1.text: i18n("Confirm passphrase")
+                label2.text: i18n("Enter the same passphrase again.")
+                Maui.PasswordField
+                {
+                    id: confirmSecret
+                    Layout.fillWidth: true
+                    inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase
+                    echoMode: TextInput.Password
+                }
+            }
+        }
+    }
     title: currentTab ? currentTab.title : ""
     color: "transparent"
     background: null
@@ -600,6 +835,18 @@ Maui.ApplicationWindow
 
     onClosing: (close) =>
                {
+                   if (!safeFolder.canClose(unverifiedClose.acknowledged)) {
+                       close.accepted = false
+                       if (!safeFolder.busy && safeFolder.mountError) {
+                           root.closingAfterLock = false
+                           unverifiedClose.open()
+                           return
+                       }
+                       if (!root.closingAfterLock)
+                           root.notify("object-locked", i18n("Safe Folder"), i18n("Waiting for Safe Folder operations to finish."))
+                       root.closingAfterLock = true
+                       return
+                   }
                    close.accepted = !settings.restoreSession
                    var tabs = []
 
@@ -611,7 +858,7 @@ Maui.ApplicationWindow
                        for(var j = 0; j < tab.model.count; j++)
                        {
                            const browser = tab.model.get(j)
-                           const tabMap = {'path': browser.currentPath}
+                           const tabMap = {'path': safeFolder.contains(browser.currentPath) ? FB.FM.homePath() : browser.currentPath}
                            tabPaths.push(tabMap)
 
                        }
@@ -717,6 +964,14 @@ Maui.ApplicationWindow
         id: _openWithDialogComponent
         FB.OpenWithDialog
         {
+            id: openWithDialog
+            Connections {
+                target: safeFolder
+                function onPrepareLock() {
+                    if (Array.from(openWithDialog.urls).some(url => safeFolder.contains(url)))
+                        openWithDialog.close()
+                }
+            }
             onClosed:
             {
                 root.restoreBrowserFocus()
@@ -1862,6 +2117,7 @@ Maui.ApplicationWindow
                             MenuItem
                             {
                                 text: i18n("Bookmark")
+                                enabled: !safeFolder.contains(_pathBarmenu.path)
                                 icon.name: "bookmark-new"
                                 onTriggered: currentBrowser.bookmarkFolder([_pathBarmenu.path])
                             }
@@ -2032,9 +2288,9 @@ Maui.ApplicationWindow
             currentTab.split(currentBrowser.currentPath, Qt.Horizontal)
     }
 
-    function openConfigDialog()
+    function openConfigDialog(showSafeFolder = false)
     {
-        var dialog = _configDialogComponent.createObject(root)
+        var dialog = _configDialogComponent.createObject(root, {showSafeFolder: showSafeFolder})
         dialog.open()
     }
 
@@ -2232,7 +2488,7 @@ Maui.ApplicationWindow
 
     function tagFiles(urls)
     {
-        if(urls.length < 1)
+        if(urls.length < 1 || Array.from(urls).some(url => safeFolder.contains(url)))
         {
             return
         }
@@ -2253,13 +2509,10 @@ Maui.ApplicationWindow
      **/
     function openWith(urls)
     {
-        if(urls.length <= 0)
-        {
+        if (urls.length === 0 || Array.from(urls).some(url => safeFolder.contains(url)))
             return
-        }
 
-        var dialog = _openWithDialogComponent.createObject(root, {'urls': urls})
-        dialog.open()
+        _openWithDialogComponent.createObject(root, {'urls': urls}).open()
     }
 
     /**
@@ -2277,11 +2530,14 @@ Maui.ApplicationWindow
             const path = String(url)
             files.push(path.startsWith("/") ? sharedFiles.folderUrl(path) : url)
         }
-        _shareSheet.shareFiles(files)
+        if (!files.some(url => safeFolder.contains(url)))
+            _shareSheet.shareFiles(files)
     }
 
     function openPreview(url)
     {
+        if (safeFolder.contains(url) && (safeFolder.locked || safeFolder.locking || safeFolder.mountError))
+            return
         var dialog = _previewerComponent.createObject(root)
         dialog.previewer.setData(url)
         dialog.open()

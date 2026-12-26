@@ -13,7 +13,17 @@ Item
     focus: !control.compact
     implicitHeight: previewLayout.implicitHeight
     property url currentUrl: ""
+    readonly property bool protectedFile: safeFolder.contains(currentUrl)
     property bool compact: false
+    property url previewHandle: ""
+    readonly property url contentUrl: protectedFile ? previewHandle : currentUrl
+    function releaseHandle() {
+        if (String(previewHandle).length) {
+            safeFolder.releasePreview(previewHandle)
+            previewHandle = ""
+        }
+    }
+    Component.onDestruction: releaseHandle()
 
     ListModel { id: infoModel }
     readonly property string title : String(iteminfo.label || "")
@@ -30,7 +40,7 @@ Item
         }
         else if (Object.keys(iteminfo).length > 0)
         {
-            directoryInfo.url = control.isDir ? control.currentUrl : ""
+            directoryInfo.url = control.isDir && !control.protectedFile ? control.currentUrl : ""
             control.show()
         }
     }
@@ -38,6 +48,7 @@ Item
     onCurrentUrlChanged:
     {
         previewLoader.source = ""
+        releaseHandle()
         directoryInfo.url = ""
         infoModel.clear()
         isDir = false
@@ -62,8 +73,11 @@ Item
                         || FB.FM.checkFileType(FB.FMList.AUDIO, resolvedMime)))
                 control.iteminfo.thumbnail = "image://thumbnailer/priority/" + control.currentUrl
 
+            if (control.protectedFile)
+                control.iteminfo.thumbnail = ""
+
             control.isDir = info.isdir === true || info.isdir === "true"
-            directoryInfo.url = control.isDir ? control.currentUrl : ""
+            directoryInfo.url = control.isDir && !control.protectedFile ? control.currentUrl : ""
             control.initModel()
             control.show()
         }
@@ -97,7 +111,7 @@ Item
             Layout.fillWidth: true
             visible: !control.compact && count > 0
             allowEditMode: true
-            list.urls: [control.currentUrl]
+            list.urls: control.protectedFile ? [] : [control.currentUrl]
             list.strict: false
 
             onTagRemovedClicked: (index) => list.removeFromUrls(index)
@@ -108,7 +122,7 @@ Item
         {
             id: detailsCard
             Layout.fillWidth: true
-            visible: !control.compact
+            visible: !control.compact && !control.protectedFile
             Layout.topMargin: Maui.Style.space.medium
             color: Maui.Theme.alternateBackgroundColor
             radius: Maui.Style.radiusV
@@ -160,9 +174,9 @@ Item
         FileProperties
         {
             Layout.fillWidth: true
-            visible: !control.compact
+            visible: !control.compact && !control.protectedFile
             Layout.alignment: Qt.AlignCenter
-            url: control.currentUrl
+            url: control.protectedFile ? "" : control.currentUrl
             spacing: parent.spacing
         }
     }
@@ -189,7 +203,7 @@ Item
         }else if(FB.FM.checkFileType(FB.FMList.DOCUMENT, iteminfo.mime))
         {
             source = "DocumentPreview.qml"
-        }else if(Arc.StaticArchive.isSupported(iteminfo.path))
+        }else if(!control.protectedFile && Arc.StaticArchive.isSupported(iteminfo.path))
         {
             source = "CompressedPreview.qml"
         }else if(FB.FM.checkFileType(FB.FMList.FONT, iteminfo.mime))
@@ -198,6 +212,12 @@ Item
         }else
         {
             source = "DefaultPreview.qml"
+        }
+
+        if (control.protectedFile && source !== "DefaultPreview.qml" && !String(control.previewHandle).length) {
+            control.previewHandle = safeFolder.preview(control.currentUrl)
+            if (!String(control.previewHandle).length)
+                source = "DefaultPreview.qml"
         }
 
         if (previewLoader.source == source)

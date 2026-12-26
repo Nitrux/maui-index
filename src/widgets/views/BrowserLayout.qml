@@ -41,14 +41,23 @@ Item
     Maui.Controls.toolTipText: safeTitle(browser.currentPath)
     Maui.Controls.iconName: "folder"
 
+    readonly property bool protectedTab: (count > 0 && model.get(0) && model.get(0).protectedLocation)
+                                         || (count > 1 && model.get(1) && model.get(1).protectedLocation) || false
+    onProtectedTabChanged: {
+        if (protectedTab) {
+            previewSource = ""
+            previewResult = null
+        }
+    }
+
     function capturePreview()
     {
-        if (!control.visible || control.width <= 0 || control.height <= 0)
+        if (control.protectedTab || !control.visible || control.width <= 0 || control.height <= 0)
             return
 
         control.grabToImage(function(result)
         {
-            if (result && result.url)
+            if (!control.protectedTab && result && result.url)
             {
                 control.previewResult = result
                 control.previewSource = result.url

@@ -23,6 +23,17 @@ Maui.PopupPage
 
     onOpened: _previewer.forceActiveFocus()
 
+    Connections
+    {
+        target: safeFolder
+        function onPrepareLock() {
+            if (_previewer.protectedFile) {
+                _previewer.currentUrl = ""
+                control.close()
+            }
+        }
+    }
+
     FilePreviewer
     {
         id: _previewer
@@ -41,7 +52,7 @@ Maui.PopupPage
     footBar.rightContent: [
         ToolButton
         {
-            visible: !Arc.StaticArchive.isSupported(_previewer.currentUrl)
+            visible: !_previewer.protectedFile && !Arc.StaticArchive.isSupported(_previewer.currentUrl)
             icon.name: "document-open"
             display: AbstractButton.IconOnly
             focusPolicy: Qt.NoFocus

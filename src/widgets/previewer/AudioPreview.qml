@@ -44,7 +44,7 @@ Item
     MediaPlayer
     {
         id: player
-        source: currentUrl
+        source: contentUrl
         autoPlay: appSettings.autoPlayPreviews
         property string title: String(player.metaData.value(MediaMetaData.Title) || "")
 
