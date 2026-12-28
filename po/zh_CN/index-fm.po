@@ -2261,3 +2261,27 @@ msgstr "AppArmor 必须以强制模式运行 nitrux-index-safefolder 配置文�
 #, kde-format
 msgid "Safe Folder helper failed at %1."
 msgstr "安全文件夹辅助程序在 %1 处失败。"
+
+#: src/widgets/views/SettingsDialog.qml:736
+msgid "Another session is using this identity. Index will retry automatically."
+msgstr "另一个会话正在使用此身份。Index 将自动重试。"
+
+#: src/widgets/views/SettingsDialog.qml:738
+msgid "Check access to the storage configuration directory."
+msgstr "请检查存储配置目录的访问权限。"
+
+#: src/widgets/views/SettingsDialog.qml:739
+msgid "Check the identity file and its permissions."
+msgstr "请检查身份文件及其权限。"
+
+#: src/widgets/views/SettingsDialog.qml:740
+msgid "No storage port is available. Close another sharing session and try again."
+msgstr "没有可用的存储端口。请关闭另一个共享会话后重试。"
+
+#: src/widgets/views/SettingsDialog.qml:741
+msgid "Discovery is unavailable. Enter the address and port manually."
+msgstr "无法自动发现设备。请手动输入地址和端口。"
+
+#: src/widgets/views/SettingsDialog.qml:748
+msgid "Retry"
+msgstr "重试"

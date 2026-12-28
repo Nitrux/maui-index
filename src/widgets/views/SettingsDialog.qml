@@ -725,6 +725,33 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
+                    Layout.fillWidth: true
+                    visible: !!sharedStorage.startupError
+                    flat: false
+                    iconSource: sharedStorage.deviceId ? "emblem-warning" : "emblem-error"
+                    label1.text: sharedStorage.deviceId ? i18n("Storage Sharing") : i18n("Device identity unavailable")
+                    label2.wrapMode: Text.Wrap
+                    label2.text: {
+                        switch (sharedStorage.startupError) {
+                        case "busy": return i18n("Another session is using this identity. Index will retry automatically.")
+                        case "directory":
+                        case "lock": return i18n("Check access to the storage configuration directory.")
+                        case "identity": return i18n("Check the identity file and its permissions.")
+                        case "listen": return i18n("No storage port is available. Close another sharing session and try again.")
+                        case "discovery": return i18n("Discovery is unavailable. Enter the address and port manually.")
+                        default: return i18n("Could not start storage sharing.")
+                        }
+                    }
+                    Button
+                    {
+                        visible: !sharedStorage.deviceId && sharedStorage.startupError !== "busy"
+                        text: i18n("Retry")
+                        onClicked: sharedStorage.retryIdentity()
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
                     label1.text: i18n("Share on the Local Network")
                     label2.text: sharedStorage.enabled ? i18n("Listening on TCP port %1", sharedStorage.port)
                                                        : i18n("Sharing stops when Index exits.")
@@ -737,7 +764,8 @@ Maui.SettingsDialog
                         enabled: sharedStorage.deviceId.length > 0
                         onToggled: {
                             if (checked) {
-                                sharing.result(sharedStorage.start(), i18n("Could not start storage sharing."))
+                                sharing.feedback = ""
+                                sharedStorage.start()
                                 checked = Qt.binding(() => sharedStorage.enabled)
                             } else {
                                 sharedStorage.stop()

@@ -2398,3 +2398,27 @@ msgstr "O AppArmor deve aplicar o perfil nitrux-index-safefolder em modo enforce
 #, kde-format
 msgid "Safe Folder helper failed at %1."
 msgstr "O processo auxiliar da pasta segura falhou em %1."
+
+#: src/widgets/views/SettingsDialog.qml:736
+msgid "Another session is using this identity. Index will retry automatically."
+msgstr "Outra sessão usa esta identidade. O Index tentará novamente automaticamente."
+
+#: src/widgets/views/SettingsDialog.qml:738
+msgid "Check access to the storage configuration directory."
+msgstr "Verifique o acesso à pasta de configuração do armazenamento."
+
+#: src/widgets/views/SettingsDialog.qml:739
+msgid "Check the identity file and its permissions."
+msgstr "Verifique o arquivo de identidade e suas permissões."
+
+#: src/widgets/views/SettingsDialog.qml:740
+msgid "No storage port is available. Close another sharing session and try again."
+msgstr "Não há portas disponíveis para o armazenamento. Feche outra sessão e tente novamente."
+
+#: src/widgets/views/SettingsDialog.qml:741
+msgid "Discovery is unavailable. Enter the address and port manually."
+msgstr "A descoberta está indisponível. Digite o endereço e a porta manualmente."
+
+#: src/widgets/views/SettingsDialog.qml:748
+msgid "Retry"
+msgstr "Tentar novamente"

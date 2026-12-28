@@ -2475,3 +2475,27 @@ msgstr "Le profil nitrux-index-safefolder doit être en mode application dans Ap
 #, kde-format
 msgid "Safe Folder helper failed at %1."
 msgstr "Échec du processus auxiliaire du dossier sécurisé à l’étape %1."
+
+#: src/widgets/views/SettingsDialog.qml:736
+msgid "Another session is using this identity. Index will retry automatically."
+msgstr "Une autre session utilise cette identité. Index réessaiera automatiquement."
+
+#: src/widgets/views/SettingsDialog.qml:738
+msgid "Check access to the storage configuration directory."
+msgstr "Vérifiez l’accès au dossier de configuration du partage de stockage."
+
+#: src/widgets/views/SettingsDialog.qml:739
+msgid "Check the identity file and its permissions."
+msgstr "Vérifiez le fichier d’identité et ses permissions."
+
+#: src/widgets/views/SettingsDialog.qml:740
+msgid "No storage port is available. Close another sharing session and try again."
+msgstr "Aucun port disponible pour le stockage. Fermez une autre session et réessayez."
+
+#: src/widgets/views/SettingsDialog.qml:741
+msgid "Discovery is unavailable. Enter the address and port manually."
+msgstr "Détection indisponible. Saisissez manuellement l’adresse et le port."
+
+#: src/widgets/views/SettingsDialog.qml:748
+msgid "Retry"
+msgstr "Réessayer"
