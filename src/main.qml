@@ -296,6 +296,8 @@ Maui.ApplicationWindow
     readonly property alias selectionBar : _browserView.selectionBar
     readonly property alias pathBar: _headBarMiddleLoader.item
 
+    readonly property int fileBrowsingTabCount: _browserView.browserList.count
+    readonly property int fileBrowsingPaneCount: currentTab ? currentTab.count : 0
     readonly property alias currentTab : _browserView.currentTab
     readonly property alias currentSplit : _browserView.currentSplit
     readonly property FB.FileBrowser currentBrowser : currentSplit.browser
