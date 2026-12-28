@@ -281,7 +281,7 @@ Maui.ContextualMenu
             restoreMode: Binding.RestoreBindingOrValue
         }
 
-        onFolderColorPicked:
+        onFolderColorPicked: function(color)
         {
             (control.targetList || currentBrowser.currentFMList).setDirIcon(control.index, color)
             control.close()
