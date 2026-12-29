@@ -2285,3 +2285,35 @@ msgstr "无法自动发现设备。请手动输入地址和端口。"
 #: src/widgets/views/SettingsDialog.qml:748
 msgid "Retry"
 msgstr "重试"
+
+#: src/controllers/sharingfirewall.cpp:124
+msgid "Waiting for authorization…"
+msgstr "正在等待授权…"
+
+#: src/controllers/sharingfirewall.cpp:130
+msgid "Fling on %1 (%2) for up to 10 min."
+msgstr "允许 Fling 在 %1（%2）上访问最多 10 分钟。"
+
+#: src/controllers/sharingfirewall.cpp:131
+msgid "%1 (%2) while storage sharing is on."
+msgstr "存储共享开启期间允许访问 %1（%2）。"
+
+#: src/controllers/sharingfirewall.cpp:208
+msgid "Could not identify the local network. Check the firewall in Cinderward."
+msgstr "无法识别本地网络。请在 Cinderward 中检查防火墙。"
+
+#: src/controllers/sharingfirewall.cpp:225
+msgid "Could not check the sharing service. Check the firewall in Cinderward."
+msgstr "无法检查共享服务。请在 Cinderward 中检查防火墙。"
+
+#: src/controllers/sharingfirewall.cpp:259
+msgid "Access was not granted for %1 (%2). Check the firewall or try again."
+msgstr "未获准访问 %1（%2）。请检查防火墙或重试。"
+
+#: src/main.qml:330 src/widgets/views/SettingsDialog.qml:783
+msgid "Firewall access"
+msgstr "防火墙放行"
+
+#: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
+msgid "Allow"
+msgstr "允许"

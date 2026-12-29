@@ -2475,3 +2475,35 @@ msgstr "Die Suche ist nicht verfügbar. Gib Adresse und Port manuell ein."
 #: src/widgets/views/SettingsDialog.qml:748
 msgid "Retry"
 msgstr "Erneut versuchen"
+
+#: src/controllers/sharingfirewall.cpp:124
+msgid "Waiting for authorization…"
+msgstr "Warten auf Autorisierung…"
+
+#: src/controllers/sharingfirewall.cpp:130
+msgid "Fling on %1 (%2) for up to 10 min."
+msgstr "Fling auf %1 (%2) für bis zu 10 Min."
+
+#: src/controllers/sharingfirewall.cpp:131
+msgid "%1 (%2) while storage sharing is on."
+msgstr "%1 (%2) bei aktiver Speicherfreigabe."
+
+#: src/controllers/sharingfirewall.cpp:208
+msgid "Could not identify the local network. Check the firewall in Cinderward."
+msgstr "Das lokale Netzwerk konnte nicht ermittelt werden. Prüfen Sie die Firewall in Cinderward."
+
+#: src/controllers/sharingfirewall.cpp:225
+msgid "Could not check the sharing service. Check the firewall in Cinderward."
+msgstr "Der Freigabedienst konnte nicht geprüft werden. Prüfen Sie die Firewall in Cinderward."
+
+#: src/controllers/sharingfirewall.cpp:259
+msgid "Access was not granted for %1 (%2). Check the firewall or try again."
+msgstr "Zugriff auf %1 (%2) wurde nicht gewährt. Prüfen Sie die Firewall oder versuchen Sie es erneut."
+
+#: src/main.qml:330 src/widgets/views/SettingsDialog.qml:783
+msgid "Firewall access"
+msgstr "Firewall-Zugriff"
+
+#: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
+msgid "Allow"
+msgstr "Erlauben"

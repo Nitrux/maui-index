@@ -10,6 +10,7 @@ set(index_SRCS
     index.cpp
     controllers/networkpasswordmanager.cpp
     controllers/sharedfiles.cpp
+    controllers/sharingfirewall.cpp
     controllers/filepreviewer.cpp
 
     controllers/dirinfo.cpp
@@ -93,6 +94,7 @@ target_link_libraries(${PROJECT_NAME}
     KF6::KIOFileWidgets
     Qt6::Concurrent
     Qt6::DBus
+    Qt6::Network
     Qt6::Widgets)
 
 target_link_libraries(${PROJECT_NAME}

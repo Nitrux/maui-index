@@ -1592,3 +1592,35 @@ msgstr ""
 #: src/widgets/views/SettingsDialog.qml:748
 msgid "Retry"
 msgstr ""
+
+#: src/controllers/sharingfirewall.cpp:124
+msgid "Waiting for authorization…"
+msgstr ""
+
+#: src/controllers/sharingfirewall.cpp:130
+msgid "Fling on %1 (%2) for up to 10 min."
+msgstr ""
+
+#: src/controllers/sharingfirewall.cpp:131
+msgid "%1 (%2) while storage sharing is on."
+msgstr ""
+
+#: src/controllers/sharingfirewall.cpp:208
+msgid "Could not identify the local network. Check the firewall in Cinderward."
+msgstr ""
+
+#: src/controllers/sharingfirewall.cpp:225
+msgid "Could not check the sharing service. Check the firewall in Cinderward."
+msgstr ""
+
+#: src/controllers/sharingfirewall.cpp:259
+msgid "Access was not granted for %1 (%2). Check the firewall or try again."
+msgstr ""
+
+#: src/main.qml:330 src/widgets/views/SettingsDialog.qml:783
+msgid "Firewall access"
+msgstr ""
+
+#: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
+msgid "Allow"
+msgstr ""

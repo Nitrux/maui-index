@@ -316,6 +316,27 @@ Maui.ApplicationWindow
     {
         id: _shareSheet
         storageSession: sharedStorage
+        Component.onCompleted: {
+            if ("localNetworkNotice" in direct)
+                direct.localNetworkNotice = firewallNotice
+        }
+        readonly property Component firewallNotice: Component {
+            Maui.FlexSectionItem {
+                Component.onCompleted: flingFirewall.watch(true)
+                Component.onDestruction: flingFirewall.watch(false)
+                enabled: flingFirewall.message.length > 0
+                flat: false
+                iconSource: "emblem-warning"
+                label1.text: i18n("Firewall access")
+                label2.text: flingFirewall.message
+                label2.wrapMode: Text.Wrap
+                Button {
+                    visible: flingFirewall.canRequest
+                    text: i18n("Allow")
+                    onClicked: flingFirewall.allow()
+                }
+            }
+        }
         openFolder: folder => root.openTab(folder.toString())
         uploadFile: (device, folder, url) => sharedFiles.upload(device, folder, "", url)
     }

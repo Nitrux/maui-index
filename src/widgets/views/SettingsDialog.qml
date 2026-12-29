@@ -774,6 +774,23 @@ Maui.SettingsDialog
                     }
                 }
 
+                Maui.FlexSectionItem
+                {
+                    Layout.fillWidth: true
+                    visible: sharedStorage.enabled && storageFirewall.message.length > 0
+                    flat: false
+                    iconSource: "emblem-warning"
+                    label1.text: i18n("Firewall access")
+                    label2.text: storageFirewall.message
+                    label2.wrapMode: Text.Wrap
+                    Button
+                    {
+                        visible: storageFirewall.canRequest
+                        text: i18n("Allow")
+                        onClicked: storageFirewall.allow()
+                    }
+                }
+
                 Maui.TextField
                 {
                     Layout.fillWidth: true

@@ -62,7 +62,7 @@ include(ECMSourceVersionControl)
 include(ECMFindQmlModule)
 include(FeatureSummary)
 
-find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core Concurrent DBus Multimedia Qml Quick QuickControls2 Sql Widgets)
+find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core Concurrent DBus Network Multimedia Qml Quick QuickControls2 Sql Widgets)
 find_package(KF6 ${REQUIRED_KF_VERSION} REQUIRED COMPONENTS I18n CoreAddons Archive KIO)
 set(QT_NO_PRIVATE_MODULE_WARNING ON CACHE BOOL
     "MauiKit uses Qt's private WaylandClient API" FORCE)

@@ -2422,3 +2422,35 @@ msgstr "A descoberta está indisponível. Digite o endereço e a porta manualmen
 #: src/widgets/views/SettingsDialog.qml:748
 msgid "Retry"
 msgstr "Tentar novamente"
+
+#: src/controllers/sharingfirewall.cpp:124
+msgid "Waiting for authorization…"
+msgstr "Aguardando autorização…"
+
+#: src/controllers/sharingfirewall.cpp:130
+msgid "Fling on %1 (%2) for up to 10 min."
+msgstr "Fling em %1 (%2) por até 10 min."
+
+#: src/controllers/sharingfirewall.cpp:131
+msgid "%1 (%2) while storage sharing is on."
+msgstr "%1 (%2) enquanto o armazenamento estiver compartilhado."
+
+#: src/controllers/sharingfirewall.cpp:208
+msgid "Could not identify the local network. Check the firewall in Cinderward."
+msgstr "Não foi possível identificar a rede local. Verifique o firewall no Cinderward."
+
+#: src/controllers/sharingfirewall.cpp:225
+msgid "Could not check the sharing service. Check the firewall in Cinderward."
+msgstr "Não foi possível verificar o serviço de compartilhamento. Verifique o firewall no Cinderward."
+
+#: src/controllers/sharingfirewall.cpp:259
+msgid "Access was not granted for %1 (%2). Check the firewall or try again."
+msgstr "O acesso em %1 (%2) não foi autorizado. Verifique o firewall ou tente novamente."
+
+#: src/main.qml:330 src/widgets/views/SettingsDialog.qml:783
+msgid "Firewall access"
+msgstr "Acesso pelo firewall"
+
+#: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
+msgid "Allow"
+msgstr "Permitir"
