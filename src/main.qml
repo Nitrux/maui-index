@@ -317,6 +317,8 @@ Maui.ApplicationWindow
         id: _shareSheet
         storageSession: sharedStorage
         Component.onCompleted: {
+            if ("stunServer" in direct)
+                direct.stunServer = Qt.binding(() => appSettings.flingStunServer)
             if ("localNetworkNotice" in direct)
                 direct.localNetworkNotice = firewallNotice
             if ("internetNetworkNotice" in direct)
@@ -772,6 +774,7 @@ Maui.ApplicationWindow
         property bool deleteToTrash: true
         property bool replaceConflicts: false
         property var networkServers: []
+        property string flingStunServer: ""
 
         property int viewType : FB.FMList.LIST_VIEW
         property int listSize : 0 // s-m-l-x-xl

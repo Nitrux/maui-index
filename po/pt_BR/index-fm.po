@@ -1870,9 +1870,6 @@ msgstr "A rápida raposa marrom salta sobre o cão preguiçoso."
 #~ msgid "Search or Filter"
 #~ msgstr "Pesquisar ou filtrar"
 
-#~ msgid "Advanced"
-#~ msgstr "Avançado"
-
 #~ msgid "%1 Directories - %2 Files"
 #~ msgstr "%1 Pastas - %2 Arquivos"
 
@@ -2458,3 +2455,19 @@ msgstr "Permitir"
 #: src/controllers/sharingfirewall.cpp:156
 msgid "Allow Internet connections on %1 port %2 until pairing ends?"
 msgstr "Permitir conexões da Internet na porta %1 %2 até o fim do pareamento?"
+
+#: src/widgets/views/SettingsDialog.qml:527
+msgid "Advanced"
+msgstr "Avançado"
+
+#: src/widgets/views/SettingsDialog.qml:531 src/widgets/views/SettingsDialog.qml:540
+msgid "Fling STUN server"
+msgstr "Servidor STUN do Fling"
+
+#: src/widgets/views/SettingsDialog.qml:532
+msgid "Optional. The server sees your IP address. Files go directly to the other device."
+msgstr "Opcional. O servidor vê seu endereço IP. Os arquivos são enviados diretamente ao outro dispositivo."
+
+#: src/widgets/views/SettingsDialog.qml:539
+msgid "Server (host:port)"
+msgstr "Servidor (host:porta)"

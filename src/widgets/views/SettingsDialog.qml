@@ -524,6 +524,28 @@ Maui.SettingsDialog
 
     Maui.SectionGroup
     {
+        title: i18n("Advanced")
+
+        Maui.FlexSectionItem
+        {
+            label1.text: i18n("Fling STUN server")
+            label2.text: i18n("Optional. The server sees your IP address. Files go directly to the other device.")
+            label2.wrapMode: Text.Wrap
+        }
+
+        Maui.TextField
+        {
+            Layout.fillWidth: true
+            placeholderText: i18n("Server (host:port)")
+            Accessible.name: i18n("Fling STUN server")
+            text: appSettings.flingStunServer
+            onTextEdited: appSettings.flingStunServer = text.trim()
+            onCleared: appSettings.flingStunServer = ""
+        }
+    }
+
+    Maui.SectionGroup
+    {
         title: i18n("Embedded Terminal")
 
         Maui.FlexSectionItem

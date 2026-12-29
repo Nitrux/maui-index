@@ -2321,3 +2321,19 @@ msgstr "允许"
 #: src/controllers/sharingfirewall.cpp:156
 msgid "Allow Internet connections on %1 port %2 until pairing ends?"
 msgstr "允许通过 %1 端口 %2 接收互联网连接，直至配对结束吗？"
+
+#: src/widgets/views/SettingsDialog.qml:527
+msgid "Advanced"
+msgstr "高级"
+
+#: src/widgets/views/SettingsDialog.qml:531 src/widgets/views/SettingsDialog.qml:540
+msgid "Fling STUN server"
+msgstr "Fling STUN 服务器"
+
+#: src/widgets/views/SettingsDialog.qml:532
+msgid "Optional. The server sees your IP address. Files go directly to the other device."
+msgstr "可选。服务器可以看到你的 IP 地址。文件会直接发送到另一台设备。"
+
+#: src/widgets/views/SettingsDialog.qml:539
+msgid "Server (host:port)"
+msgstr "服务器（主机:端口）"

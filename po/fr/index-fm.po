@@ -1875,9 +1875,6 @@ msgstr "Portez ce vieux whisky au juge blond qui fume."
 #~ msgid "Search or Filter"
 #~ msgstr "Rechercher ou filtrer"
 
-#~ msgid "Advanced"
-#~ msgstr "Avancé"
-
 #~ msgid "%1 Directories - %2 Files"
 #~ msgstr "%1 Dossiers - %2 Fichiers"
 
@@ -2535,3 +2532,19 @@ msgstr "Autoriser"
 #: src/controllers/sharingfirewall.cpp:156
 msgid "Allow Internet connections on %1 port %2 until pairing ends?"
 msgstr "Autoriser les connexions Internet sur le port %1 %2 jusqu’à la fin de l’appairage ?"
+
+#: src/widgets/views/SettingsDialog.qml:527
+msgid "Advanced"
+msgstr "Avancé"
+
+#: src/widgets/views/SettingsDialog.qml:531 src/widgets/views/SettingsDialog.qml:540
+msgid "Fling STUN server"
+msgstr "Serveur STUN de Fling"
+
+#: src/widgets/views/SettingsDialog.qml:532
+msgid "Optional. The server sees your IP address. Files go directly to the other device."
+msgstr "Facultatif. Le serveur voit votre adresse IP. Les fichiers sont envoyés directement à l’autre appareil."
+
+#: src/widgets/views/SettingsDialog.qml:539
+msgid "Server (host:port)"
+msgstr "Serveur (hôte:port)"

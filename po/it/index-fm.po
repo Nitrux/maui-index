@@ -1870,9 +1870,6 @@ msgstr "Quel fez sghembo copre davanti."
 #~ msgid "Search or Filter"
 #~ msgstr "Cerca o filtra"
 
-#~ msgid "Advanced"
-#~ msgstr "Avanzate"
-
 #~ msgid "%1 Directories - %2 Files"
 #~ msgstr "%1 cartelle - %2 file"
 
@@ -2527,3 +2524,19 @@ msgstr "Consenti"
 #: src/controllers/sharingfirewall.cpp:156
 msgid "Allow Internet connections on %1 port %2 until pairing ends?"
 msgstr "Consentire le connessioni Internet sulla porta %1 %2 fino al termine dell’associazione?"
+
+#: src/widgets/views/SettingsDialog.qml:527
+msgid "Advanced"
+msgstr "Avanzate"
+
+#: src/widgets/views/SettingsDialog.qml:531 src/widgets/views/SettingsDialog.qml:540
+msgid "Fling STUN server"
+msgstr "Server STUN di Fling"
+
+#: src/widgets/views/SettingsDialog.qml:532
+msgid "Optional. The server sees your IP address. Files go directly to the other device."
+msgstr "Facoltativo. Il server vede il tuo indirizzo IP. I file vengono inviati direttamente all’altro dispositivo."
+
+#: src/widgets/views/SettingsDialog.qml:539
+msgid "Server (host:port)"
+msgstr "Server (host:porta)"

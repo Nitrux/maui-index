@@ -2511,3 +2511,19 @@ msgstr "Erlauben"
 #: src/controllers/sharingfirewall.cpp:156
 msgid "Allow Internet connections on %1 port %2 until pairing ends?"
 msgstr "Internetverbindungen über %1-Port %2 bis zum Ende der Kopplung erlauben?"
+
+#: src/widgets/views/SettingsDialog.qml:527
+msgid "Advanced"
+msgstr "Erweitert"
+
+#: src/widgets/views/SettingsDialog.qml:531 src/widgets/views/SettingsDialog.qml:540
+msgid "Fling STUN server"
+msgstr "STUN-Server für Fling"
+
+#: src/widgets/views/SettingsDialog.qml:532
+msgid "Optional. The server sees your IP address. Files go directly to the other device."
+msgstr "Optional. Der Server sieht deine IP-Adresse. Dateien werden direkt an das andere Gerät gesendet."
+
+#: src/widgets/views/SettingsDialog.qml:539
+msgid "Server (host:port)"
+msgstr "Server (Host:Port)"
