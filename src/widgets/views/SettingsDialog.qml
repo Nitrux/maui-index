@@ -741,7 +741,7 @@ Maui.SettingsDialog
             Component.onCompleted: storageNetwork.inspect(true)
             Component.onDestruction: storageNetwork.inspect(false)
             title: i18n("Storage Sharing")
-            property string deviceId: ""
+            property string deviceId: sharedStorage.devices.length === 1 ? sharedStorage.devices[0].id : ""
             readonly property var device: sharedStorage.devices.find(entry => entry.id === deviceId)
             property string feedback: ""
 
@@ -791,22 +791,22 @@ Maui.SettingsDialog
                     label2.wrapMode: Text.Wrap
                 }
 
+                CheckBox
+                {
+                    text: i18n("Show VPNs and virtual networks")
+                    enabled: !sharedStorage.enabled && !storageNetwork.starting
+                    checked: storageNetwork.includeVirtual
+                    onToggled: storageNetwork.includeVirtual = checked
+                }
+
                 ComboBox
                 {
                     Layout.fillWidth: true
                     visible: storageNetwork.selected >= 0
-                    enabled: !sharedStorage.enabled
+                    enabled: !sharedStorage.enabled && !storageNetwork.starting
                     model: storageNetwork.networks
                     currentIndex: storageNetwork.selected
                     onActivated: index => storageNetwork.selectNetwork(index)
-                }
-
-                CheckBox
-                {
-                    text: i18n("Show VPNs and virtual networks")
-                    enabled: !sharedStorage.enabled
-                    checked: storageNetwork.includeVirtual
-                    onToggled: storageNetwork.includeVirtual = checked
                 }
 
                 CheckBox
@@ -821,19 +821,20 @@ Maui.SettingsDialog
                 {
                     label1.text: i18n("Share on the Local Network")
                     label2.text: sharedStorage.enabled ? i18n("Listening on TCP port %1", sharedStorage.port)
-                                                       : i18n("Sharing stops when Index exits.")
+                        : storageNetwork.starting ? i18n("Checking the network…")
+                        : !storageNetwork.trusted ? i18n("Trust the selected network to enable sharing.")
+                        : i18n("Enable sharing on both devices.")
+                    label2.wrapMode: Text.Wrap
                     Switch
                     {
-                        checked: sharedStorage.enabled
-                        ToolTip.text: i18n("Both devices must enable sharing and authorize each other. Only folders you select are accessible.")
-                        ToolTip.visible: hovered || visualFocus
-                        Accessible.description: ToolTip.text
-                        enabled: sharedStorage.deviceId.length > 0 && storageNetwork.trusted
+                        checked: sharedStorage.enabled || storageNetwork.starting
+                        enabled: !storageNetwork.starting && (sharedStorage.enabled
+                            || (sharedStorage.deviceId.length > 0 && storageNetwork.trusted))
                         onToggled: {
                             if (checked) {
                                 sharing.feedback = ""
                                 storageNetwork.start()
-                                checked = Qt.binding(() => sharedStorage.enabled)
+                                checked = Qt.binding(() => sharedStorage.enabled || storageNetwork.starting)
                             } else {
                                 sharedStorage.stop()
                             }
@@ -858,23 +859,35 @@ Maui.SettingsDialog
                     }
                 }
 
-                Maui.TextField
+                Maui.FlexSectionItem
                 {
-                    Layout.fillWidth: true
-                    readOnly: true
-                    selectByMouse: true
-                    text: sharedStorage.deviceId
-                    placeholderText: i18n("Device identity unavailable")
-                    Accessible.name: i18n("This device’s ID")
-                    onActiveFocusChanged: if (activeFocus) selectAll()
+                    label1.text: i18n("This device’s ID")
+                    label2.text: i18n("Copy this ID into Authorize a Device on the other device.")
+                    label2.wrapMode: Text.Wrap
                 }
 
-                Button
+                RowLayout
                 {
                     Layout.fillWidth: true
-                    text: i18n("Copy Device ID")
-                    enabled: sharedStorage.deviceId.length > 0
-                    onClicked: Maui.Handy.copyToClipboard({"text": sharedStorage.deviceId}, false)
+                    spacing: Maui.Style.space.small
+
+                    TextField
+                    {
+                        Layout.fillWidth: true
+                        readOnly: true
+                        selectByMouse: true
+                        text: sharedStorage.deviceId
+                        placeholderText: i18n("Device identity unavailable")
+                        Accessible.name: i18n("This device’s ID")
+                        onActiveFocusChanged: if (activeFocus) selectAll()
+                    }
+
+                    Button
+                    {
+                        text: i18n("Copy")
+                        enabled: sharedStorage.deviceId.length > 0
+                        onClicked: Maui.Handy.copyToClipboard({"text": sharedStorage.deviceId}, false)
+                    }
                 }
             }
 
@@ -887,7 +900,7 @@ Maui.SettingsDialog
                 {
                     id: authorizationHeader
                     label1.text: i18n("Authorize a Device")
-                    label2.text: i18n("Verify the ID on the other device before authorizing it.")
+                    label2.text: i18n("Verify and add each other’s ID to connect. Folder access is granted separately.")
                     label2.wrapMode: Text.Wrap
                 }
 
@@ -895,7 +908,7 @@ Maui.SettingsDialog
                 {
                     id: deviceName
                     Layout.fillWidth: true
-                    placeholderText: i18n("Device name")
+                    placeholderText: i18n("Other device’s name")
                 }
 
                 Maui.TextField
@@ -903,9 +916,7 @@ Maui.SettingsDialog
                     id: peerId
                     Layout.fillWidth: true
                     placeholderText: i18n("Other device’s ID")
-                    ToolTip.text: authorizationHeader.label2.text
-                    ToolTip.visible: hovered || activeFocus
-                    Accessible.description: ToolTip.text
+                    Accessible.description: authorizationHeader.label2.text
                 }
 
                 Button
@@ -950,8 +961,15 @@ Maui.SettingsDialog
 
             Maui.SectionGroup
             {
-                title: i18n("Shared Folders")
                 visible: !!sharing.device
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: sharing.device ? i18n("Folders shared with %1", sharing.device.name) : ""
+                    label1.textFormat: Text.PlainText
+                    label2.text: i18n("On the other device, select this computer under Shared Devices in the sidebar.")
+                    label2.wrapMode: Text.Wrap
+                }
 
                 Repeater
                 {
@@ -980,8 +998,10 @@ Maui.SettingsDialog
                             icon.name: "list-remove"
                             text: i18n("Stop Sharing")
                             display: ToolButton.IconOnly
-                            onClicked: sharing.result(sharedStorage.unshareFolder(sharing.deviceId, parentGrant.modelData),
-                                                      i18n("Could not stop sharing the folder."))
+                            onClicked: {
+                                const message = i18n("Could not stop sharing the folder.")
+                                sharing.result(sharedStorage.unshareFolder(sharing.deviceId, parentGrant.modelData), message)
+                            }
                         }
                     }
                 }
@@ -990,14 +1010,14 @@ Maui.SettingsDialog
                 {
                     id: folderName
                     Layout.fillWidth: true
-                    placeholderText: i18n("Name to show on the other device")
+                    placeholderText: i18n("Folder name on the other device (optional)")
                 }
 
                 Button
                 {
                     Layout.fillWidth: true
                     text: i18n("Choose a Folder to Share")
-                    enabled: !!sharing.device && folderName.text.trim().length > 0
+                    enabled: !!sharing.device
                              && !Object.keys(sharing.device.folders).includes(folderName.text.trim())
                     onClicked: folderPicker.createObject(sharing, {peer: sharing.deviceId, aliasName: folderName.text.trim()}).open()
                 }
@@ -1031,8 +1051,13 @@ Maui.SettingsDialog
                     required property string peer
                     required property string aliasName
                     singleSelection: true
+                    mode: FB.FileDialog.Modes.Open
+                    browser.settings.onlyDirs: true
                     onUrlsSelected: urls => {
-                        const ok = urls.length === 1 && sharedStorage.shareFolder(peer, aliasName, urls[0], false)
+                        const name = aliasName || (urls.length === 1 ? sharedFiles.folderName(urls[0]) : "")
+                        const ok = urls.length === 1 && sharing.device && sharing.device.id === peer
+                            && !Object.keys(sharing.device.folders).includes(name)
+                            && sharedStorage.shareFolder(peer, name, urls[0], false)
                         sharing.result(ok, i18n("Choose a local folder that can be shared."))
                         if (ok)
                             folderName.clear()

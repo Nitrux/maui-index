@@ -1668,3 +1668,39 @@ msgstr ""
 #: src/widgets/views/SettingsDialog.qml
 msgid "Trust this network for storage sharing"
 msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:824
+msgid "Checking the network…"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:825
+msgid "Trust the selected network to enable sharing."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:826
+msgid "Enable sharing on both devices."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:865
+msgid "Copy this ID into Authorize a Device on the other device."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:903
+msgid "Verify and add each other’s ID to connect. Folder access is granted separately."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:911
+msgid "Other device’s name"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:968
+msgid "Folders shared with %1"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:970
+msgid "On the other device, select this computer under Shared Devices in the sidebar."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:1013
+msgid "Folder name on the other device (optional)"
+msgstr ""

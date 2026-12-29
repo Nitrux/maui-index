@@ -2495,3 +2495,39 @@ msgstr "Mostrar VPNs e redes virtuais"
 #: src/widgets/views/SettingsDialog.qml
 msgid "Trust this network for storage sharing"
 msgstr "Confiar nesta rede para compartilhar o armazenamento"
+
+#: src/widgets/views/SettingsDialog.qml:824
+msgid "Checking the network…"
+msgstr "Verificando a rede…"
+
+#: src/widgets/views/SettingsDialog.qml:825
+msgid "Trust the selected network to enable sharing."
+msgstr "Confie na rede selecionada para compartilhar."
+
+#: src/widgets/views/SettingsDialog.qml:826
+msgid "Enable sharing on both devices."
+msgstr "Ative o compartilhamento nos dois dispositivos."
+
+#: src/widgets/views/SettingsDialog.qml:865
+msgid "Copy this ID into Authorize a Device on the other device."
+msgstr "Cole este ID em “Autorizar um dispositivo” no outro aparelho."
+
+#: src/widgets/views/SettingsDialog.qml:903
+msgid "Verify and add each other’s ID to connect. Folder access is granted separately."
+msgstr "Verifique e adicione o ID do outro aparelho em cada dispositivo. O acesso às pastas é concedido separadamente."
+
+#: src/widgets/views/SettingsDialog.qml:911
+msgid "Other device’s name"
+msgstr "Nome do outro dispositivo"
+
+#: src/widgets/views/SettingsDialog.qml:968
+msgid "Folders shared with %1"
+msgstr "Pastas compartilhadas com %1"
+
+#: src/widgets/views/SettingsDialog.qml:970
+msgid "On the other device, select this computer under Shared Devices in the sidebar."
+msgstr "No outro dispositivo, selecione este computador em “Dispositivos compartilhados” na barra lateral."
+
+#: src/widgets/views/SettingsDialog.qml:1013
+msgid "Folder name on the other device (optional)"
+msgstr "Nome da pasta no outro dispositivo (opcional)"

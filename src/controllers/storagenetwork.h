@@ -13,12 +13,14 @@ class StorageNetwork final : public QObject
     Q_OBJECT
     Q_PROPERTY(QStringList networks READ networks NOTIFY changed)
     Q_PROPERTY(int selected READ selected NOTIFY changed)
+    Q_PROPERTY(bool starting READ isStarting NOTIFY changed)
     Q_PROPERTY(bool trusted READ trusted NOTIFY changed)
     Q_PROPERTY(bool includeVirtual READ includeVirtual WRITE setIncludeVirtual NOTIFY changed)
 public:
     StorageNetwork(MauiKit::Share::StorageSession &session, SharingFirewall &firewall);
     QStringList networks() const;
     int selected() const;
+    bool isStarting() const { return starting; }
     bool trusted() const;
     bool includeVirtual() const { return virtualAllowed; }
     void setIncludeVirtual(bool value);
@@ -39,7 +41,7 @@ private:
     struct Network {
         QString label, device, connection, name, address, scope, key;
         int prefix;
-        bool wifi;
+        bool wifi, physical;
     };
     static QList<Network> scan(bool includeVirtual);
     void refresh();

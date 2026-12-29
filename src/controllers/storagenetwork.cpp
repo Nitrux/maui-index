@@ -72,7 +72,7 @@ QList<StorageNetwork::Network> StorageNetwork::scan(bool includeVirtual)
                                                       QCryptographicHash::Sha256).toHex();
             const auto label = QStringLiteral("%1 (%2) · %3").arg(active.value("Id").toString(), name, address);
             result.append(Network{label, device.path(), path, name, address, scope, QString::fromLatin1(key),
-                                  prefix, physical && type == 2});
+                                  prefix, physical && type == 2, physical});
         }
     }
     return result;
@@ -123,6 +123,7 @@ StorageNetwork::StorageNetwork(MauiKit::Share::StorageSession &storage, SharingF
                 if (session.startOnNetwork(selectedNetwork.name, selectedNetwork.address, selectedNetwork.prefix))
                     firewall.watchStorage(selectedNetwork.connection, selectedNetwork.name, selectedNetwork.scope);
             }
+            Q_EMIT changed();
         }
     });
 }
@@ -164,8 +165,10 @@ void StorageNetwork::refresh()
 void StorageNetwork::inspect(bool visible)
 {
     inspecting = visible;
-    if (!visible)
+    if (!visible && starting) {
         starting = false;
+        Q_EMIT changed();
+    }
     if (visible || session.enabled()) {
         timer.start();
         refresh();
@@ -195,17 +198,28 @@ const StorageNetwork::Network *StorageNetwork::current() const
 
 void StorageNetwork::setIncludeVirtual(bool value)
 {
-    if (virtualAllowed == value || session.enabled())
+    if (virtualAllowed == value || session.enabled() || starting)
         return;
     virtualAllowed = value;
-    choices.clear();
-    invalidate();
+    // Showing extra choices must not revoke trust in the selected network.
+    if (!value && current() && !current()->physical) {
+        choices.clear();
+        invalidate();
+    } else {
+        if (!value) {
+            for (int i = choices.size() - 1; i >= 0; --i)
+                if (!choices.at(i).physical)
+                    choices.removeAt(i);
+        }
+        stale = pending;
+        Q_EMIT changed();
+    }
     refresh();
 }
 
 void StorageNetwork::selectNetwork(int index)
 {
-    if (session.enabled() || index < 0 || index >= choices.size())
+    if (session.enabled() || starting || index == selected() || index < 0 || index >= choices.size())
         return;
     temporaryTrust = starting = false;
     selection = choices.at(index).label;
@@ -237,9 +251,10 @@ void StorageNetwork::setTrusted(bool value)
 
 void StorageNetwork::start()
 {
-    if (!inspecting || !trusted() || session.enabled())
+    if (!inspecting || !trusted() || session.enabled() || starting)
         return;
     starting = true;
+    Q_EMIT changed();
     stale = pending;
     refresh();
 }

@@ -2,7 +2,9 @@
 #pragma once
 
 #include <storagesession.h>
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
 
@@ -17,6 +19,7 @@ public:
                            qint64 size, const QUrl &destination);
     Q_INVOKABLE bool upload(const QString &device, const QString &folder, const QString &directory,
                             const QUrl &source);
+    Q_INVOKABLE QString folderName(const QUrl &url) const { return QFileInfo(QDir::cleanPath(url.toLocalFile())).fileName(); }
     Q_INVOKABLE QUrl folderUrl(const QString &path) const { return QUrl::fromLocalFile(path); }
 
 Q_SIGNALS:

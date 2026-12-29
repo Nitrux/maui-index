@@ -2361,3 +2361,39 @@ msgstr "显示 VPN 和虚拟网络"
 #: src/widgets/views/SettingsDialog.qml
 msgid "Trust this network for storage sharing"
 msgstr "信任此网络以共享存储空间"
+
+#: src/widgets/views/SettingsDialog.qml:824
+msgid "Checking the network…"
+msgstr "正在检查网络…"
+
+#: src/widgets/views/SettingsDialog.qml:825
+msgid "Trust the selected network to enable sharing."
+msgstr "请信任所选网络以启用共享。"
+
+#: src/widgets/views/SettingsDialog.qml:826
+msgid "Enable sharing on both devices."
+msgstr "请在两台设备上启用共享。"
+
+#: src/widgets/views/SettingsDialog.qml:865
+msgid "Copy this ID into Authorize a Device on the other device."
+msgstr "将此 ID 粘贴到另一台设备的“授权设备”中。"
+
+#: src/widgets/views/SettingsDialog.qml:903
+msgid "Verify and add each other’s ID to connect. Folder access is granted separately."
+msgstr "在两台设备上分别核对并添加对方的 ID 以建立连接。文件夹访问权限需单独授予。"
+
+#: src/widgets/views/SettingsDialog.qml:911
+msgid "Other device’s name"
+msgstr "另一台设备的名称"
+
+#: src/widgets/views/SettingsDialog.qml:968
+msgid "Folders shared with %1"
+msgstr "与 %1 共享的文件夹"
+
+#: src/widgets/views/SettingsDialog.qml:970
+msgid "On the other device, select this computer under Shared Devices in the sidebar."
+msgstr "在另一台设备的侧边栏中，选择“共享设备”下的这台计算机。"
+
+#: src/widgets/views/SettingsDialog.qml:1013
+msgid "Folder name on the other device (optional)"
+msgstr "在另一台设备上显示的文件夹名称（可选）"
