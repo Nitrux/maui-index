@@ -317,6 +317,8 @@ Maui.ApplicationWindow
         id: _shareSheet
         storageSession: sharedStorage
         Component.onCompleted: {
+            if ("transferOperations" in direct && typeof FB.FileOperation.trackTransfer === "function")
+                direct.transferOperations = FB.FileOperation
             if ("stunEnabled" in direct)
                 direct.stunEnabled = Qt.binding(() => appSettings.flingStunEnabled)
             if ("stunServer" in direct)
