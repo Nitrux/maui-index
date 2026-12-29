@@ -2334,6 +2334,10 @@ msgstr "Fling STUN 服务器"
 msgid "Optional. The server sees your IP address. Files go directly to the other device."
 msgstr "可选。服务器可以看到你的 IP 地址。文件会直接发送到另一台设备。"
 
-#: src/widgets/views/SettingsDialog.qml:539
-msgid "Server (host:port)"
-msgstr "服务器（主机:端口）"
+#: src/widgets/views/SettingsDialog.qml:534
+msgid "Cloudflare or Google can see your IP address. Files go directly to the other device."
+msgstr "Cloudflare 或 Google 可以看到你的 IP 地址。文件直接发送到另一台设备。"
+
+#: src/widgets/views/SettingsDialog.qml:547
+msgid "Automatic (Cloudflare, then Google)"
+msgstr "自动（先 Cloudflare，后 Google）"

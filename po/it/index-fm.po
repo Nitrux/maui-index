@@ -2537,6 +2537,10 @@ msgstr "Server STUN di Fling"
 msgid "Optional. The server sees your IP address. Files go directly to the other device."
 msgstr "Facoltativo. Il server vede il tuo indirizzo IP. I file vengono inviati direttamente all’altro dispositivo."
 
-#: src/widgets/views/SettingsDialog.qml:539
-msgid "Server (host:port)"
-msgstr "Server (host:porta)"
+#: src/widgets/views/SettingsDialog.qml:534
+msgid "Cloudflare or Google can see your IP address. Files go directly to the other device."
+msgstr "Cloudflare o Google possono vedere il tuo indirizzo IP. I file vengono inviati direttamente all’altro dispositivo."
+
+#: src/widgets/views/SettingsDialog.qml:547
+msgid "Automatic (Cloudflare, then Google)"
+msgstr "Automatico (Cloudflare, poi Google)"

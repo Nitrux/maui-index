@@ -529,14 +529,22 @@ Maui.SettingsDialog
         Maui.FlexSectionItem
         {
             label1.text: i18n("Fling STUN server")
-            label2.text: i18n("Optional. The server sees your IP address. Files go directly to the other device.")
+            label2.text: appSettings.flingStunServer.length
+                ? i18n("Optional. The server sees your IP address. Files go directly to the other device.")
+                : i18n("Cloudflare or Google can see your IP address. Files go directly to the other device.")
             label2.wrapMode: Text.Wrap
+            Switch
+            {
+                checked: appSettings.flingStunEnabled
+                onToggled: appSettings.flingStunEnabled = checked
+            }
         }
 
         Maui.TextField
         {
             Layout.fillWidth: true
-            placeholderText: i18n("Server (host:port)")
+            enabled: appSettings.flingStunEnabled
+            placeholderText: i18n("Automatic (Cloudflare, then Google)")
             Accessible.name: i18n("Fling STUN server")
             text: appSettings.flingStunServer
             onTextEdited: appSettings.flingStunServer = text.trim()
