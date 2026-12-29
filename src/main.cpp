@@ -42,6 +42,7 @@
 #include "controllers/networkpasswordmanager.h"
 #include "controllers/sharedfiles.h"
 #include "controllers/sharingfirewall.h"
+#include "controllers/storagenetwork.h"
 
 #include "index.h"
 
@@ -135,8 +136,7 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     SharedFiles sharedFiles(sharedStorage);
     SharingFirewall flingFirewall(SharingFirewall::Feature::Fling);
     SharingFirewall storageFirewall(SharingFirewall::Feature::Storage);
-    QObject::connect(&sharedStorage, &MauiKit::Share::StorageSession::enabledChanged, &storageFirewall,
-                     [&] { storageFirewall.watch(sharedStorage.enabled()); });
+    StorageNetwork storageNetwork(sharedStorage, storageFirewall);
     SafeFolderController safeFolder(safeFolderConfiguration());
     FMStatic::setPrivateLocation(safeFolder.mountPath());
     FMStatic::setPrivateHandler([&safeFolder](const QString &op, const QUrl &url, const QVariant &argument) {
@@ -150,6 +150,7 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("inx", index.get());
     engine.rootContext()->setContextProperty("sharedStorage", &sharedStorage);
     engine.rootContext()->setContextProperty("flingFirewall", &flingFirewall);
+    engine.rootContext()->setContextProperty("storageNetwork", &storageNetwork);
     engine.rootContext()->setContextProperty("storageFirewall", &storageFirewall);
     engine.rootContext()->setContextProperty("sharedFiles", &sharedFiles);
     qmlRegisterType<FilePreviewer>(INDEX_URI, 1, 0, "FilePreviewProvider");

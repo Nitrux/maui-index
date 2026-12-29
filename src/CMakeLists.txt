@@ -11,6 +11,7 @@ set(index_SRCS
     controllers/networkpasswordmanager.cpp
     controllers/sharedfiles.cpp
     controllers/sharingfirewall.cpp
+    controllers/storagenetwork.cpp
     controllers/filepreviewer.cpp
 
     controllers/dirinfo.cpp

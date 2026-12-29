@@ -2341,3 +2341,23 @@ msgstr "Cloudflare 或 Google 可以看到你的 IP 地址。文件直接发送�
 #: src/widgets/views/SettingsDialog.qml:547
 msgid "Automatic (Cloudflare, then Google)"
 msgstr "自动（先 Cloudflare，后 Google）"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Network"
+msgstr "网络"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "No network available."
+msgstr "没有可用的网络。"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Sharing stops when the connection changes."
+msgstr "连接更改时将停止共享。"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Show VPNs and virtual networks"
+msgstr "显示 VPN 和虚拟网络"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Trust this network for storage sharing"
+msgstr "信任此网络以共享存储空间"

@@ -2475,3 +2475,23 @@ msgstr "A Cloudflare ou o Google podem ver seu endereço IP. Os arquivos vão di
 #: src/widgets/views/SettingsDialog.qml:547
 msgid "Automatic (Cloudflare, then Google)"
 msgstr "Automático (Cloudflare, depois Google)"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Network"
+msgstr "Rede"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "No network available."
+msgstr "Nenhuma rede disponível."
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Sharing stops when the connection changes."
+msgstr "O compartilhamento é interrompido quando a conexão muda."
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Show VPNs and virtual networks"
+msgstr "Mostrar VPNs e redes virtuais"
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Trust this network for storage sharing"
+msgstr "Confiar nesta rede para compartilhar o armazenamento"

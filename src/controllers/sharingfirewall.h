@@ -18,6 +18,7 @@ public:
 
     QString message() const;
     bool canRequest() const;
+    void watchStorage(const QString &connection, const QString &name, const QString &scope);
     Q_INVOKABLE void watch(bool active);
     Q_INVOKABLE void allow();
     Q_INVOKABLE QObject *internetAccess(int port, const QString &protocol, const QString &family, int seconds);
@@ -39,9 +40,15 @@ private:
         bool owned = false;
         qint64 renewAt = 0;
     };
+    struct StorageScope {
+        QString connection, name, subnet;
+        std::atomic_bool closed{false};
+    };
+    std::shared_ptr<StorageScope> storage;
     void refresh(bool request = false);
     static State check(Feature feature, State previous, bool active, bool request,
-                       const std::shared_ptr<Listener> &listener, bool confirmed);
+                       const std::shared_ptr<Listener> &listener, bool confirmed,
+                       const std::shared_ptr<StorageScope> &storage);
     Feature feature;
     State state;
     QTimer timer;

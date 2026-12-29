@@ -1648,3 +1648,23 @@ msgstr ""
 #: src/widgets/views/SettingsDialog.qml:547
 msgid "Automatic (Cloudflare, then Google)"
 msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Network"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "No network available."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Sharing stops when the connection changes."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Show VPNs and virtual networks"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml
+msgid "Trust this network for storage sharing"
+msgstr ""

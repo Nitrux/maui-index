@@ -100,8 +100,10 @@ SharingFirewall::~SharingFirewall()
     // expires outstanding rules even if Index is killed.
     if (listener)
         listener->closed = true;
+    if (storage)
+        storage->closed = true;
     if (state.owned && !pending)
-        (void)QtConcurrent::run(&SharingFirewall::check, feature, state, false, false, listener, false);
+        (void)QtConcurrent::run(&SharingFirewall::check, feature, state, false, false, listener, false, storage);
 }
 
 QObject *SharingFirewall::internetAccess(int port, const QString &protocol, const QString &family, int seconds)
@@ -123,6 +125,15 @@ QObject *SharingFirewall::internetAccess(int port, const QString &protocol, cons
     return access;
 }
 
+void SharingFirewall::watchStorage(const QString &connection, const QString &name, const QString &scope)
+{
+    storage = std::make_shared<StorageScope>();
+    storage->connection = connection;
+    storage->name = name;
+    storage->subnet = scope;
+    watch(true);
+}
+
 void SharingFirewall::watch(bool active)
 {
     if (active) {
@@ -131,6 +142,8 @@ void SharingFirewall::watch(bool active)
     } else if (clients && --clients == 0) {
         if (listener)
             listener->closed = true;
+        if (storage)
+            storage->closed = true;
         timer.stop();
         reset = true;
         refresh();
@@ -179,19 +192,21 @@ void SharingFirewall::refresh(bool request)
         timer.start();
     pending = true;
     authorizing = request;
-    watcher.setFuture(QtConcurrent::run(&SharingFirewall::check, feature, state, active, request, listener, false));
+    watcher.setFuture(QtConcurrent::run(&SharingFirewall::check, feature, state, active, request, listener, false, storage));
     if (request)
         Q_EMIT changed();
 }
 
 SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool active, bool request,
-                                              const std::shared_ptr<Listener> &listener, bool confirmed)
+                                              const std::shared_ptr<Listener> &listener, bool confirmed,
+                                              const std::shared_ptr<StorageScope> &storage)
 {
     const auto release = [&] {
         if (old.owned && authorized())
             zoneCall("removeRichRule", {old.zone, old.rule});
     };
-    if (!active || (listener && (listener->closed || now() >= listener->deadline))) {
+    if (!active || (feature == Feature::Storage && (!storage || storage->closed))
+        || (listener && (listener->closed || now() >= listener->deadline))) {
         release();
         return {};
     }
@@ -200,29 +215,35 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
         return {};
 
     State current;
-    current.connection = networkProperty("/org/freedesktop/NetworkManager", "", "PrimaryConnection")
-                             .value<QDBusObjectPath>().path();
-    if (!current.connection.isEmpty() && current.connection != "/") {
-        const auto devices = qdbus_cast<QList<QDBusObjectPath>>(
-            networkProperty(current.connection, ".Connection.Active", "Devices"));
-        if (devices.size() == 1)
-            current.interface = networkProperty(devices.first().path(), ".Device", "IpInterface").toString();
-    }
-    const auto nic = QNetworkInterface::interfaceFromName(current.interface);
-    if (nic.isValid() && nic.flags().testFlag(QNetworkInterface::IsRunning)
-        && !nic.flags().testFlag(QNetworkInterface::IsLoopBack)
-        && !nic.flags().testFlag(QNetworkInterface::IsPointToPoint)) {
-        if (listener) {
-            current.scope = QStringLiteral("%1 %2").arg(listener->protocol.toUpper(), listener->port);
-        } else {
-            for (const auto &entry : nic.addressEntries()) {
-                const auto ip = entry.ip();
-                const int prefix = entry.prefixLength();
-                if (ip.protocol() != QAbstractSocket::IPv4Protocol || prefix < 8 || prefix > 30)
-                    continue;
-                const auto network = QHostAddress(ip.toIPv4Address() & entry.netmask().toIPv4Address());
-                current.scope = network.toString() + "/" + QString::number(prefix);
-                break;
+    if (storage) {
+        current.connection = storage->connection;
+        current.interface = storage->name;
+        current.scope = storage->subnet;
+    } else {
+        current.connection = networkProperty("/org/freedesktop/NetworkManager", "", "PrimaryConnection")
+                                 .value<QDBusObjectPath>().path();
+        if (!current.connection.isEmpty() && current.connection != "/") {
+            const auto devices = qdbus_cast<QList<QDBusObjectPath>>(
+                networkProperty(current.connection, ".Connection.Active", "Devices"));
+            if (devices.size() == 1)
+                current.interface = networkProperty(devices.first().path(), ".Device", "IpInterface").toString();
+        }
+        const auto nic = QNetworkInterface::interfaceFromName(current.interface);
+        if (nic.isValid() && nic.flags().testFlag(QNetworkInterface::IsRunning)
+            && !nic.flags().testFlag(QNetworkInterface::IsLoopBack)
+            && !nic.flags().testFlag(QNetworkInterface::IsPointToPoint)) {
+            if (listener) {
+                current.scope = QStringLiteral("%1 %2").arg(listener->protocol.toUpper(), listener->port);
+            } else {
+                for (const auto &entry : nic.addressEntries()) {
+                    const auto ip = entry.ip();
+                    const int prefix = entry.prefixLength();
+                    if (ip.protocol() != QAbstractSocket::IPv4Protocol || prefix < 8 || prefix > 30)
+                        continue;
+                    const auto network = QHostAddress(ip.toIPv4Address() & entry.netmask().toIPv4Address());
+                    current.scope = network.toString() + "/" + QString::number(prefix);
+                    break;
+                }
             }
         }
     }
@@ -248,8 +269,9 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
         current.rule = QStringLiteral("rule %1port port=\"%2\" protocol=\"%3\" accept")
                            .arg(family, listener->port, listener->protocol);
     } else {
-        current.rule = QStringLiteral("rule family=\"ipv4\" source address=\"%1\" service name=\"%2\" accept")
-                           .arg(current.scope, service);
+        const auto family = current.scope.contains(':') ? QStringLiteral("ipv6") : QStringLiteral("ipv4");
+        current.rule = QStringLiteral("rule family=\"%1\" source address=\"%2\" service name=\"%3\" accept")
+                           .arg(family, current.scope, service);
     }
     const bool same = current.connection == old.connection && current.interface == old.interface
         && current.zone == old.zone && current.rule == old.rule;
@@ -300,18 +322,27 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
                 current.error = i18n("Access was not granted for %1 (%2). Check the firewall or try again.", current.interface, current.scope);
                 return current;
             }
-            return check(feature, current, true, true, listener, true);
+            return check(feature, current, true, true, listener, true, storage);
         }
         duration = int(listener->deadline - now());
         if (listener->closed || duration <= 0)
             return {};
     }
-    const QDBusReply<QString> added = zoneCall("addRichRule", {current.zone, current.rule, duration}, request && !listener);
+    if (storage && request && !confirmed) {
+        if (!authorized(true)) {
+            current.error = i18n("Access was not granted for %1 (%2). Check the firewall or try again.", current.interface, current.scope);
+            return current;
+        }
+        return check(feature, current, true, true, listener, true, storage);
+    }
+    if (storage && storage->closed)
+        return {};
+    const QDBusReply<QString> added = zoneCall("addRichRule", {current.zone, current.rule, duration}, request && !listener && !storage);
     if (added.isValid()) {
         current.allowed = current.owned = true;
         current.renewAt = now() + lifetime - 60;
         if (request)
-            return check(feature, current, true, false, listener, false);
+            return check(feature, current, true, false, listener, false, storage);
     } else {
         current.error = i18n("Access was not granted for %1 (%2). Check the firewall or try again.", current.interface, current.scope);
     }

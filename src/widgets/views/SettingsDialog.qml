@@ -738,6 +738,8 @@ Maui.SettingsDialog
         Maui.SettingsPage
         {
             id: sharing
+            Component.onCompleted: storageNetwork.inspect(true)
+            Component.onDestruction: storageNetwork.inspect(false)
             title: i18n("Storage Sharing")
             property string deviceId: ""
             readonly property var device: sharedStorage.devices.find(entry => entry.id === deviceId)
@@ -767,6 +769,7 @@ Maui.SettingsDialog
                         case "directory":
                         case "lock": return i18n("Check access to the storage configuration directory.")
                         case "identity": return i18n("Check the identity file and its permissions.")
+                        case "network": return i18n("No network available.")
                         case "listen": return i18n("No storage port is available. Close another sharing session and try again.")
                         case "discovery": return i18n("Discovery is unavailable. Enter the address and port manually.")
                         default: return i18n("Could not start storage sharing.")
@@ -782,6 +785,40 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
+                    label1.text: i18n("Network")
+                    label2.text: storageNetwork.selected < 0 ? i18n("No network available.")
+                        : i18n("Sharing stops when the connection changes.")
+                    label2.wrapMode: Text.Wrap
+                }
+
+                ComboBox
+                {
+                    Layout.fillWidth: true
+                    visible: storageNetwork.selected >= 0
+                    enabled: !sharedStorage.enabled
+                    model: storageNetwork.networks
+                    currentIndex: storageNetwork.selected
+                    onActivated: index => storageNetwork.selectNetwork(index)
+                }
+
+                CheckBox
+                {
+                    text: i18n("Show VPNs and virtual networks")
+                    enabled: !sharedStorage.enabled
+                    checked: storageNetwork.includeVirtual
+                    onToggled: storageNetwork.includeVirtual = checked
+                }
+
+                CheckBox
+                {
+                    text: i18n("Trust this network for storage sharing")
+                    enabled: storageNetwork.selected >= 0
+                    checked: storageNetwork.trusted
+                    onToggled: storageNetwork.setTrusted(checked)
+                }
+
+                Maui.FlexSectionItem
+                {
                     label1.text: i18n("Share on the Local Network")
                     label2.text: sharedStorage.enabled ? i18n("Listening on TCP port %1", sharedStorage.port)
                                                        : i18n("Sharing stops when Index exits.")
@@ -791,11 +828,11 @@ Maui.SettingsDialog
                         ToolTip.text: i18n("Both devices must enable sharing and authorize each other. Only folders you select are accessible.")
                         ToolTip.visible: hovered || visualFocus
                         Accessible.description: ToolTip.text
-                        enabled: sharedStorage.deviceId.length > 0
+                        enabled: sharedStorage.deviceId.length > 0 && storageNetwork.trusted
                         onToggled: {
                             if (checked) {
                                 sharing.feedback = ""
-                                sharedStorage.start()
+                                storageNetwork.start()
                                 checked = Qt.binding(() => sharedStorage.enabled)
                             } else {
                                 sharedStorage.stop()
