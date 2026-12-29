@@ -733,6 +733,46 @@ Maui.SettingsDialog
 
     Component
     {
+        id: storageAdvancedPage
+        Maui.SettingsPage
+        {
+            title: i18n("Advanced Settings")
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+
+                CheckBox
+                {
+                    text: i18n("Show VPNs and virtual networks")
+                    enabled: !sharedStorage.enabled && !storageNetwork.starting
+                    checked: storageNetwork.includeVirtual
+                    onToggled: storageNetwork.includeVirtual = checked
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Firewall timeout")
+                    label2.text: i18n("How long each temporary firewall rule lasts.")
+                    label1.wrapMode: Text.Wrap
+                    label2.wrapMode: Text.Wrap
+                    ComboBox
+                    {
+                        enabled: !sharedStorage.enabled && !storageNetwork.starting
+                        implicitContentWidthPolicy: ComboBox.WidestText
+                        implicitWidth: implicitContentWidth + leftPadding + rightPadding + implicitIndicatorWidth + spacing
+                        readonly property var minutes: [1, 5, 10, 15, 30, 60]
+                        model: [i18n("1 minute"), i18n("5 minutes"), i18n("10 minutes"), i18n("15 minutes"), i18n("30 minutes"), i18n("1 hour")]
+                        currentIndex: minutes.indexOf(storageFirewall.timeoutMinutes)
+                        onActivated: index => storageFirewall.timeoutMinutes = minutes[index]
+                    }
+                }
+            }
+        }
+    }
+
+    Component
+    {
         id: _storageSharingPage
 
         Maui.SettingsPage
@@ -785,53 +825,8 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
-                    id: networkRow
-                    label1.text: i18n("Network")
-                    label2.text: storageNetwork.selected < 0 ? i18n("No network available.")
-                        : i18n("Sharing stops when the connection changes.")
-                    label2.wrapMode: Text.Wrap
-
-                    ComboBox
-                    {
-                        implicitWidth: (networkRow.availableWidth - networkRow.spacing) / 2
-                        visible: storageNetwork.selected >= 0
-                        enabled: !sharedStorage.enabled && !storageNetwork.starting
-                        model: storageNetwork.networks
-                        currentIndex: storageNetwork.selected
-                        onActivated: index => storageNetwork.selectNetwork(index)
-                    }
-                }
-
-                CheckBox
-                {
-                    text: i18n("Show VPNs and virtual networks")
-                    enabled: !sharedStorage.enabled && !storageNetwork.starting
-                    checked: storageNetwork.includeVirtual
-                    onToggled: storageNetwork.includeVirtual = checked
-                }
-
-                Maui.FlexSectionItem
-                {
-                    label1.text: i18n("Firewall timeout")
-                    label2.text: i18n("How long each temporary firewall rule lasts.")
-                    label1.wrapMode: Text.Wrap
-                    label2.wrapMode: Text.Wrap
-                    ComboBox
-                    {
-                        enabled: !sharedStorage.enabled && !storageNetwork.starting
-                        implicitContentWidthPolicy: ComboBox.WidestText
-                        implicitWidth: implicitContentWidth + leftPadding + rightPadding + implicitIndicatorWidth + spacing
-                        readonly property var minutes: [1, 5, 10, 15, 30, 60]
-                        model: [i18n("1 minute"), i18n("5 minutes"), i18n("10 minutes"), i18n("15 minutes"), i18n("30 minutes"), i18n("1 hour")]
-                        currentIndex: minutes.indexOf(storageFirewall.timeoutMinutes)
-                        onActivated: index => storageFirewall.timeoutMinutes = minutes[index]
-                    }
-                }
-
-                Maui.FlexSectionItem
-                {
                     label1.text: i18n("Share on the Local Network")
-                    label2.text: sharedStorage.enabled ? i18n("Listening on TCP port %1", sharedStorage.port)
+                    label2.text: sharedStorage.enabled ? i18n("Share folders with authorized devices.")
                         : storageNetwork.starting ? i18n("Checking the network…")
                         : i18n("Enable sharing on both devices.")
                     label2.wrapMode: Text.Wrap
@@ -871,35 +866,61 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
-                    label1.text: i18n("This device’s ID")
-                    label2.text: i18n("Copy this ID into Authorize a Device on the other device.")
+                    id: networkRow
+                    label1.text: i18n("Network")
+                    label2.text: storageNetwork.selected < 0 ? i18n("No network available.")
+                        : i18n("Sharing stops when the connection changes.")
                     label2.wrapMode: Text.Wrap
+
+                    ComboBox
+                    {
+                        implicitWidth: (networkRow.availableWidth - networkRow.spacing) / 2
+                        visible: storageNetwork.selected >= 0
+                        enabled: !sharedStorage.enabled && !storageNetwork.starting
+                        model: storageNetwork.networks
+                        currentIndex: storageNetwork.selected
+                        onActivated: index => storageNetwork.selectNetwork(index)
+                    }
                 }
 
-                RowLayout
+                Maui.FlexSectionItem
                 {
-                    Layout.fillWidth: true
-                    spacing: Maui.Style.space.small
-
-                    TextField
+                    label1.text: i18n("Devices")
+                    label2.text: i18n("Manage authorized devices and shared folders.")
+                    label2.wrapMode: Text.Wrap
+                    ToolButton
                     {
-                        Layout.fillWidth: true
-                        readOnly: true
-                        selectByMouse: true
-                        text: sharedStorage.deviceId
-                        placeholderText: i18n("Device identity unavailable")
-                        Accessible.name: i18n("This device’s ID")
-                        onActiveFocusChanged: if (activeFocus) selectAll()
+                        icon.name: "go-next"
+                        Accessible.name: i18n("Devices")
+                        onClicked: control.addPage(storageDevicesPage, {sharing: sharing})
                     }
+                }
 
-                    Button
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Advanced Settings")
+                    label2.text: i18n("Manage virtual networks and the firewall timeout.")
+                    label2.wrapMode: Text.Wrap
+                    ToolButton
                     {
-                        text: i18n("Copy")
-                        enabled: sharedStorage.deviceId.length > 0
-                        onClicked: Maui.Handy.copyToClipboard({"text": sharedStorage.deviceId}, false)
+                        icon.name: "go-next"
+                        Accessible.name: i18n("Advanced Settings")
+                        onClicked: control.addPage(storageAdvancedPage)
                     }
                 }
             }
+        }
+    }
+
+    Component
+    {
+        id: storageDevicesPage
+
+        Maui.SettingsPage
+        {
+            id: devicesPage
+            required property Maui.SettingsPage sharing
+            title: i18n("Devices")
 
             ColumnLayout
             {
@@ -908,50 +929,22 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
-                    id: authorizationHeader
-                    label1.text: i18n("Authorize a Device")
-                    label2.text: i18n("Verify and add each other’s ID to connect. Folder access is granted separately.")
-                    label2.wrapMode: Text.Wrap
-                }
-
-                Maui.TextField
-                {
-                    id: deviceName
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Other device’s name")
-                }
-
-                Maui.TextField
-                {
-                    id: peerId
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Other device’s ID")
-                    Accessible.description: authorizationHeader.label2.text
-                }
-
-                Button
-                {
-                    Layout.fillWidth: true
-                    text: i18n("Authorize")
-                    enabled: deviceName.text.trim().length > 0 && peerId.text.trim().length > 0
-                    onClicked: {
-                        const id = peerId.text.trim()
-                        const ok = sharedStorage.authorize(id, deviceName.text.trim())
-                        sharing.result(ok, i18n("Check the device ID and make sure it is not already authorized."))
-                        if (ok) {
-                            sharing.deviceId = id
-                            deviceName.clear()
-                            peerId.clear()
-                        }
+                    label1.text: i18n("This Device")
+                    label2.text: storageHostName
+                    label2.textFormat: Text.PlainText
+                    Button
+                    {
+                        text: i18n("Copy ID")
+                        enabled: sharedStorage.deviceId.length > 0
+                        onClicked: Maui.Handy.copyToClipboard({"text": sharedStorage.deviceId}, false)
                     }
                 }
-            }
 
-            Maui.SectionGroup
-            {
-                title: i18n("Authorized Devices")
-                visible: sharedStorage.devices.length > 0
-                bottomPadding: sharing.device ? 0 : padding
+                Maui.FlexSectionItem
+                {
+                    visible: sharedStorage.devices.length > 0
+                    label1.text: i18n("Authorized Devices")
+                }
 
                 Repeater
                 {
@@ -964,9 +957,19 @@ Maui.SettingsDialog
                         iconSource: "computer"
                         label1.text: modelData.name
                         label1.textFormat: Text.PlainText
-                        label2.text: modelData.id
+                        Accessible.description: root.sharedDeviceStatus(modelData)
                         isCurrentItem: sharing.deviceId === modelData.id
                         onClicked: sharing.deviceId = modelData.id
+
+                        Rectangle
+                        {
+                            implicitWidth: Maui.Style.iconSizes.small
+                            implicitHeight: implicitWidth
+                            radius: width / 2
+                            color: root.sharedDeviceColor(deviceRow.modelData)
+                            ToolTip.text: root.sharedDeviceStatus(deviceRow.modelData)
+                            ToolTip.visible: deviceRow.hovered || deviceRow.visualFocus
+                        }
 
                         ToolButton
                         {
@@ -985,6 +988,120 @@ Maui.SettingsDialog
                         }
                     }
                 }
+
+                Button
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Add Device")
+                    enabled: !!sharedStorage.deviceId
+                    onClicked: addDeviceDialog.open()
+                }
+
+                Maui.InfoDialog
+                {
+                    id: addDeviceDialog
+                    title: i18n("Add Device")
+                    padding: 0
+                    spacing: Maui.Style.space.small
+                    width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+                    height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+                    Binding
+                    {
+                        target: addDeviceDialog.contentItem
+                        property: "rightPadding"
+                        value: Maui.Style.contentMargins + addDeviceDialog.contentItem.effectiveScrollBarWidth
+                    }
+                    Binding
+                    {
+                        target: addDeviceDialog.footer
+                        property: "padding"
+                        value: Maui.Style.contentMargins
+                    }
+                    readonly property string peer: peerId.text.trim()
+                    readonly property bool validId: /^[0-9a-f]{64}$/.test(peer)
+                        && peer !== sharedStorage.deviceId && !sharedStorage.devices.some(device => device.id === peer)
+                    property bool failed: false
+                    standardButtons: Dialog.Apply | Dialog.Cancel
+                    Component.onCompleted: {
+                        const button = standardButton(Dialog.Apply)
+                        button.text = i18n("Authorize")
+                        button.Maui.Controls.status = Maui.Controls.Positive
+                        button.enabled = Qt.binding(() => !!sharedStorage.deviceId && addDeviceDialog.validId
+                            && deviceName.text.trim().length > 0)
+                    }
+                    onOpened: deviceName.forceActiveFocus()
+                    onClosed: {
+                        deviceName.clear()
+                        peerId.clear()
+                        failed = false
+                    }
+                    onApplied: {
+                        if (!sharedStorage.authorize(peer, deviceName.text.trim())) {
+                            failed = true
+                            return
+                        }
+                        sharing.deviceId = peer
+                        sharing.feedback = ""
+                        close()
+                    }
+
+                    Maui.FlexSectionItem
+                    {
+                        id: deviceNameRow
+                        Layout.fillWidth: true
+                        wide: false
+                        flat: true
+                        leftPadding: 0
+                        rightPadding: 0
+                        label1.text: i18n("Other device’s name")
+                        label2.text: i18n("Choose a name for the sidebar.")
+                        label2.wrapMode: Text.WordWrap
+
+                        Maui.TextField
+                        {
+                            id: deviceName
+                            Layout.fillWidth: true
+                            maximumLength: 128
+                            Accessible.name: deviceNameRow.label1.text
+                            Accessible.description: deviceNameRow.label2.text
+                            onTextEdited: addDeviceDialog.failed = false
+                        }
+                    }
+
+                    Maui.FlexSectionItem
+                    {
+                        id: peerIdRow
+                        Layout.fillWidth: true
+                        wide: false
+                        flat: true
+                        leftPadding: 0
+                        rightPadding: 0
+                        label1.text: i18n("Other device’s ID")
+                        label2.text: i18n("Paste the ID from the other device. Repeat on both devices.")
+                        label2.wrapMode: Text.WordWrap
+
+                        Maui.TextField
+                        {
+                            id: peerId
+                            Layout.fillWidth: true
+                            Accessible.name: peerIdRow.label1.text
+                            Accessible.description: peerIdRow.label2.text
+                            inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                            onTextEdited: addDeviceDialog.failed = false
+                        }
+                    }
+
+                    Maui.FlexSectionItem
+                    {
+                        Layout.fillWidth: true
+                        visible: addDeviceDialog.failed || (addDeviceDialog.peer.length > 0 && !addDeviceDialog.validId)
+                        flat: false
+                        iconSource: "emblem-error"
+                        label1.text: i18n("Other device’s ID")
+                        label2.text: i18n("Check the device ID and make sure it is not already authorized.")
+                        label2.wrapMode: Text.Wrap
+                    }
+                }
             }
 
             Maui.SectionGroup
@@ -995,9 +1112,9 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
-                    label1.text: sharing.device ? i18n("Folders shared with %1", sharing.device.name) : ""
+                    label1.text: sharing.device ? i18n("Shared with %1", sharing.device.name) : ""
                     label1.textFormat: Text.PlainText
-                    label2.text: i18n("On the other device, select this computer under Shared in the sidebar.")
+                    label2.text: i18n("Choose folders on this computer to share with the selected device.")
                     label2.wrapMode: Text.Wrap
                 }
 
@@ -1009,6 +1126,7 @@ Maui.SettingsDialog
                         id: parentGrant
                         required property string modelData
                         readonly property var grant: sharing.device ? sharing.device.folders[modelData] : null
+                        iconSource: "folder"
                         label1.text: modelData
                         label1.textFormat: Text.PlainText
                         label2.text: grant ? grant.path : ""
@@ -1039,9 +1157,9 @@ Maui.SettingsDialog
                 Button
                 {
                     Layout.fillWidth: true
-                    text: i18n("Choose a Folder to Share")
+                    text: i18n("Add Folder")
                     enabled: !!sharing.device
-                    onClicked: folderPicker.createObject(sharing, {peer: sharing.deviceId}).open()
+                    onClicked: folderPicker.createObject(devicesPage, {peer: sharing.deviceId}).open()
                 }
             }
 

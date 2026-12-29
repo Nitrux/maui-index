@@ -11,6 +11,7 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QSurfaceFormat>
+#include <QSysInfo>
 #include <QScopeGuard>
 #include <QUrl>
 
@@ -148,6 +149,7 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
 
     engine.rootContext()->setContextProperty("inx", index.get());
+    engine.rootContext()->setContextProperty("storageHostName", QSysInfo::machineHostName());
     engine.rootContext()->setContextProperty("sharedStorage", &sharedStorage);
     engine.rootContext()->setContextProperty("flingFirewall", &flingFirewall);
     engine.rootContext()->setContextProperty("storageNetwork", &storageNetwork);

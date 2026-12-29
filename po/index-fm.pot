@@ -1376,6 +1376,58 @@ msgstr ""
 msgid "5 minutes"
 msgstr ""
 
+#: src/widgets/views/SettingsDialog.qml:739 src/widgets/views/SettingsDialog.qml:888 src/widgets/views/SettingsDialog.qml:892
+msgid "Advanced Settings"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:902
+msgid "Manage virtual networks and the firewall timeout."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:829
+msgid "Share folders with authorized devices."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:888 src/widgets/views/SettingsDialog.qml:894 src/widgets/views/SettingsDialog.qml:923
+msgid "Devices"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:889
+msgid "Manage authorized devices and shared folders."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:905
+msgid "This Device"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:910
+msgid "Copy ID"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:962 src/widgets/views/SettingsDialog.qml:970
+msgid "Add Device"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:1024
+msgid "Choose a name for the sidebar."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:1047
+msgid "Paste the ID from the other device. Repeat on both devices."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:1057
+msgid "Shared with %1"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:1059
+msgid "Choose folders on this computer to share with the selected device."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:1102
+msgid "Add Folder"
+msgstr ""
+
 #: src/widgets/views/SettingsDialog.qml:814
 msgid "Firewall timeout"
 msgstr ""
@@ -1442,7 +1494,7 @@ msgstr ""
 msgid "Check the device ID and make sure it is not already authorized."
 msgstr ""
 
-#: src/widgets/views/SettingsDialog.qml:799
+#: src/widgets/views/SettingsDialog.qml:946
 msgid "Authorized Devices"
 msgstr ""
 

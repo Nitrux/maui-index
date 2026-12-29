@@ -1682,10 +1682,6 @@ msgstr "Nessuno"
 #~ msgstr "Accesso a chiavette USB e schede SD."
 
 #, kde-format
-#~ msgid "Devices"
-#~ msgstr "Dispositivi"
-
-#, kde-format
 #~ msgid "Access drives."
 #~ msgstr "Accesso ai dischi."
 
@@ -2272,6 +2268,58 @@ msgstr "1 minuto"
 msgid "5 minutes"
 msgstr "5 minuti"
 
+#: src/widgets/views/SettingsDialog.qml:739 src/widgets/views/SettingsDialog.qml:888 src/widgets/views/SettingsDialog.qml:892
+msgid "Advanced Settings"
+msgstr "Impostazioni avanzate"
+
+#: src/widgets/views/SettingsDialog.qml:902
+msgid "Manage virtual networks and the firewall timeout."
+msgstr "Gestisci le reti virtuali e il timeout del firewall."
+
+#: src/widgets/views/SettingsDialog.qml:829
+msgid "Share folders with authorized devices."
+msgstr "Condividi cartelle con i dispositivi autorizzati."
+
+#: src/widgets/views/SettingsDialog.qml:888 src/widgets/views/SettingsDialog.qml:894 src/widgets/views/SettingsDialog.qml:923
+msgid "Devices"
+msgstr "Dispositivi"
+
+#: src/widgets/views/SettingsDialog.qml:889
+msgid "Manage authorized devices and shared folders."
+msgstr "Gestisci i dispositivi autorizzati e le cartelle condivise."
+
+#: src/widgets/views/SettingsDialog.qml:905
+msgid "This Device"
+msgstr "Questo dispositivo"
+
+#: src/widgets/views/SettingsDialog.qml:910
+msgid "Copy ID"
+msgstr "Copia ID"
+
+#: src/widgets/views/SettingsDialog.qml:962 src/widgets/views/SettingsDialog.qml:970
+msgid "Add Device"
+msgstr "Aggiungi dispositivo"
+
+#: src/widgets/views/SettingsDialog.qml:1024
+msgid "Choose a name for the sidebar."
+msgstr "Scegli un nome per la barra laterale."
+
+#: src/widgets/views/SettingsDialog.qml:1047
+msgid "Paste the ID from the other device. Repeat on both devices."
+msgstr "Incolla l’ID dell’altro dispositivo. Ripeti su entrambi i dispositivi."
+
+#: src/widgets/views/SettingsDialog.qml:1057
+msgid "Shared with %1"
+msgstr "Condivisi con %1"
+
+#: src/widgets/views/SettingsDialog.qml:1059
+msgid "Choose folders on this computer to share with the selected device."
+msgstr "Scegli le cartelle di questo computer da condividere con il dispositivo selezionato."
+
+#: src/widgets/views/SettingsDialog.qml:1102
+msgid "Add Folder"
+msgstr "Aggiungi cartella"
+
 #: src/widgets/views/SettingsDialog.qml:814
 msgid "Firewall timeout"
 msgstr "Timeout del firewall"
@@ -2338,7 +2386,7 @@ msgstr "ID di questo dispositivo"
 msgid "Check the device ID and make sure it is not already authorized."
 msgstr "Verifica l’ID del dispositivo e assicurati che non sia già autorizzato."
 
-#: src/widgets/views/SettingsDialog.qml:799
+#: src/widgets/views/SettingsDialog.qml:946
 msgid "Authorized Devices"
 msgstr "Dispositivi autorizzati"
 

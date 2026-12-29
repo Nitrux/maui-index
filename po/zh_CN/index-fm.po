@@ -1704,10 +1704,6 @@ msgstr "无"
 #~ msgstr "访问 U 盘和 SD 卡。"
 
 #, kde-format
-#~ msgid "Devices"
-#~ msgstr "设备"
-
-#, kde-format
 #~ msgid "Access drives."
 #~ msgstr "访问驱动器。"
 
@@ -2069,6 +2065,58 @@ msgstr "1 分钟"
 msgid "5 minutes"
 msgstr "5 分钟"
 
+#: src/widgets/views/SettingsDialog.qml:739 src/widgets/views/SettingsDialog.qml:888 src/widgets/views/SettingsDialog.qml:892
+msgid "Advanced Settings"
+msgstr "高级设置"
+
+#: src/widgets/views/SettingsDialog.qml:902
+msgid "Manage virtual networks and the firewall timeout."
+msgstr "管理虚拟网络和防火墙超时时间。"
+
+#: src/widgets/views/SettingsDialog.qml:829
+msgid "Share folders with authorized devices."
+msgstr "与已授权的设备共享文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:888 src/widgets/views/SettingsDialog.qml:894 src/widgets/views/SettingsDialog.qml:923
+msgid "Devices"
+msgstr "设备"
+
+#: src/widgets/views/SettingsDialog.qml:889
+msgid "Manage authorized devices and shared folders."
+msgstr "管理已授权的设备和共享文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:905
+msgid "This Device"
+msgstr "本机"
+
+#: src/widgets/views/SettingsDialog.qml:910
+msgid "Copy ID"
+msgstr "复制 ID"
+
+#: src/widgets/views/SettingsDialog.qml:962 src/widgets/views/SettingsDialog.qml:970
+msgid "Add Device"
+msgstr "添加设备"
+
+#: src/widgets/views/SettingsDialog.qml:1024
+msgid "Choose a name for the sidebar."
+msgstr "选择在侧边栏中显示的名称。"
+
+#: src/widgets/views/SettingsDialog.qml:1047
+msgid "Paste the ID from the other device. Repeat on both devices."
+msgstr "粘贴另一台设备的 ID。请在两台设备上都执行此操作。"
+
+#: src/widgets/views/SettingsDialog.qml:1057
+msgid "Shared with %1"
+msgstr "与 %1 共享"
+
+#: src/widgets/views/SettingsDialog.qml:1059
+msgid "Choose folders on this computer to share with the selected device."
+msgstr "选择本机上要与所选设备共享的文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:1102
+msgid "Add Folder"
+msgstr "添加文件夹"
+
 #: src/widgets/views/SettingsDialog.qml:814
 msgid "Firewall timeout"
 msgstr "防火墙超时时间"
@@ -2135,7 +2183,7 @@ msgstr "此设备的 ID"
 msgid "Check the device ID and make sure it is not already authorized."
 msgstr "请检查设备 ID，确保该设备尚未获得授权。"
 
-#: src/widgets/views/SettingsDialog.qml:799
+#: src/widgets/views/SettingsDialog.qml:946
 msgid "Authorized Devices"
 msgstr "已授权设备"
 

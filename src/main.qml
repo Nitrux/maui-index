@@ -1121,6 +1121,16 @@ Maui.ApplicationWindow
     property string pendingSharedDevice: ""
     property int sharedModifiers: Qt.NoModifier
 
+    function sharedDeviceStatus(device) {
+        return device.connected ? i18n("Connected") : device.connecting ? i18n("Connecting…")
+            : device.discovered ? i18n("Available") : i18n("Offline")
+    }
+
+    function sharedDeviceColor(device) {
+        return device.connected ? "#27AE60" : device.connecting ? "#F67400"
+            : device.discovered ? "#21B9FF" : "#8A8A8A"
+    }
+
     function openSharedDevice(peer, modifiers) {
         const device = sharedStorage.devices.find(entry => entry.id === peer)
         if (!device || !sharedStorage.enabled)
@@ -1243,9 +1253,7 @@ Maui.ApplicationWindow
                             label2: sharedStorage.enabled ? "" : i18n("Enable sharing on both devices.")
                             enabled: sharedStorage.enabled
                             id: sharedDevice
-                            readonly property string statusText: modelData.connected ? i18n("Connected")
-                                : modelData.connecting ? i18n("Connecting…")
-                                : modelData.discovered ? i18n("Available") : i18n("Offline")
+                            readonly property string statusText: root.sharedDeviceStatus(modelData)
                             Accessible.description: statusText
                             ToolTip.text: statusText
 
@@ -1260,10 +1268,7 @@ Maui.ApplicationWindow
                                     width: Maui.Style.iconSizes.small
                                     height: width
                                     radius: width / 2
-                                    color: sharedDevice.modelData.connected ? "#27AE60"
-                                        : sharedDevice.modelData.connecting ? "#F67400"
-                                        : sharedDevice.modelData.discovered ? "#21B9FF"
-                                        : "#8A8A8A"
+                                    color: root.sharedDeviceColor(sharedDevice.modelData)
                                 }
                             }
 
