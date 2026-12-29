@@ -1624,3 +1624,7 @@ msgstr ""
 #: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
 msgid "Allow"
 msgstr ""
+
+#: src/controllers/sharingfirewall.cpp:156
+msgid "Allow Internet connections on %1 port %2 until pairing ends?"
+msgstr ""

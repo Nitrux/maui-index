@@ -2317,3 +2317,7 @@ msgstr "防火墙放行"
 #: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
 msgid "Allow"
 msgstr "允许"
+
+#: src/controllers/sharingfirewall.cpp:156
+msgid "Allow Internet connections on %1 port %2 until pairing ends?"
+msgstr "允许通过 %1 端口 %2 接收互联网连接，直至配对结束吗？"

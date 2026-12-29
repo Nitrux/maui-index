@@ -2523,3 +2523,7 @@ msgstr "Accesso tramite firewall"
 #: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
 msgid "Allow"
 msgstr "Consenti"
+
+#: src/controllers/sharingfirewall.cpp:156
+msgid "Allow Internet connections on %1 port %2 until pairing ends?"
+msgstr "Consentire le connessioni Internet sulla porta %1 %2 fino al termine dell’associazione?"

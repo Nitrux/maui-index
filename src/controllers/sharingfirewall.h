@@ -3,6 +3,8 @@
 
 #include <QFutureWatcher>
 #include <QTimer>
+#include <atomic>
+#include <memory>
 
 class SharingFirewall final : public QObject
 {
@@ -18,20 +20,28 @@ public:
     bool canRequest() const;
     Q_INVOKABLE void watch(bool active);
     Q_INVOKABLE void allow();
+    Q_INVOKABLE QObject *internetAccess(int port, const QString &protocol, const QString &family, int seconds);
 
 Q_SIGNALS:
     void changed();
 
 private:
+    struct Listener {
+        QString port, protocol, family;
+        qint64 deadline = 0;
+        std::atomic_bool closed{false};
+    };
+    std::shared_ptr<Listener> listener;
     struct State {
-        QString connection, interface, zone, subnet, rule;
+        QString connection, interface, zone, scope, rule;
         QString error;
         bool allowed = false;
         bool owned = false;
         qint64 renewAt = 0;
     };
     void refresh(bool request = false);
-    static State check(Feature feature, State previous, bool active, bool request);
+    static State check(Feature feature, State previous, bool active, bool request,
+                       const std::shared_ptr<Listener> &listener, bool confirmed);
     Feature feature;
     State state;
     QTimer timer;

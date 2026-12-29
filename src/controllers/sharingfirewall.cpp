@@ -23,7 +23,7 @@ qint64 now()
 
 // Firewalld can request interaction independently of the message flag.
 // Never attempt unattended changes without an existing authorization.
-bool authorized()
+bool authorized(bool interactive = false)
 {
     auto bus = QDBusConnection::systemBus();
     auto call = QDBusMessage::createMethodCall("org.freedesktop.PolicyKit1",
@@ -36,8 +36,9 @@ bool authorized()
     details.beginMap(QMetaType::fromType<QString>(), QMetaType::fromType<QString>());
     details.endMap();
     call << QVariant::fromValue(subject) << QString(firewall + ".config") << QVariant::fromValue(details)
-         << quint32(0) << QString();
-    const auto reply = bus.call(call, QDBus::Block, 3000);
+         << quint32(interactive) << QString();
+    call.setInteractiveAuthorizationAllowed(interactive);
+    const auto reply = bus.call(call, QDBus::Block, interactive ? 120000 : 3000);
     if (reply.type() != QDBusMessage::ReplyMessage || reply.signature() != "(bba{ss})")
         return false;
     const auto result = reply.arguments().first().value<QDBusArgument>();
@@ -86,6 +87,8 @@ SharingFirewall::SharingFirewall(Feature feature) : feature(feature)
                    && state.rule == requestedRule && state.zone == requestedZone) {
             refresh(true);
         }
+        if (listener && listener->closed && !pending)
+            deleteLater();
         queued = false;
         Q_EMIT changed();
     });
@@ -95,8 +98,29 @@ SharingFirewall::~SharingFirewall()
 {
     // Never wait for an interactive authorization on shutdown. Firewalld
     // expires outstanding rules even if Index is killed.
+    if (listener)
+        listener->closed = true;
     if (state.owned && !pending)
-        (void)QtConcurrent::run(&SharingFirewall::check, feature, state, false, false);
+        (void)QtConcurrent::run(&SharingFirewall::check, feature, state, false, false, listener, false);
+}
+
+QObject *SharingFirewall::internetAccess(int port, const QString &protocol, const QString &family, int seconds)
+{
+    // Index uses only the default Fling listener range. Never authorize an
+    // arbitrary port from a pasted invitation or an unrelated service.
+    if (feature != Feature::Fling || listener || port < 40824 || port > 40833 || seconds <= 0
+        || (protocol != "tcp" && protocol != "udp") || (protocol == "udp" && family != "ipv4")
+        || (family != "ipv4" && family != "ipv6" && family != "both"))
+        return nullptr;
+
+    auto *access = new SharingFirewall(Feature::Fling);
+    access->setParent(this);
+    access->listener = std::make_shared<Listener>();
+    access->listener->port = QString::number(port);
+    access->listener->protocol = protocol;
+    access->listener->family = family;
+    access->listener->deadline = now() + qMin(seconds, 300);
+    return access;
 }
 
 void SharingFirewall::watch(bool active)
@@ -105,6 +129,8 @@ void SharingFirewall::watch(bool active)
         if (++clients == 1)
             refresh();
     } else if (clients && --clients == 0) {
+        if (listener)
+            listener->closed = true;
         timer.stop();
         reset = true;
         refresh();
@@ -126,9 +152,11 @@ QString SharingFirewall::message() const
         return state.error;
     if (state.rule.isEmpty())
         return {};
+    if (listener)
+        return i18n("Allow Internet connections on %1 port %2 until pairing ends?", listener->protocol.toUpper(), listener->port);
     return feature == Feature::Fling
-        ? i18n("Fling on %1 (%2) for up to 10 min.", state.interface, state.subnet)
-        : i18n("%1 (%2) while storage sharing is on.", state.interface, state.subnet);
+        ? i18n("Fling on %1 (%2) for up to 10 min.", state.interface, state.scope)
+        : i18n("%1 (%2) while storage sharing is on.", state.interface, state.scope);
 }
 
 void SharingFirewall::allow()
@@ -151,18 +179,19 @@ void SharingFirewall::refresh(bool request)
         timer.start();
     pending = true;
     authorizing = request;
-    watcher.setFuture(QtConcurrent::run(&SharingFirewall::check, feature, state, active, request));
+    watcher.setFuture(QtConcurrent::run(&SharingFirewall::check, feature, state, active, request, listener, false));
     if (request)
         Q_EMIT changed();
 }
 
-SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool active, bool request)
+SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool active, bool request,
+                                              const std::shared_ptr<Listener> &listener, bool confirmed)
 {
     const auto release = [&] {
         if (old.owned && authorized())
             zoneCall("removeRichRule", {old.zone, old.rule});
     };
-    if (!active) {
+    if (!active || (listener && (listener->closed || now() >= listener->deadline))) {
         release();
         return {};
     }
@@ -183,17 +212,21 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
     if (nic.isValid() && nic.flags().testFlag(QNetworkInterface::IsRunning)
         && !nic.flags().testFlag(QNetworkInterface::IsLoopBack)
         && !nic.flags().testFlag(QNetworkInterface::IsPointToPoint)) {
-        for (const auto &entry : nic.addressEntries()) {
-            const auto ip = entry.ip();
-            const int prefix = entry.prefixLength();
-            if (ip.protocol() != QAbstractSocket::IPv4Protocol || prefix < 8 || prefix > 30)
-                continue;
-            const auto network = QHostAddress(ip.toIPv4Address() & entry.netmask().toIPv4Address());
-            current.subnet = network.toString() + "/" + QString::number(prefix);
-            break;
+        if (listener) {
+            current.scope = QStringLiteral("%1 %2").arg(listener->protocol.toUpper(), listener->port);
+        } else {
+            for (const auto &entry : nic.addressEntries()) {
+                const auto ip = entry.ip();
+                const int prefix = entry.prefixLength();
+                if (ip.protocol() != QAbstractSocket::IPv4Protocol || prefix < 8 || prefix > 30)
+                    continue;
+                const auto network = QHostAddress(ip.toIPv4Address() & entry.netmask().toIPv4Address());
+                current.scope = network.toString() + "/" + QString::number(prefix);
+                break;
+            }
         }
     }
-    if (!current.subnet.isEmpty()) {
+    if (!current.scope.isEmpty()) {
         const QDBusReply<QString> assigned = zoneCall("getZoneOfInterface", {current.interface});
         current.zone = assigned.value();
         if (assigned.isValid() && current.zone.isEmpty()) {
@@ -209,23 +242,33 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
         return current;
     }
     const QString service = feature == Feature::Fling ? "mauikit-fling" : "mauikit-storage";
-    current.rule = QStringLiteral("rule family=\"ipv4\" source address=\"%1\" service name=\"%2\" accept")
-                       .arg(current.subnet, service);
+    if (listener) {
+        const QString family = listener->family == "both" ? QString()
+            : QStringLiteral("family=\"%1\" ").arg(listener->family);
+        current.rule = QStringLiteral("rule %1port port=\"%2\" protocol=\"%3\" accept")
+                           .arg(family, listener->port, listener->protocol);
+    } else {
+        current.rule = QStringLiteral("rule family=\"ipv4\" source address=\"%1\" service name=\"%2\" accept")
+                           .arg(current.scope, service);
+    }
     const bool same = current.connection == old.connection && current.interface == old.interface
         && current.zone == old.zone && current.rule == old.rule;
     if (!same)
         release();
 
     const QDBusReply<bool> enabled = zoneCall("queryService", {current.zone, service});
+    const QDBusReply<bool> openPort = listener
+        ? QDBusReply<bool>(zoneCall("queryPort", {current.zone, listener->port, listener->protocol}))
+        : enabled;
     const QDBusReply<bool> matched = zoneCall("queryRichRule", {current.zone, current.rule});
-    if (!enabled.isValid() || !matched.isValid()) {
+    if (!enabled.isValid() || !openPort.isValid() || !matched.isValid()) {
         if (same)
             release();
         current.rule.clear();
         current.error = i18n("Could not check the sharing service. Check the firewall in Cinderward.");
         return current;
     }
-    if (enabled.value()) {
+    if (enabled.value() || openPort.value()) {
         if (same)
             release();
         current.allowed = true;
@@ -249,14 +292,28 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
 
     // Only an explicit click may open a Polkit prompt. A refused renewal
     // returns to the banner instead of prompting in the background.
-    const QDBusReply<QString> added = zoneCall("addRichRule", {current.zone, current.rule, lifetime}, request);
+    int duration = lifetime;
+    if (listener) {
+        // The user may switch networks or close the dialog during Polkit authentication.
+        if (!confirmed) {
+            if (!authorized(true)) {
+                current.error = i18n("Access was not granted for %1 (%2). Check the firewall or try again.", current.interface, current.scope);
+                return current;
+            }
+            return check(feature, current, true, true, listener, true);
+        }
+        duration = int(listener->deadline - now());
+        if (listener->closed || duration <= 0)
+            return {};
+    }
+    const QDBusReply<QString> added = zoneCall("addRichRule", {current.zone, current.rule, duration}, request && !listener);
     if (added.isValid()) {
         current.allowed = current.owned = true;
         current.renewAt = now() + lifetime - 60;
         if (request)
-            return check(feature, current, true, false);
+            return check(feature, current, true, false, listener, false);
     } else {
-        current.error = i18n("Access was not granted for %1 (%2). Check the firewall or try again.", current.interface, current.subnet);
+        current.error = i18n("Access was not granted for %1 (%2). Check the firewall or try again.", current.interface, current.scope);
     }
     return current;
 }

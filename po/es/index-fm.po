@@ -2355,3 +2355,7 @@ msgstr "Acceso al cortafuegos"
 #: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
 msgid "Allow"
 msgstr "Permitir"
+
+#: src/controllers/sharingfirewall.cpp:156
+msgid "Allow Internet connections on %1 port %2 until pairing ends?"
+msgstr "¿Permitir conexiones de Internet al puerto %1 %2 hasta finalizar el emparejamiento?"

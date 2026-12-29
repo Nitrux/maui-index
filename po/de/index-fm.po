@@ -2507,3 +2507,7 @@ msgstr "Firewall-Zugriff"
 #: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
 msgid "Allow"
 msgstr "Erlauben"
+
+#: src/controllers/sharingfirewall.cpp:156
+msgid "Allow Internet connections on %1 port %2 until pairing ends?"
+msgstr "Internetverbindungen über %1-Port %2 bis zum Ende der Kopplung erlauben?"

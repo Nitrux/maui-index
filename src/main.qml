@@ -319,21 +319,30 @@ Maui.ApplicationWindow
         Component.onCompleted: {
             if ("localNetworkNotice" in direct)
                 direct.localNetworkNotice = firewallNotice
+            if ("internetNetworkNotice" in direct)
+                direct.internetNetworkNotice = firewallNotice
         }
         readonly property Component firewallNotice: Component {
             Maui.FlexSectionItem {
-                Component.onCompleted: flingFirewall.watch(true)
-                Component.onDestruction: flingFirewall.watch(false)
-                enabled: flingFirewall.message.length > 0
+                property var access: null
+                Component.onCompleted: {
+                    const listener = _shareSheet.direct.internet ? _shareSheet.direct.listener : null
+                    access = listener ? flingFirewall.internetAccess(listener.port, listener.protocol,
+                                                                   listener.family, listener.seconds) : flingFirewall
+                    if (access)
+                        access.watch(true)
+                }
+                Component.onDestruction: if (access) access.watch(false)
+                enabled: !!access && access.message.length > 0
                 flat: false
                 iconSource: "emblem-warning"
                 label1.text: i18n("Firewall access")
-                label2.text: flingFirewall.message
+                label2.text: access ? access.message : ""
                 label2.wrapMode: Text.Wrap
                 Button {
-                    visible: flingFirewall.canRequest
+                    visible: !!access && access.canRequest
                     text: i18n("Allow")
-                    onClicked: flingFirewall.allow()
+                    onClicked: access.allow()
                 }
             }
         }

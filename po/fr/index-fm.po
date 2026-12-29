@@ -2531,3 +2531,7 @@ msgstr "Accès via le pare-feu"
 #: src/main.qml:335 src/widgets/views/SettingsDialog.qml:789
 msgid "Allow"
 msgstr "Autoriser"
+
+#: src/controllers/sharingfirewall.cpp:156
+msgid "Allow Internet connections on %1 port %2 until pairing ends?"
+msgstr "Autoriser les connexions Internet sur le port %1 %2 jusqu’à la fin de l’appairage ?"
