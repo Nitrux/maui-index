@@ -81,6 +81,9 @@ FMH::MODEL_LIST PathList::splitPath(const QString &path)
       _url = QString(_url).left(_url.lastIndexOf("/"));
       auto label = QString(_url).right(_url.length() - _url.lastIndexOf("/") - 1);
 
+      if (_url == QStringLiteral("shared:"))
+        break;
+
       if (label.isEmpty())
         continue;
 

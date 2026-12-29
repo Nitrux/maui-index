@@ -62,7 +62,8 @@ Maui.SplitViewItem
     readonly property bool supportsTerminal: !protectedLocation && control.currentPath.startsWith("file://")
     readonly property bool isNetworkView: String(control.currentPath).startsWith("remote:")
     readonly property bool isRemoteConnection: ["smb", "sftp", "ftp", "ftps", "dav", "davs", "fish"].indexOf(String(control.currentPath).split(":")[0]) >= 0
-    readonly property bool remoteLoading: control.isRemoteConnection
+    readonly property bool isSharedDevice: String(currentPath).startsWith("shared:/")
+    readonly property bool remoteLoading: (control.isRemoteConnection || control.isSharedDevice)
                                       && _browser.currentFMList !== null
                                       && _browser.currentFMList.status.code === FB.PathStatus.LOADING
     readonly property string terminalShaderError: terminalLoader.item ? terminalLoader.item.customShaderError : ""
@@ -103,6 +104,237 @@ Maui.SplitViewItem
     FileMenu
     {
         id: itemMenu
+    }
+
+    function sharedError(message) {
+        root.notify("dialog-error", i18n("Storage Sharing"), message)
+    }
+
+    function fetchShared(item, destination) {
+        const location = sharedFiles.location(item.path)
+        if (!sharedFiles.fetch(location.peer, location.folder, location.path, Number(item.size), destination))
+            sharedError(i18n("Cannot save this file. Check the destination and existing files."))
+    }
+
+    function previewShared(path) {
+        const list = _browser.currentFMList
+        const index = list ? list.indexOfFile(String(path)) : -1
+        if (index >= 0) {
+            const item = list.get(index)
+            if (item.isdir === "true")
+                _browser.openFolder(item.path)
+            else
+                fetchShared(item, "")
+        }
+    }
+
+    Connections
+    {
+        target: sharedStorage
+        function onDevicesChanged() {
+            if (!control.isSharedDevice)
+                return
+            const id = sharedFiles.location(control.currentPath).peer
+            if (!sharedStorage.enabled || !sharedStorage.devices.some(device => device.id === id && device.connected))
+                _browser.openFolder(FB.FM.homePath())
+        }
+        function onRequestFinished(id, result) {
+            if (!sharedMenu.request || id !== sharedMenu.request)
+                return
+            sharedMenu.request = 0
+            if (result.error)
+                control.sharedError(i18n("The remote operation failed. Check access and file names."))
+            else if (sharedMenu.targetList)
+                sharedMenu.targetList.refresh()
+        }
+    }
+
+    Connections
+    {
+        target: sharedFiles
+        function onCompleted(device, file, preview) {
+            if (!preview && !file.toString() && control.isSharedDevice
+                    && sharedFiles.location(control.currentPath).peer === device)
+                _browser.currentFMList.refresh()
+        }
+    }
+
+    Maui.ContextualMenu
+    {
+        id: sharedMenu
+        property var entry: null
+        property var targetList
+        property var location: ({})
+        property int request: 0
+        readonly property bool directory: !!entry && entry.isdir === "true"
+        readonly property bool writable: !!location.writable
+        readonly property bool busy: request !== 0 || sharedFiles.busy
+
+        function showFor(item, list) {
+            entry = item
+            targetList = list
+            location = sharedFiles.location(list.path)
+            show()
+        }
+
+        function child(name) {
+            return location.path ? location.path + "/" + name : name
+        }
+
+        function queue(id) {
+            request = id
+            if (!id)
+                control.sharedError(i18n("The device is busy or disconnected."))
+        }
+
+        MenuItem
+        {
+            text: i18n("Open")
+            icon.name: "document-open"
+            visible: !!sharedMenu.entry
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            enabled: !sharedMenu.busy
+            onTriggered: sharedMenu.directory ? _browser.openFolder(sharedMenu.entry.path)
+                                              : control.fetchShared(sharedMenu.entry, "")
+        }
+        MenuItem
+        {
+            text: i18n("Open in New Tab")
+            icon.name: "tab-new"
+            visible: sharedMenu.directory
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            onTriggered: root.openTab(sharedMenu.entry.path)
+        }
+        MenuItem
+        {
+            text: i18n("Open in Split View")
+            icon.name: "view-split-left-right"
+            visible: sharedMenu.directory && root.currentTab.count === 1
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            onTriggered: root.currentTab.split(sharedMenu.entry.path, Qt.Horizontal)
+        }
+        MenuItem
+        {
+            text: i18n("Download")
+            icon.name: "download"
+            visible: !!sharedMenu.entry && !sharedMenu.directory
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            enabled: !sharedMenu.busy
+            onTriggered: {
+                const item = sharedMenu.entry
+                const selection = _browser.selectionBar
+                const files = selection && selection.contains(item.path)
+                    ? Array.from(selection.items).filter(file => String(file.path).startsWith("shared:/") && file.isdir !== "true")
+                    : [item]
+                sharedPicker.createObject(control, {files: files}).open()
+            }
+        }
+        MenuItem
+        {
+            text: sharedMenu.entry ? i18n("Rename") : i18n("New Folder")
+            icon.name: sharedMenu.entry ? "edit-rename" : "folder-new"
+            visible: sharedMenu.writable
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            enabled: !sharedMenu.busy
+            onTriggered: sharedName.createObject(control, {original: sharedMenu.entry ? sharedMenu.entry.label : ""}).open()
+        }
+        MenuItem
+        {
+            text: i18n("Delete")
+            icon.name: "edit-delete"
+            visible: !!sharedMenu.entry && sharedMenu.writable
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            enabled: !sharedMenu.busy
+            onTriggered: sharedDeletion.createObject(control, {name: sharedMenu.entry.label}).open()
+        }
+        MenuItem
+        {
+            text: i18n("Upload File")
+            icon.name: "go-up"
+            visible: !sharedMenu.entry && sharedMenu.writable
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            enabled: !sharedMenu.busy
+            onTriggered: sharedPicker.createObject(control, {files: null}).open()
+        }
+        MenuItem
+        {
+            text: i18n("Refresh")
+            icon.name: "view-refresh"
+            visible: !sharedMenu.entry
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            enabled: !sharedMenu.busy
+            onTriggered: sharedMenu.targetList.refresh()
+        }
+        MenuItem
+        {
+            text: i18n("Disconnect")
+            icon.name: "network-disconnect"
+            visible: !sharedMenu.entry
+            height: visible ? implicitHeight : -sharedMenu.spacing
+            onTriggered: sharedStorage.disconnectDevice(sharedMenu.location.peer)
+        }
+    }
+
+    Component
+    {
+        id: sharedPicker
+        FB.FileDialog
+        {
+            required property var files
+            singleSelection: true
+            browser.settings.onlyDirs: !!files
+            onUrlsSelected: urls => {
+                const location = sharedMenu.location
+                if (files) {
+                    if (!sharedFiles.download(files, urls[0]))
+                        control.sharedError(i18n("Cannot save this file. Check the destination and existing files."))
+                } else if (!sharedFiles.upload(location.peer, location.folder, location.path, urls[0]))
+                    control.sharedError(i18n("Choose a local file to upload."))
+            }
+            onClosed: destroy()
+        }
+    }
+
+    Component
+    {
+        id: sharedName
+        Maui.InputDialog
+        {
+            required property string original
+            title: original ? i18n("Rename") : i18n("New Folder")
+            textEntry.text: original
+            onFinished: value => {
+                if (!value || value.includes("/") || value === "." || value === "..") {
+                    control.sharedError(i18n("Enter a valid name."))
+                    return
+                }
+                const location = sharedMenu.location
+                const path = sharedMenu.child(value)
+                sharedMenu.queue(original ? sharedStorage.rename(location.peer, location.folder, sharedMenu.child(original), path)
+                                          : sharedStorage.makeDirectory(location.peer, location.folder, path))
+            }
+            onClosed: destroy()
+        }
+    }
+
+    Component
+    {
+        id: sharedDeletion
+        Maui.InfoDialog
+        {
+            required property string name
+            title: i18n("Delete Remote Item")
+            message: i18n("Permanently delete %1 from the other device?", name)
+            template.label2.textFormat: Text.PlainText
+            standardButtons: Dialog.Yes | Dialog.No
+            onAccepted: {
+                const location = sharedMenu.location
+                sharedMenu.queue(sharedStorage.remove(location.peer, location.folder, sharedMenu.child(name)))
+                close()
+            }
+            onRejected: close()
+            onClosed: destroy()
+        }
     }
 
     Maui.ContextualMenu
@@ -291,6 +523,10 @@ Maui.SplitViewItem
         FB.FileBrowser
         {
             id: _browser
+            readOnly: control.isSharedDevice
+            title: /^shared:\/[^/]+$/.test(currentPath)
+                ? (sharedStorage.devices.find(device => device.id === sharedFiles.location(currentPath).peer)?.name || view.title)
+                : view.title
 
             SplitView.fillWidth: true
             SplitView.fillHeight: true
@@ -365,7 +601,9 @@ Maui.SplitViewItem
                 return true
             }
             fileOpenHandler: path => {
-                if (safeFolder.contains(path))
+                if (String(path).startsWith("shared:/"))
+                    control.previewShared(path)
+                else if (safeFolder.contains(path))
                     root.openPreview(path)
                 else
                     FB.FM.openUrl(path)
@@ -630,6 +868,11 @@ Maui.SplitViewItem
                                     const item = _browser.currentFMModel.get(index)
                                     //                handleSelectionState(item)
 
+                                    if (control.isSharedDevice) {
+                                        sharedMenu.showFor(item, _browser.currentFMList)
+                                        return
+                                    }
+
                                     if(item.path.startsWith("tags://"))
                                     {
                                         _tagMenu.tag = item.label
@@ -653,7 +896,9 @@ Maui.SplitViewItem
 
                 function onMillerItemRightClicked(item, list)
                 {
-                    if(String(item.path || "").startsWith("tags://"))
+                    if (String(item.path).startsWith("shared:/"))
+                        sharedMenu.showFor(item, list)
+                    else if(String(item.path || "").startsWith("tags://"))
                     {
                         _tagMenu.tag = item.label
                         _tagMenu.show()
@@ -671,7 +916,10 @@ Maui.SplitViewItem
 
             onRightClicked:
             {
-                _emptyAreaMenu.show()
+                if (control.isSharedDevice)
+                    sharedMenu.showFor(null, _browser.currentFMList)
+                else
+                    _emptyAreaMenu.show()
             }
         }
 

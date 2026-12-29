@@ -771,7 +771,7 @@ Maui.SettingsDialog
                         case "identity": return i18n("Check the identity file and its permissions.")
                         case "network": return i18n("No network available.")
                         case "listen": return i18n("No storage port is available. Close another sharing session and try again.")
-                        case "discovery": return i18n("Discovery is unavailable. Enter the address and port manually.")
+                        case "discovery": return i18n("Discovery is unavailable.")
                         default: return i18n("Could not start storage sharing.")
                         }
                     }
@@ -785,10 +785,21 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
+                    id: networkRow
                     label1.text: i18n("Network")
                     label2.text: storageNetwork.selected < 0 ? i18n("No network available.")
                         : i18n("Sharing stops when the connection changes.")
                     label2.wrapMode: Text.Wrap
+
+                    ComboBox
+                    {
+                        implicitWidth: (networkRow.availableWidth - networkRow.spacing) / 2
+                        visible: storageNetwork.selected >= 0
+                        enabled: !sharedStorage.enabled && !storageNetwork.starting
+                        model: storageNetwork.networks
+                        currentIndex: storageNetwork.selected
+                        onActivated: index => storageNetwork.selectNetwork(index)
+                    }
                 }
 
                 CheckBox
@@ -799,22 +810,22 @@ Maui.SettingsDialog
                     onToggled: storageNetwork.includeVirtual = checked
                 }
 
-                ComboBox
+                Maui.FlexSectionItem
                 {
-                    Layout.fillWidth: true
-                    visible: storageNetwork.selected >= 0
-                    enabled: !sharedStorage.enabled && !storageNetwork.starting
-                    model: storageNetwork.networks
-                    currentIndex: storageNetwork.selected
-                    onActivated: index => storageNetwork.selectNetwork(index)
-                }
-
-                CheckBox
-                {
-                    text: i18n("Trust this network for storage sharing")
-                    enabled: storageNetwork.selected >= 0
-                    checked: storageNetwork.trusted
-                    onToggled: storageNetwork.setTrusted(checked)
+                    label1.text: i18n("Firewall timeout")
+                    label2.text: i18n("How long each temporary firewall rule lasts.")
+                    label1.wrapMode: Text.Wrap
+                    label2.wrapMode: Text.Wrap
+                    ComboBox
+                    {
+                        enabled: !sharedStorage.enabled && !storageNetwork.starting
+                        implicitContentWidthPolicy: ComboBox.WidestText
+                        implicitWidth: implicitContentWidth + leftPadding + rightPadding + implicitIndicatorWidth + spacing
+                        readonly property var minutes: [1, 5, 10, 15, 30, 60]
+                        model: [i18n("1 minute"), i18n("5 minutes"), i18n("10 minutes"), i18n("15 minutes"), i18n("30 minutes"), i18n("1 hour")]
+                        currentIndex: minutes.indexOf(storageFirewall.timeoutMinutes)
+                        onActivated: index => storageFirewall.timeoutMinutes = minutes[index]
+                    }
                 }
 
                 Maui.FlexSectionItem
@@ -822,14 +833,13 @@ Maui.SettingsDialog
                     label1.text: i18n("Share on the Local Network")
                     label2.text: sharedStorage.enabled ? i18n("Listening on TCP port %1", sharedStorage.port)
                         : storageNetwork.starting ? i18n("Checking the network…")
-                        : !storageNetwork.trusted ? i18n("Trust the selected network to enable sharing.")
                         : i18n("Enable sharing on both devices.")
                     label2.wrapMode: Text.Wrap
                     Switch
                     {
                         checked: sharedStorage.enabled || storageNetwork.starting
                         enabled: !storageNetwork.starting && (sharedStorage.enabled
-                            || (sharedStorage.deviceId.length > 0 && storageNetwork.trusted))
+                            || (sharedStorage.deviceId.length > 0 && storageNetwork.selected >= 0))
                         onToggled: {
                             if (checked) {
                                 sharing.feedback = ""
@@ -854,7 +864,7 @@ Maui.SettingsDialog
                     Button
                     {
                         visible: storageFirewall.canRequest
-                        text: i18n("Allow")
+                        text: storageFirewall && storageFirewall.needsCheck ? i18n("Retry") : i18n("Allow")
                         onClicked: storageFirewall.allow()
                     }
                 }
@@ -941,12 +951,14 @@ Maui.SettingsDialog
             {
                 title: i18n("Authorized Devices")
                 visible: sharedStorage.devices.length > 0
+                bottomPadding: sharing.device ? 0 : padding
 
                 Repeater
                 {
                     model: sharedStorage.devices
                     Maui.ListBrowserDelegate
                     {
+                        id: deviceRow
                         required property var modelData
                         Layout.fillWidth: true
                         iconSource: "computer"
@@ -955,6 +967,22 @@ Maui.SettingsDialog
                         label2.text: modelData.id
                         isCurrentItem: sharing.deviceId === modelData.id
                         onClicked: sharing.deviceId = modelData.id
+
+                        ToolButton
+                        {
+                            icon.name: "list-remove"
+                            text: i18n("Revoke Device Access")
+                            display: ToolButton.IconOnly
+                            ToolTip.text: text
+                            ToolTip.visible: hovered || visualFocus
+                            onClicked: {
+                                const peer = deviceRow.modelData.id
+                                const ok = sharedStorage.revoke(peer)
+                                sharing.result(ok, i18n("Could not revoke access."))
+                                if (ok && sharing.deviceId === peer)
+                                    sharing.deviceId = ""
+                            }
+                        }
                     }
                 }
             }
@@ -962,12 +990,14 @@ Maui.SettingsDialog
             Maui.SectionGroup
             {
                 visible: !!sharing.device
+                template.visible: false
+                topPadding: 0
 
                 Maui.FlexSectionItem
                 {
                     label1.text: sharing.device ? i18n("Folders shared with %1", sharing.device.name) : ""
                     label1.textFormat: Text.PlainText
-                    label2.text: i18n("On the other device, select this computer under Shared Devices in the sidebar.")
+                    label2.text: i18n("On the other device, select this computer under Shared in the sidebar.")
                     label2.wrapMode: Text.Wrap
                 }
 
@@ -1006,32 +1036,12 @@ Maui.SettingsDialog
                     }
                 }
 
-                Maui.TextField
-                {
-                    id: folderName
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Folder name on the other device (optional)")
-                }
-
                 Button
                 {
                     Layout.fillWidth: true
                     text: i18n("Choose a Folder to Share")
                     enabled: !!sharing.device
-                             && !Object.keys(sharing.device.folders).includes(folderName.text.trim())
-                    onClicked: folderPicker.createObject(sharing, {peer: sharing.deviceId, aliasName: folderName.text.trim()}).open()
-                }
-
-                Button
-                {
-                    Layout.fillWidth: true
-                    text: i18n("Revoke Device Access")
-                    onClicked: {
-                        const ok = sharedStorage.revoke(sharing.deviceId)
-                        sharing.result(ok, i18n("Could not revoke access."))
-                        if (ok)
-                            sharing.deviceId = ""
-                    }
+                    onClicked: folderPicker.createObject(sharing, {peer: sharing.deviceId}).open()
                 }
             }
 
@@ -1049,18 +1059,15 @@ Maui.SettingsDialog
                 FB.FileDialog
                 {
                     required property string peer
-                    required property string aliasName
                     singleSelection: true
                     mode: FB.FileDialog.Modes.Open
                     browser.settings.onlyDirs: true
                     onUrlsSelected: urls => {
-                        const name = aliasName || (urls.length === 1 ? sharedFiles.folderName(urls[0]) : "")
+                        const name = urls.length === 1 ? sharedFiles.folderName(urls[0]) : ""
                         const ok = urls.length === 1 && sharing.device && sharing.device.id === peer
                             && !Object.keys(sharing.device.folders).includes(name)
                             && sharedStorage.shareFolder(peer, name, urls[0], false)
                         sharing.result(ok, i18n("Choose a local folder that can be shared."))
-                        if (ok)
-                            folderName.clear()
                     }
                     onClosed: destroy()
                 }

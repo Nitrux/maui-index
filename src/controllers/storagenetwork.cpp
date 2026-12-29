@@ -8,7 +8,6 @@
 #include <QDBusReply>
 #include <QDBusServiceWatcher>
 #include <QNetworkInterface>
-#include <QSettings>
 #include <QtConcurrentRun>
 
 namespace {
@@ -110,7 +109,7 @@ StorageNetwork::StorageNetwork(MauiKit::Share::StorageSession &storage, SharingF
             || item->key != previous.key || item->wifi != previous.wifi;
         if (replaced) {
             session.stop();
-            temporaryTrust = starting = false;
+            starting = false;
             selection = choices.isEmpty() ? QString() : choices.first().label;
         }
         if (replaced || oldLabels != networks())
@@ -118,7 +117,7 @@ StorageNetwork::StorageNetwork(MauiKit::Share::StorageSession &storage, SharingF
         if (starting) {
             starting = false;
             item = current();
-            if (item && trusted()) {
+            if (item) {
                 const auto selectedNetwork = *item;
                 if (session.startOnNetwork(selectedNetwork.name, selectedNetwork.address, selectedNetwork.prefix))
                     firewall.watchStorage(selectedNetwork.connection, selectedNetwork.name, selectedNetwork.scope);
@@ -149,7 +148,7 @@ void StorageNetwork::invalidate()
 {
     session.stop();
     selection.clear();
-    temporaryTrust = starting = false;
+    starting = false;
     stale = pending;
     Q_EMIT changed();
 }
@@ -201,7 +200,6 @@ void StorageNetwork::setIncludeVirtual(bool value)
     if (virtualAllowed == value || session.enabled() || starting)
         return;
     virtualAllowed = value;
-    // Showing extra choices must not revoke trust in the selected network.
     if (!value && current() && !current()->physical) {
         choices.clear();
         invalidate();
@@ -221,37 +219,13 @@ void StorageNetwork::selectNetwork(int index)
 {
     if (session.enabled() || starting || index == selected() || index < 0 || index >= choices.size())
         return;
-    temporaryTrust = starting = false;
     selection = choices.at(index).label;
-    Q_EMIT changed();
-}
-
-bool StorageNetwork::trusted() const
-{
-    const auto *item = current();
-    return item && (item->wifi ? QSettings().value("StorageSharing/trusted/" + item->key, false).toBool()
-                               : temporaryTrust);
-}
-
-void StorageNetwork::setTrusted(bool value)
-{
-    const auto *item = current();
-    if (!item)
-        return;
-    if (item->wifi)
-        QSettings().setValue("StorageSharing/trusted/" + item->key, value);
-    else
-        temporaryTrust = value;
-    if (!value) {
-        starting = false;
-        session.stop();
-    }
     Q_EMIT changed();
 }
 
 void StorageNetwork::start()
 {
-    if (!inspecting || !trusted() || session.enabled() || starting)
+    if (!inspecting || !current() || session.enabled() || starting)
         return;
     starting = true;
     Q_EMIT changed();

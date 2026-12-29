@@ -29,5 +29,6 @@ set_tests_properties(previewtest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscre
 
 add_executable(sharedfilestest sharedfilestest.cpp ../src/controllers/sharedfiles.cpp)
 target_include_directories(sharedfilestest PRIVATE ../src)
-target_link_libraries(sharedfilestest PRIVATE MauiKit::ShareStorage Qt6::Test)
+target_link_libraries(sharedfilestest PRIVATE MauiKit::ShareStorage MauiKit4 MauiKit4::FileBrowsing KF6::I18n Qt6::Gui Qt6::Test)
 add_test(NAME sharedfilestest COMMAND sharedfilestest)
+set_tests_properties(sharedfilestest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

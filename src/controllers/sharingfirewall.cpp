@@ -7,13 +7,20 @@
 #include <QDBusMessage>
 #include <QDBusReply>
 #include <QNetworkInterface>
+#include <QSettings>
 #include <QtConcurrentRun>
 #include <chrono>
 
 namespace {
 const QString firewall = QStringLiteral("org.fedoraproject.FirewallD1");
 const QString manager = QStringLiteral("org.freedesktop.NetworkManager");
+const QString storageTimeoutKey = QStringLiteral("StorageSharing/firewallTimeoutMinutes");
 constexpr int lifetime = 600;
+
+bool validStorageMinutes(int minutes)
+{
+    return minutes == 1 || minutes == 5 || minutes == 10 || minutes == 15 || minutes == 30 || minutes == 60;
+}
 
 qint64 now()
 {
@@ -22,8 +29,8 @@ qint64 now()
 }
 
 // Firewalld can request interaction independently of the message flag.
-// Never attempt unattended changes without an existing authorization.
-bool authorized(bool interactive = false)
+// Even read-only zone queries have their own Polkit actions.
+bool authorized(bool interactive = false, const QString &action = QStringLiteral(".config"))
 {
     auto bus = QDBusConnection::systemBus();
     auto call = QDBusMessage::createMethodCall("org.freedesktop.PolicyKit1",
@@ -35,7 +42,7 @@ bool authorized(bool interactive = false)
     QDBusArgument details;
     details.beginMap(QMetaType::fromType<QString>(), QMetaType::fromType<QString>());
     details.endMap();
-    call << QVariant::fromValue(subject) << QString(firewall + ".config") << QVariant::fromValue(details)
+    call << QVariant::fromValue(subject) << QString(firewall + action) << QVariant::fromValue(details)
          << quint32(interactive) << QString();
     call.setInteractiveAuthorizationAllowed(interactive);
     const auto reply = bus.call(call, QDBus::Block, interactive ? 120000 : 3000);
@@ -71,19 +78,29 @@ QVariant networkProperty(const QString &path, const QString &suffix, const QStri
 
 SharingFirewall::SharingFirewall(Feature feature) : feature(feature)
 {
+    if (feature == Feature::Storage) {
+        const int saved = QSettings().value(storageTimeoutKey).toInt();
+        if (validStorageMinutes(saved))
+            storageMinutes = saved;
+    }
     timer.setInterval(5000);
-    connect(&timer, &QTimer::timeout, this, [this] { refresh(); });
+    connect(&timer, &QTimer::timeout, this, [this] {
+        if (!state.needsCheck)
+            refresh();
+    });
     connect(&watcher, &QFutureWatcher<State>::finished, this, [this] {
         const auto requestedConnection = state.connection;
         const auto requestedRule = state.rule;
         const auto requestedZone = state.zone;
+        const bool requestedCheck = state.needsCheck;
         state = watcher.result();
         pending = authorizing = false;
         if (reset || (!clients && state.owned)) {
             refresh();
         } else if (clients && !timer.isActive()) {
             refresh();
-        } else if (queued && canRequest() && state.connection == requestedConnection
+        } else if (queued && canRequest() && state.needsCheck == requestedCheck
+                   && state.connection == requestedConnection
                    && state.rule == requestedRule && state.zone == requestedZone) {
             refresh(true);
         }
@@ -125,12 +142,23 @@ QObject *SharingFirewall::internetAccess(int port, const QString &protocol, cons
     return access;
 }
 
+void SharingFirewall::setTimeoutMinutes(int minutes)
+{
+    if (feature != Feature::Storage || clients || !validStorageMinutes(minutes) || minutes == storageMinutes)
+        return;
+    storageMinutes = minutes;
+    QSettings().setValue(storageTimeoutKey, minutes);
+    Q_EMIT timeoutMinutesChanged();
+}
+
 void SharingFirewall::watchStorage(const QString &connection, const QString &name, const QString &scope)
 {
     storage = std::make_shared<StorageScope>();
     storage->connection = connection;
     storage->name = name;
     storage->subnet = scope;
+    storage->duration = storageMinutes * 60;
+    requestStorageAccess = true;
     watch(true);
 }
 
@@ -144,6 +172,7 @@ void SharingFirewall::watch(bool active)
             listener->closed = true;
         if (storage)
             storage->closed = true;
+        requestStorageAccess = false;
         timer.stop();
         reset = true;
         refresh();
@@ -152,7 +181,7 @@ void SharingFirewall::watch(bool active)
 
 bool SharingFirewall::canRequest() const
 {
-    return clients && !authorizing && !state.allowed && !state.rule.isEmpty();
+    return clients && !authorizing && !state.allowed && (state.needsCheck || !state.rule.isEmpty());
 }
 
 QString SharingFirewall::message() const
@@ -188,6 +217,11 @@ void SharingFirewall::refresh(bool request)
         return;
     const bool active = clients && !reset;
     reset = false;
+    // Consume the switch click once, even if a previous session was still closing.
+    if (active && requestStorageAccess) {
+        requestStorageAccess = false;
+        request = true;
+    }
     if (active && !timer.isActive())
         timer.start();
     pending = true;
@@ -213,6 +247,22 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
     auto bus = QDBusConnection::systemBus();
     if (!bus.isConnected() || !bus.interface() || !bus.interface()->isServiceRegistered(firewall).value())
         return {};
+
+    // A status retry may authorize reads, but never a firewall change.
+    const bool retry = request && old.needsCheck;
+    const bool startingStorage = storage && request && !confirmed && !retry && old.rule.isEmpty();
+    const bool interactiveRead = retry || startingStorage;
+    if (!authorized(interactiveRead, QStringLiteral(".info")) || !authorized(interactiveRead, QStringLiteral(".config.info"))) {
+        old.needsCheck = true;
+        old.allowed = false;
+        old.error = i18n("Could not check the sharing service. Check the firewall in Cinderward.");
+        return old;
+    }
+    if (old.needsCheck) {
+        request = false;
+        old.needsCheck = false;
+        old.error.clear();
+    }
 
     State current;
     if (storage) {
@@ -302,11 +352,12 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
             current.allowed = true;
             return current;
         }
-        if (!renew || !authorized())
+        old.allowed = true;
+        if (retry || !renew || !authorized())
             return old;
         if (zoneCall("removeRichRule", {old.zone, old.rule}).type() != QDBusMessage::ReplyMessage)
             return old;
-    } else if (!same || !request) {
+    } else if ((!same && !startingStorage) || !request) {
         if (same && !old.allowed)
             current.error = old.error;
         return current;
@@ -314,7 +365,7 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
 
     // Only an explicit click may open a Polkit prompt. A refused renewal
     // returns to the banner instead of prompting in the background.
-    int duration = lifetime;
+    int duration = storage ? storage->duration : lifetime;
     if (listener) {
         // The user may switch networks or close the dialog during Polkit authentication.
         if (!confirmed) {
@@ -328,6 +379,8 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
         if (listener->closed || duration <= 0)
             return {};
     }
+    if (storage && storage->closed)
+        return {};
     if (storage && request && !confirmed) {
         if (!authorized(true)) {
             current.error = i18n("Access was not granted for %1 (%2). Check the firewall or try again.", current.interface, current.scope);
@@ -335,12 +388,14 @@ SharingFirewall::State SharingFirewall::check(Feature feature, State old, bool a
         }
         return check(feature, current, true, true, listener, true, storage);
     }
-    if (storage && storage->closed)
-        return {};
+    // A cached grant may have expired since removing the previous rule.
+    if (!request && !authorized())
+        return current;
     const QDBusReply<QString> added = zoneCall("addRichRule", {current.zone, current.rule, duration}, request && !listener && !storage);
     if (added.isValid()) {
         current.allowed = current.owned = true;
-        current.renewAt = now() + lifetime - 60;
+        if (storage)
+            current.renewAt = now() + duration - qMin(60, duration / 5);
         if (request)
             return check(feature, current, true, false, listener, false, storage);
     } else {

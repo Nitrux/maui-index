@@ -1332,7 +1332,7 @@ msgid "The file transfer did not complete."
 msgstr ""
 
 #: src/main.qml:1423
-msgid "Shared Devices"
+msgid "Shared"
 msgstr ""
 
 #: src/widgets/previewer/TextPreview.qml:21
@@ -1374,6 +1374,18 @@ msgstr ""
 
 #: src/widgets/views/SettingsDialog.qml:615
 msgid "5 minutes"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:814
+msgid "Firewall timeout"
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:815
+msgid "How long each temporary firewall rule lasts."
+msgstr ""
+
+#: src/widgets/views/SettingsDialog.qml:824
+msgid "10 minutes"
 msgstr ""
 
 #: src/widgets/views/SettingsDialog.qml:615
@@ -1586,7 +1598,7 @@ msgid "No storage port is available. Close another sharing session and try again
 msgstr ""
 
 #: src/widgets/views/SettingsDialog.qml:741
-msgid "Discovery is unavailable. Enter the address and port manually."
+msgid "Discovery is unavailable."
 msgstr ""
 
 #: src/widgets/views/SettingsDialog.qml:748
@@ -1698,7 +1710,7 @@ msgid "Folders shared with %1"
 msgstr ""
 
 #: src/widgets/views/SettingsDialog.qml:970
-msgid "On the other device, select this computer under Shared Devices in the sidebar."
+msgid "On the other device, select this computer under Shared in the sidebar."
 msgstr ""
 
 #: src/widgets/views/SettingsDialog.qml:1013

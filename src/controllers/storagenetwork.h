@@ -14,18 +14,15 @@ class StorageNetwork final : public QObject
     Q_PROPERTY(QStringList networks READ networks NOTIFY changed)
     Q_PROPERTY(int selected READ selected NOTIFY changed)
     Q_PROPERTY(bool starting READ isStarting NOTIFY changed)
-    Q_PROPERTY(bool trusted READ trusted NOTIFY changed)
     Q_PROPERTY(bool includeVirtual READ includeVirtual WRITE setIncludeVirtual NOTIFY changed)
 public:
     StorageNetwork(MauiKit::Share::StorageSession &session, SharingFirewall &firewall);
     QStringList networks() const;
     int selected() const;
     bool isStarting() const { return starting; }
-    bool trusted() const;
     bool includeVirtual() const { return virtualAllowed; }
     void setIncludeVirtual(bool value);
     Q_INVOKABLE void selectNetwork(int index);
-    Q_INVOKABLE void setTrusted(bool value);
     Q_INVOKABLE void start();
     Q_INVOKABLE void inspect(bool visible);
 
@@ -52,6 +49,6 @@ private:
     QTimer timer;
     QList<Network> choices;
     QString selection;
-    bool virtualAllowed = false, temporaryTrust = false, inspecting = false;
+    bool virtualAllowed = false, inspecting = false;
     bool pending = false, stale = false, starting = false;
 };

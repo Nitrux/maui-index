@@ -2215,8 +2215,8 @@ msgid "The file transfer did not complete."
 msgstr "Die Dateiübertragung wurde nicht abgeschlossen."
 
 #: src/main.qml:1423
-msgid "Shared Devices"
-msgstr "Freigegebene Geräte"
+msgid "Shared"
+msgstr "Freigaben"
 
 #: src/widgets/previewer/TextPreview.qml:21
 #, kde-format
@@ -2258,6 +2258,18 @@ msgstr "1 Minute"
 #: src/widgets/views/SettingsDialog.qml:615
 msgid "5 minutes"
 msgstr "5 Minuten"
+
+#: src/widgets/views/SettingsDialog.qml:814
+msgid "Firewall timeout"
+msgstr "Firewall-Zeitlimit"
+
+#: src/widgets/views/SettingsDialog.qml:815
+msgid "How long each temporary firewall rule lasts."
+msgstr "Gültigkeitsdauer jeder temporären Firewall-Regel."
+
+#: src/widgets/views/SettingsDialog.qml:824
+msgid "10 minutes"
+msgstr "10 Minuten"
 
 #: src/widgets/views/SettingsDialog.qml:615
 msgid "15 minutes"
@@ -2469,8 +2481,8 @@ msgid "No storage port is available. Close another sharing session and try again
 msgstr "Kein Port für die Speicherfreigabe verfügbar. Schließe eine andere Sitzung und versuche es erneut."
 
 #: src/widgets/views/SettingsDialog.qml:741
-msgid "Discovery is unavailable. Enter the address and port manually."
-msgstr "Die Suche ist nicht verfügbar. Gib Adresse und Port manuell ein."
+msgid "Discovery is unavailable."
+msgstr "Die Suche ist nicht verfügbar."
 
 #: src/widgets/views/SettingsDialog.qml:748
 msgid "Retry"
@@ -2581,8 +2593,8 @@ msgid "Folders shared with %1"
 msgstr "Mit %1 geteilte Ordner"
 
 #: src/widgets/views/SettingsDialog.qml:970
-msgid "On the other device, select this computer under Shared Devices in the sidebar."
-msgstr "Wähle diesen Computer auf dem anderen Gerät in der Seitenleiste unter „Freigegebene Geräte“ aus."
+msgid "On the other device, select this computer under Shared in the sidebar."
+msgstr "Wähle diesen Computer auf dem anderen Gerät in der Seitenleiste unter „Freigaben“ aus."
 
 #: src/widgets/views/SettingsDialog.qml:1013
 msgid "Folder name on the other device (optional)"

@@ -261,7 +261,9 @@ Item
                             height: ListView.view.height
                             readonly property string location: model.path.startsWith("safe:/")
                                 ? control.safeRoot + model.path.slice(5).replace(/^\/$/, "") : model.path
-                            text: model.path === "trash:/" ? control.trashLabel
+                            text: /^shared:\/[^/]+$/.test(model.path)
+                                ? (sharedStorage.devices.find(device => device.id === model.label)?.name || model.label)
+                                : model.path === "trash:/" ? control.trashLabel
                                 : model.path === "safe:/" ? control.safeLabel : model.label
                             delegateIndex: index
                             tooltipText: control.displayPath(model.path)

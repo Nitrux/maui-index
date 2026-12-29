@@ -17,6 +17,7 @@ FB.PlacesSideBar
     active: (enabled && visible) || item
     groups: appSettings.normalizeSidebarSections(appSettings.sidebarSections)
     permanentBookmark: ({path: "safe:/", label: i18n("Safe Folder"), icon: safeFolder.mountError || safeFolder.lockFailed ? "dialog-warning" : safeFolder.locking ? "chronometer" : safeFolder.locked ? "object-locked" : "object-unlocked"})
+    permanentTrash: true
     quickPlaces: inx.quickPaths()
     quickPlacesEnabled: appSettings.quickSidebarSection
     showStoragePartitions: appSettings.showStoragePartitions
@@ -41,10 +42,7 @@ FB.PlacesSideBar
         }
         if (path === "overview:///")
         {
-            if (_stackView.remote)
-                _stackView.replace(_homeViewComponent)
-            else
-                _stackView.push(_homeViewComponent)
+            _stackView.push(_homeViewComponent)
             if (_sideBarView.sideBar.collapsed)
                 _sideBarView.sideBar.close()
             return
@@ -104,7 +102,7 @@ FB.PlacesSideBar
         property int bookmarkIndex: -1
         property bool hasBookmarkEntry: bookmarkIndex >= 0
         property bool isDeviceEntry: hasBookmarkEntry && control.list.isDevice(bookmarkIndex)
-        property bool showRemoveAction: hasBookmarkEntry && !isDeviceEntry
+        property bool showRemoveAction: hasBookmarkEntry && !isDeviceEntry && path !== "trash:/"
         readonly property var menuActionList:
         {
             const actions = [actionsObject.openInNewTabAction, actionsObject.openInNewWindowAction, actionsObject.openInSplitViewAction]
