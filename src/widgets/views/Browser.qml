@@ -88,17 +88,10 @@ Maui.SplitViewItem
     {
         if (String(control.currentPath) !== control.remoteEmptyRefreshPath)
             control.remoteEmptyRefreshPath = ""
-        if (currentBrowser)
-        {
-            if (supportsTerminal)
-            {
-                syncTerminal(currentBrowser.currentPath)
-            }
-            else
-            {
-                terminalVisible = false
-            }
-        }
+        if (supportsTerminal)
+            syncTerminal()
+        else if (currentBrowser)
+            terminalVisible = false
     }
 
     FileMenu
@@ -968,6 +961,7 @@ Maui.SplitViewItem
             Loader
             {
                 id: terminalLoader
+                readonly property string workingDirectory: control.supportsTerminal ? sharedFiles.localPath(control.currentPath) : ""
                 Maui.Controls.title: i18n("Terminal")
                 anchors.fill: parent
                 visible: active
@@ -977,7 +971,7 @@ Maui.SplitViewItem
                 onLoaded:
                 {
                     control.forceActiveFocus()
-                    syncTerminal(currentBrowser.currentPath)
+                    syncTerminal()
                 }
             }
 
@@ -1040,15 +1034,16 @@ Maui.SplitViewItem
         settings.foldersFirst = sortSettings.foldersFirst
         settings.group = sortSettings.group
 
-        terminalLoader.setSource("Terminal.qml", ({'session.initialWorkingDirectory': supportsTerminal ? control.currentPath.replace("file://", "") : ""}))
+        terminalLoader.setSource("Terminal.qml")
         control.forceActiveFocus()
         _terminalTransition.enabled = true
     }
 
-    function syncTerminal(path)
+    function syncTerminal()
     {
-        if (!safeFolder.contains(path) && terminalLoader.item && appSettings.syncTerminal && FB.FM.fileExists(path))
-            terminalLoader.item.session.changeDir(path.replace("file://", ""))
+        const path = control.currentPath
+        if (supportsTerminal && !safeFolder.contains(path) && terminalLoader.item && appSettings.syncTerminal && FB.FM.fileExists(path))
+            terminalLoader.item.session.changeDir(sharedFiles.localPath(path))
     }
 
     function handleSelectionState(item)
@@ -1068,7 +1063,11 @@ Maui.SplitViewItem
 
         if (terminalVisible)
         {
-            terminalLoader.item.forceActiveFocus()
+            if (terminalLoader.item)
+            {
+                syncTerminal()
+                terminalLoader.item.forceActiveFocus()
+            }
         }
         else
         {

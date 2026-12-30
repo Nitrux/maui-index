@@ -15,6 +15,7 @@ Term.Terminal
     focus: false
     focusPolicy: Qt.ClickFocus
     showSelectionPreviewInContextMenu: false
+    session.initialWorkingDirectory: terminalLoader.workingDirectory
     kterminal.font: appSettings.terminalFont
     kterminal.colorScheme: appSettings.terminalColorScheme
     customShader: root.terminalShader
@@ -32,7 +33,7 @@ Term.Terminal
     {
         text: i18n("Sync")
         shortcut: "Ctrl+."
-        onTriggered: syncTerminal(currentBrowser.currentPath)
+        onTriggered: syncTerminal()
     }
 
     onKeyPressed: (event) =>
