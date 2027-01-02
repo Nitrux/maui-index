@@ -3,6 +3,7 @@
 
 #include <QFutureWatcher>
 #include <QTimer>
+#include <QStringList>
 #include <atomic>
 #include <memory>
 
@@ -14,11 +15,11 @@ class SharingFirewall final : public QObject
     Q_PROPERTY(bool canRequest READ canRequest NOTIFY changed)
     Q_PROPERTY(bool needsCheck READ needsCheck NOTIFY changed)
 public:
-    enum class Feature { Fling, Storage };
+    enum class Feature { Fling, Storage, LocalSend };
     explicit SharingFirewall(Feature feature);
     ~SharingFirewall() override;
 
-    int timeoutMinutes() const { return storageMinutes; }
+    int timeoutMinutes() const { return ruleMinutes; }
     void setTimeoutMinutes(int minutes);
     QString message() const;
     bool canRequest() const;
@@ -41,10 +42,14 @@ private:
     std::shared_ptr<Listener> listener;
     struct State {
         QString connection, interface, zone, scope, rule;
+        QStringList ownedPortRules;
         QString error;
         bool allowed = false;
         bool owned = false;
         bool needsCheck = false;
+        bool deferredZone = false;
+        qint64 expiresAt = 0;
+        int lanDuration = 600;
         qint64 renewAt = 0;
     };
     struct StorageScope {
@@ -61,7 +66,7 @@ private:
     State state;
     QTimer timer;
     QFutureWatcher<State> watcher;
-    int storageMinutes = 10;
+    int ruleMinutes = 10;
     int clients = 0;
     bool pending = false;
     bool authorizing = false;

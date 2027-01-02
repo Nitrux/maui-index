@@ -135,9 +135,14 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
 
     MauiKit::Share::StorageSession sharedStorage;
     SharedFiles sharedFiles(sharedStorage);
+    SharingFirewall localSendFirewall(SharingFirewall::Feature::LocalSend);
     SharingFirewall flingFirewall(SharingFirewall::Feature::Fling);
     SharingFirewall storageFirewall(SharingFirewall::Feature::Storage);
     StorageNetwork storageNetwork(sharedStorage, storageFirewall);
+    QObject::connect(&storageNetwork.nearby, &MauiKit::Share::NearbyDiscovery::visibilityChanged,
+                     &flingFirewall, [&] {
+        flingFirewall.watch(storageNetwork.nearby.visibility() != MauiKit::Share::NearbyDiscovery::Hidden);
+    });
     SafeFolderController safeFolder(safeFolderConfiguration());
     FMStatic::setPrivateLocation(safeFolder.mountPath());
     FMStatic::setPrivateHandler([&safeFolder](const QString &op, const QUrl &url, const QVariant &argument) {
@@ -151,7 +156,9 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("inx", index.get());
     engine.rootContext()->setContextProperty("storageHostName", QSysInfo::machineHostName());
     engine.rootContext()->setContextProperty("sharedStorage", &sharedStorage);
+    engine.rootContext()->setContextProperty("localSendFirewall", &localSendFirewall);
     engine.rootContext()->setContextProperty("flingFirewall", &flingFirewall);
+    engine.rootContext()->setContextProperty("flingNearby", &storageNetwork.nearby);
     engine.rootContext()->setContextProperty("storageNetwork", &storageNetwork);
     engine.rootContext()->setContextProperty("storageFirewall", &storageFirewall);
     engine.rootContext()->setContextProperty("sharedFiles", &sharedFiles);

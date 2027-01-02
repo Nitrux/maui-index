@@ -1180,6 +1180,10 @@ msgstr ""
 msgid "Settings"
 msgstr "Einstellungen"
 
+#: src/main.qml
+msgid "Receive with LocalSend"
+msgstr "Mit LocalSend empfangen"
+
 #: src/main.qml:1703
 msgid "Receive with Fling"
 msgstr "Mit Fling empfangen"
@@ -2545,8 +2549,8 @@ msgid "Fling on %1 (%2) for up to 10 min."
 msgstr "Fling auf %1 (%2) für bis zu 10 Min."
 
 #: src/controllers/sharingfirewall.cpp:131
-msgid "%1 (%2) while storage sharing is on."
-msgstr "%1 (%2) bei aktiver Speicherfreigabe."
+msgid "Allow local access while storage sharing is on."
+msgstr "Lokalen Zugriff erlauben, solange die Speicherfreigabe aktiv ist."
 
 #: src/controllers/sharingfirewall.cpp:208
 msgid "Could not identify the local network. Check the firewall in Cinderward."
@@ -2569,8 +2573,8 @@ msgid "Allow"
 msgstr "Erlauben"
 
 #: src/controllers/sharingfirewall.cpp:156
-msgid "Allow Internet connections on %1 port %2 until pairing ends?"
-msgstr "Internetverbindungen über %1-Port %2 bis zum Ende der Kopplung erlauben?"
+msgid "Allow incoming Internet transfers until pairing ends."
+msgstr "Eingehende Internetübertragungen bis zum Ende der Kopplung erlauben."
 
 #: src/widgets/views/SettingsDialog.qml:527
 msgid "Advanced"
@@ -2647,3 +2651,219 @@ msgstr "Wähle diesen Computer auf dem anderen Gerät in der Seitenleiste unter 
 #: src/widgets/views/SettingsDialog.qml:1013
 msgid "Folder name on the other device (optional)"
 msgstr "Ordnername auf dem anderen Gerät (optional)"
+
+#: src/widgets/views/SettingsDialog.qml:942
+msgid "Choose a name for the share sheet."
+msgstr "Wähle einen Namen für das Teilen-Menü."
+
+#: src/widgets/views/SettingsDialog.qml:863 src/widgets/views/SettingsDialog.qml:981
+msgid "Could not update paired devices."
+msgstr "Gekoppelte Geräte konnten nicht aktualisiert werden."
+
+#: src/widgets/views/SettingsDialog.qml:790
+msgid "Enable discovery on both devices."
+msgstr "Aktiviere die Erkennung auf beiden Geräten."
+
+#: src/widgets/views/SettingsDialog.qml:797
+msgid "Everyone Nearby"
+msgstr "Alle in der Nähe"
+
+#: src/widgets/views/SettingsDialog.qml:771
+msgid "Fling and Storage Sharing use this network."
+msgstr "Fling und die Speicherfreigabe verwenden dieses Netzwerk."
+
+#: src/widgets/views/SettingsDialog.qml:797
+msgid "Hidden"
+msgstr "Verborgen"
+
+#: src/widgets/views/SettingsDialog.qml:504
+msgid "Manage nearby visibility and paired devices."
+msgstr "Sichtbarkeit und gekoppelte Geräte verwalten."
+
+#: src/widgets/views/SettingsDialog.qml:797
+msgid "My Devices"
+msgstr "Meine Geräte"
+
+#: src/widgets/views/SettingsDialog.qml:882 src/widgets/views/SettingsDialog.qml:890 src/widgets/views/SettingsDialog.qml:914
+msgid "Pair Device"
+msgstr "Gerät koppeln"
+
+#: src/widgets/views/SettingsDialog.qml:840
+msgid "Pair on both devices. Folder access stays separate."
+msgstr "Kopple beide Geräte. Der Ordnerzugriff wird separat vergeben."
+
+#: src/widgets/views/SettingsDialog.qml:839
+msgid "Paired Devices"
+msgstr "Gekoppelte Geräte"
+
+#: src/widgets/views/SettingsDialog.qml:858
+msgid "Unpair"
+msgstr "Kopplung aufheben"
+
+#: src/widgets/views/SettingsDialog.qml:963
+msgid "Verify the ID on the other device before pairing."
+msgstr "Prüfe vor dem Koppeln die ID auf dem anderen Gerät."
+
+#: src/widgets/views/SettingsDialog.qml:787
+msgid "Visibility"
+msgstr "Sichtbarkeit"
+
+#: src/widgets/views/SettingsDialog.qml:789
+msgid "Visible as %1 for %2 s"
+msgstr "Als %1 für %2 s sichtbar"
+
+#: src/widgets/views/SettingsDialog.qml:16
+msgid "Unlimited"
+msgstr "Unbegrenzt"
+
+#: src/widgets/views/SettingsDialog.qml:16
+msgid "%1/s"
+msgstr "%1/s"
+
+#: src/widgets/views/SettingsDialog.qml:550
+msgid "Fling upload limit"
+msgstr "Fling-Upload-Limit"
+
+#: src/widgets/views/SettingsDialog.qml:566
+msgid "Fling download limit"
+msgstr "Fling-Download-Limit"
+
+#: src/widgets/views/SettingsDialog.qml:551 src/widgets/views/SettingsDialog.qml:567
+msgid "Maximum speed per new transfer."
+msgstr "Höchstgeschwindigkeit pro neuer Übertragung."
+
+#: src/widgets/views/SettingsDialog.qml:810 src/widgets/views/SettingsDialog.qml:1051
+msgid "Pairing failed. Try again."
+msgstr "Kopplung fehlgeschlagen. Versuche es erneut."
+
+#: src/widgets/views/SettingsDialog.qml:993
+msgid "Set visibility to Everyone Nearby on both devices."
+msgstr "Stelle beide Geräte für alle in der Nähe auf sichtbar."
+
+#: src/widgets/views/SettingsDialog.qml:994
+msgid "Waiting for the other device to confirm."
+msgstr "Warten auf Bestätigung des anderen Geräts."
+
+#: src/widgets/views/SettingsDialog.qml:995
+msgid "Pair only if both devices show the same number."
+msgstr "Kopple die Geräte nur, wenn beide dieselbe Nummer anzeigen."
+
+#: src/widgets/views/SettingsDialog.qml:996
+msgid "Select each device on the other computer."
+msgstr "Wähle auf jedem Computer das jeweils andere Gerät aus."
+
+#: src/widgets/views/SettingsDialog.qml:742
+msgid "Allow incoming transfers"
+msgstr "Eingehende Übertragungen erlauben"
+
+#: src/widgets/views/SettingsDialog.qml:743
+msgid "Show transfer requests from nearby devices."
+msgstr "Übertragungsanfragen von Geräten in der Nähe anzeigen."
+
+#: src/widgets/views/SettingsDialog.qml:874
+msgid "Configure the STUN server for Internet transfers."
+msgstr "STUN-Server für Übertragungen über das Internet einrichten."
+
+#: src/widgets/views/SettingsDialog.qml:926
+msgid "Connection diagnostics"
+msgstr "Verbindungsdiagnose"
+
+#: src/widgets/views/SettingsDialog.qml:927
+msgid "No recent Internet connection."
+msgstr "Keine aktuelle Internetverbindung."
+
+#: src/widgets/views/SettingsDialog.qml:17
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+#: src/widgets/views/SettingsDialog.qml:843 src/widgets/views/SettingsDialog.qml:882
+msgid "Shared across simultaneous transfers."
+msgstr "Wird auf gleichzeitige Übertragungen verteilt."
+
+#: src/widgets/views/SettingsDialog.qml:868
+msgid "Custom upload limit (KiB/s)"
+msgstr "Eigenes Upload-Limit (KiB/s)"
+
+#: src/widgets/views/SettingsDialog.qml:907
+msgid "Custom download limit (KiB/s)"
+msgstr "Eigenes Download-Limit (KiB/s)"
+
+#: src/widgets/views/SettingsDialog.qml:920
+msgid "Destination folder"
+msgstr "Zielordner"
+
+#: src/widgets/views/SettingsDialog.qml:922 src/widgets/views/SettingsDialog.qml:929
+msgid "Ask every time"
+msgstr "Jedes Mal fragen"
+
+#: src/widgets/views/SettingsDialog.qml:934
+msgid "Choose"
+msgstr "Auswählen"
+
+#: src/widgets/views/SettingsDialog.qml:959
+msgid "Firewall timeout, STUN and connection diagnostics."
+msgstr "Firewall-Zeitlimit, STUN und Verbindungsdiagnose."
+
+#: src/widgets/views/SettingsDialog.qml:986
+msgid "How long new local network rules last."
+msgstr "Gültigkeitsdauer neuer Regeln im lokalen Netzwerk."
+
+#: src/controllers/sharingfirewall.cpp:199
+msgid "Allow local transfers for up to %1 min."
+msgstr "Lokale Übertragungen für bis zu %1 Min. erlauben."
+
+#: src/widgets/views/SettingsDialog.qml:513 src/widgets/views/SettingsDialog.qml:519 src/widgets/views/SettingsDialog.qml:724
+msgid "Sharing"
+msgstr "Freigabe"
+
+#: src/widgets/views/SettingsDialog.qml:514
+msgid "Send files and share folders with Fling™."
+msgstr "Dateien senden und Ordner mit Fling™ freigeben."
+
+#: src/widgets/views/SettingsDialog.qml:793
+msgid "Manage devices and shared folders."
+msgstr "Geräte und freigegebene Ordner verwalten."
+
+#: src/widgets/views/SettingsDialog.qml:911 src/widgets/views/SettingsDialog.qml:919 src/widgets/views/SettingsDialog.qml:946 src/widgets/views/SettingsDialog.qml:995
+msgid "Transfer Limits"
+msgstr "Übertragungslimits"
+
+#: src/widgets/views/SettingsDialog.qml:959
+msgid "Limit Transfer Speed"
+msgstr "Übertragungsgeschwindigkeit begrenzen"
+
+#: src/widgets/views/SettingsDialog.qml:983
+msgid "Use the same limit for both directions"
+msgstr "Gleiches Limit für beide Richtungen verwenden"
+
+#: src/widgets/views/SettingsDialog.qml:1019
+msgid "Custom limit (KiB/s)"
+msgstr "Eigenes Limit (KiB/s)"
+
+#: src/widgets/views/SettingsDialog.qml:927
+msgid "Network, firewall and connection settings."
+msgstr "Netzwerk, Firewall und Verbindungseinstellungen."
+
+#: src/widgets/views/SettingsDialog.qml:1148
+msgid "Use a custom server"
+msgstr "Eigenen Server verwenden"
+
+#: src/widgets/views/SettingsDialog.qml:1166
+msgid "Show the last connection result."
+msgstr "Ergebnis der letzten Verbindung anzeigen."
+
+#: src/widgets/views/SettingsDialog.qml:1560
+msgid "Allow File Transfers"
+msgstr "Dateiübertragungen zulassen"
+
+#: src/widgets/views/SettingsDialog.qml:1421
+msgid "Authorize by ID"
+msgstr "Über ID autorisieren"
+
+#: src/widgets/views/SettingsDialog.qml:1578
+msgid "Turning this off removes this device’s folder access."
+msgstr "Beim Deaktivieren verliert dieses Gerät den Ordnerzugriff."
+
+#: src/widgets/views/SettingsDialog.qml:1663
+msgid "Forget Device"
+msgstr "Gerät vergessen"

@@ -5,11 +5,22 @@ import QtQuick.Layouts
 import org.mauikit.controls as Maui
 import org.mauikit.filebrowsing as FB
 import org.maui.index as Index
+import org.mauikit.share.direct as Direct
 
 Maui.SettingsDialog
 {
     id: control
 
+    readonly property var flingRates: [0, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100].map(mib => ({
+        rate: mib * 1024 * 1024,
+        label: mib ? i18n("%1/s", Maui.Handy.formatSize(mib * 1024 * 1024)) : i18n("Unlimited")
+    })).concat([{ rate: -1, label: i18n("Custom") }])
+
+    function transferRate(rate) {
+        return rate ? Maui.Handy.formatSize(rate) + "/s" : i18n("Unlimited")
+    }
+
+    property string flingDiagnostic: ""
     property bool showSafeFolder: false
     onOpened: {
         inx.refreshTerminalShaders()
@@ -499,12 +510,14 @@ Maui.SettingsDialog
 
         Maui.FlexSectionItem
         {
-            label1.text: i18n("Storage Sharing")
-            label2.text: i18n("Share storage between devices with Fling™.")
+            label1.text: i18n("Sharing")
+            label2.text: i18n("Send files and share folders with Fling™.")
+            label2.wrapMode: Text.Wrap
             ToolButton
             {
                 icon.name: "go-next"
-                onClicked: control.addPage(_storageSharingPage)
+                Accessible.name: i18n("Sharing")
+                onClicked: control.addPage(flingPage)
             }
         }
 
@@ -519,36 +532,6 @@ Maui.SettingsDialog
                 icon.name: "go-next"
                 onToggled: control.addPage(_networkCredentialsPageComponent)
             }
-        }
-    }
-
-    Maui.SectionGroup
-    {
-        title: i18n("Advanced")
-
-        Maui.FlexSectionItem
-        {
-            label1.text: i18n("Fling STUN server")
-            label2.text: appSettings.flingStunServer.length
-                ? i18n("Optional. The server sees your IP address. Files go directly to the other device.")
-                : i18n("Cloudflare or Google can see your IP address. Files go directly to the other device.")
-            label2.wrapMode: Text.Wrap
-            Switch
-            {
-                checked: appSettings.flingStunEnabled
-                onToggled: appSettings.flingStunEnabled = checked
-            }
-        }
-
-        Maui.TextField
-        {
-            Layout.fillWidth: true
-            enabled: appSettings.flingStunEnabled
-            placeholderText: i18n("Automatic (Cloudflare, then Google)")
-            Accessible.name: i18n("Fling STUN server")
-            text: appSettings.flingStunServer
-            onTextEdited: appSettings.flingStunServer = text.trim()
-            onCleared: appSettings.flingStunServer = ""
         }
     }
 
@@ -733,67 +716,89 @@ Maui.SettingsDialog
 
     Component
     {
-        id: storageAdvancedPage
+        id: flingPage
+
         Maui.SettingsPage
         {
-            title: i18n("Advanced Settings")
+            id: flingSettings
+            title: i18n("Sharing")
+            property string error: ""
+            Component.onCompleted: storageNetwork.inspect(true)
+            Component.onDestruction: storageNetwork.inspect(false)
+
             ColumnLayout
             {
                 Layout.fillWidth: true
                 spacing: Maui.Style.space.small
 
-                CheckBox
+                Maui.FlexSectionItem
                 {
-                    text: i18n("Show VPNs and virtual networks")
-                    enabled: !sharedStorage.enabled && !storageNetwork.starting
-                    checked: storageNetwork.includeVirtual
-                    onToggled: storageNetwork.includeVirtual = checked
+                    label1.text: i18n("This Device")
+                    label2.text: flingNearby.visibility === Direct.NearbyDiscovery.EveryoneNearby
+                        ? "Fling " + flingNearby.temporaryId.slice(0, 6) : storageHostName
+                    label2.textFormat: Text.PlainText
                 }
 
                 Maui.FlexSectionItem
                 {
-                    label1.text: i18n("Firewall timeout")
-                    label2.text: i18n("How long each temporary firewall rule lasts.")
-                    label1.wrapMode: Text.Wrap
+                    id: visibilityRow
+                    label1.text: i18n("Visibility")
+                    label2.text: flingNearby.visibility === Direct.NearbyDiscovery.EveryoneNearby
+                        ? i18n("Visible as %1 for %2 s", "Fling " + flingNearby.temporaryId.slice(0, 6), flingNearby.remainingSeconds)
+                        : i18n("Enable discovery on both devices.")
                     label2.wrapMode: Text.Wrap
                     ComboBox
                     {
-                        enabled: !sharedStorage.enabled && !storageNetwork.starting
-                        implicitContentWidthPolicy: ComboBox.WidestText
-                        implicitWidth: implicitContentWidth + leftPadding + rightPadding + implicitIndicatorWidth + spacing
-                        readonly property var minutes: [1, 5, 10, 15, 30, 60]
-                        model: [i18n("1 minute"), i18n("5 minutes"), i18n("10 minutes"), i18n("15 minutes"), i18n("30 minutes"), i18n("1 hour")]
-                        currentIndex: minutes.indexOf(storageFirewall.timeoutMinutes)
-                        onActivated: index => storageFirewall.timeoutMinutes = minutes[index]
+                        implicitWidth: (visibilityRow.availableWidth - visibilityRow.spacing) / 2
+                        readonly property var modes: [Direct.NearbyDiscovery.Hidden, Direct.NearbyDiscovery.MyDevices,
+                                                      Direct.NearbyDiscovery.EveryoneNearby]
+                        model: [i18n("Hidden"), i18n("My Devices"), i18n("Everyone Nearby")]
+                        currentIndex: modes.indexOf(flingNearby.visibility)
+                        enabled: !!sharedStorage.deviceId && storageNetwork.selected >= 0
+                        onActivated: index => {
+                            flingSettings.error = storageNetwork.setVisibility(modes[index]) ? "" : i18n("Discovery is unavailable.")
+                            currentIndex = Qt.binding(() => modes.indexOf(flingNearby.visibility))
+                        }
                     }
                 }
-            }
-        }
-    }
 
-    Component
-    {
-        id: _storageSharingPage
+                Maui.FlexSectionItem
+                {
+                    Layout.fillWidth: true
+                    visible: flingNearby.visibility !== Direct.NearbyDiscovery.Hidden && !!flingFirewall.message
+                    flat: false
+                    iconSource: "emblem-warning"
+                    label1.text: i18n("Firewall access")
+                    label2.text: flingFirewall.message
+                    label2.wrapMode: Text.Wrap
+                    Button
+                    {
+                        visible: flingFirewall.canRequest
+                        text: flingFirewall.needsCheck ? i18n("Retry") : i18n("Allow")
+                        onClicked: flingFirewall.allow()
+                    }
+                }
 
-        Maui.SettingsPage
-        {
-            id: sharing
-            Component.onCompleted: storageNetwork.inspect(true)
-            Component.onDestruction: storageNetwork.inspect(false)
-            title: i18n("Storage Sharing")
-            property string deviceId: sharedStorage.devices.length === 1 ? sharedStorage.devices[0].id : ""
-            readonly property var device: sharedStorage.devices.find(entry => entry.id === deviceId)
-            property string feedback: ""
+                Maui.FlexSectionItem
+                {
+                    visible: !!flingSettings.error
+                    flat: false
+                    iconSource: "emblem-error"
+                    label1.text: flingSettings.error
+                }
 
-            function result(ok, message)
-            {
-                feedback = ok ? "" : message
-            }
-
-            ColumnLayout
-            {
-                Layout.fillWidth: true
-                spacing: Maui.Style.space.small
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Devices")
+                    label2.text: i18n("Manage devices and shared folders.")
+                    label2.wrapMode: Text.Wrap
+                    ToolButton
+                    {
+                        icon.name: "go-next"
+                        Accessible.name: i18n("Devices")
+                        onClicked: control.addPage(flingDevices)
+                    }
+                }
 
                 Maui.FlexSectionItem
                 {
@@ -825,7 +830,7 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
-                    label1.text: i18n("Share on the Local Network")
+                    label1.text: i18n("Storage Sharing")
                     label2.text: sharedStorage.enabled ? i18n("Share folders with authorized devices.")
                         : storageNetwork.starting ? i18n("Checking the network…")
                         : i18n("Enable sharing on both devices.")
@@ -837,7 +842,6 @@ Maui.SettingsDialog
                             || (sharedStorage.deviceId.length > 0 && storageNetwork.selected >= 0))
                         onToggled: {
                             if (checked) {
-                                sharing.feedback = ""
                                 storageNetwork.start()
                                 checked = Qt.binding(() => sharedStorage.enabled || storageNetwork.starting)
                             } else {
@@ -866,46 +870,67 @@ Maui.SettingsDialog
 
                 Maui.FlexSectionItem
                 {
-                    id: networkRow
-                    label1.text: i18n("Network")
-                    label2.text: storageNetwork.selected < 0 ? i18n("No network available.")
-                        : i18n("Sharing stops when the connection changes.")
+                    label1.text: i18n("Destination folder")
+                    label2.text: appSettings.flingDestination.toString().length
+                        ? sharedFiles.localPath(appSettings.flingDestination) : i18n("Ask every time")
+                    label2.textFormat: Text.PlainText
                     label2.wrapMode: Text.Wrap
-
-                    ComboBox
+                    ToolButton
                     {
-                        implicitWidth: (networkRow.availableWidth - networkRow.spacing) / 2
-                        visible: storageNetwork.selected >= 0
-                        enabled: !sharedStorage.enabled && !storageNetwork.starting
-                        model: storageNetwork.networks
-                        currentIndex: storageNetwork.selected
-                        onActivated: index => storageNetwork.selectNetwork(index)
+                        visible: appSettings.flingDestination.toString().length > 0
+                        icon.name: "edit-clear"
+                        Accessible.name: i18n("Ask every time")
+                        onClicked: appSettings.flingDestination = ""
+                    }
+                    Button
+                    {
+                        text: i18n("Choose")
+                        onClicked: flingFolderPicker.createObject(control).open()
+                    }
+                    readonly property Component picker: Component
+                    {
+                        id: flingFolderPicker
+                        FB.FileDialog
+                        {
+                            singleSelection: true
+                            mode: FB.FileDialog.Modes.Open
+                            browser.settings.onlyDirs: true
+                            currentPath: appSettings.flingDestination.toString().length && FB.FM.isDir(appSettings.flingDestination)
+                                ? appSettings.flingDestination : FB.FM.homePath()
+                            onUrlsSelected: urls => {
+                                if (urls.length === 1 && urls[0].toString().startsWith("file:///") && FB.FM.isDir(urls[0]))
+                                    appSettings.flingDestination = urls[0]
+                            }
+                            onClosed: destroy()
+                        }
                     }
                 }
 
                 Maui.FlexSectionItem
                 {
-                    label1.text: i18n("Devices")
-                    label2.text: i18n("Manage authorized devices and shared folders.")
+                    label1.text: i18n("Transfer Limits")
+                    label2.text: appSettings.flingUploadLimit === appSettings.flingDownloadLimit
+                        ? control.transferRate(appSettings.flingUploadLimit)
+                        : "↑ " + control.transferRate(appSettings.flingUploadLimit) + "   ↓ " + control.transferRate(appSettings.flingDownloadLimit)
                     label2.wrapMode: Text.Wrap
                     ToolButton
                     {
                         icon.name: "go-next"
-                        Accessible.name: i18n("Devices")
-                        onClicked: control.addPage(storageDevicesPage, {sharing: sharing})
+                        Accessible.name: i18n("Transfer Limits")
+                        onClicked: control.addPage(limitsPage)
                     }
                 }
 
                 Maui.FlexSectionItem
                 {
                     label1.text: i18n("Advanced Settings")
-                    label2.text: i18n("Manage virtual networks and the firewall timeout.")
+                    label2.text: i18n("Network, firewall and connection settings.")
                     label2.wrapMode: Text.Wrap
                     ToolButton
                     {
                         icon.name: "go-next"
                         Accessible.name: i18n("Advanced Settings")
-                        onClicked: control.addPage(storageAdvancedPage)
+                        onClicked: control.addPage(flingAdvanced)
                     }
                 }
             }
@@ -914,13 +939,290 @@ Maui.SettingsDialog
 
     Component
     {
-        id: storageDevicesPage
-
+        id: limitsPage
         Maui.SettingsPage
         {
-            id: devicesPage
-            required property Maui.SettingsPage sharing
+            id: limits
+            title: i18n("Transfer Limits")
+            function setUpload(rate) {
+                appSettings.flingUploadLimit = rate
+                if (appSettings.flingLinkedLimits)
+                    appSettings.flingDownloadLimit = rate
+            }
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Limit Transfer Speed")
+                    label2.text: i18n("Shared across simultaneous transfers.")
+                    Switch
+                    {
+                        id: limitSpeed
+                        checked: !!appSettings.flingUploadLimit || !!appSettings.flingDownloadLimit
+                        onToggled: {
+                            if (checked) {
+                                const saved = appSettings.flingSavedUpload || appSettings.flingSavedDownload
+                                appSettings.flingUploadLimit = saved ? appSettings.flingSavedUpload : 5 * 1024 * 1024
+                                appSettings.flingDownloadLimit = saved ? appSettings.flingSavedDownload : appSettings.flingUploadLimit
+                            } else {
+                                appSettings.flingSavedUpload = appSettings.flingUploadLimit
+                                appSettings.flingSavedDownload = appSettings.flingDownloadLimit
+                                appSettings.flingUploadLimit = 0
+                                appSettings.flingDownloadLimit = 0
+                            }
+                        }
+                    }
+                }
+
+                CheckBox
+                {
+                    visible: limitSpeed.checked
+                    text: i18n("Use the same limit for both directions")
+                    checked: appSettings.flingLinkedLimits
+                    onToggled: {
+                        appSettings.flingLinkedLimits = checked
+                        if (checked)
+                            limits.setUpload(appSettings.flingUploadLimit || appSettings.flingDownloadLimit)
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    visible: limitSpeed.checked
+                    label1.text: appSettings.flingLinkedLimits ? i18n("Transfer Limits") : i18n("Fling upload limit")
+                    ComboBox
+                    {
+                        id: flingUploadLimit
+                        implicitContentWidthPolicy: ComboBox.WidestText
+                        model: control.flingRates
+                        textRole: "label"
+                        valueRole: "rate"
+                        readonly property int preset: control.flingRates.findIndex(entry => entry.rate === appSettings.flingUploadLimit)
+                        property bool custom: preset < 0
+                        currentIndex: custom ? count - 1 : preset
+                        onActivated: index => {
+                            custom = model[index].rate === -1
+                            if (!custom)
+                                limits.setUpload(model[index].rate)
+                            else if (!appSettings.flingUploadLimit)
+                                limits.setUpload(1024 * 1024)
+                        }
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    visible: limitSpeed.checked && flingUploadLimit.currentValue === -1
+                    label1.text: appSettings.flingLinkedLimits ? i18n("Custom limit (KiB/s)") : i18n("Custom upload limit (KiB/s)")
+                    SpinBox
+                    {
+                        editable: true
+                        from: 1
+                        to: 2097151
+                        value: Math.max(1, appSettings.flingUploadLimit / 1024)
+                        onValueModified: limits.setUpload(value * 1024)
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    visible: limitSpeed.checked && !appSettings.flingLinkedLimits
+                    label1.text: i18n("Fling download limit")
+                    ComboBox
+                    {
+                        id: flingDownloadLimit
+                        implicitContentWidthPolicy: ComboBox.WidestText
+                        model: control.flingRates
+                        textRole: "label"
+                        valueRole: "rate"
+                        readonly property int preset: control.flingRates.findIndex(entry => entry.rate === appSettings.flingDownloadLimit)
+                        property bool custom: preset < 0
+                        currentIndex: custom ? count - 1 : preset
+                        onActivated: index => {
+                            custom = model[index].rate === -1
+                            if (!custom)
+                                appSettings.flingDownloadLimit = model[index].rate
+                            else if (!appSettings.flingDownloadLimit)
+                                appSettings.flingDownloadLimit = 1024 * 1024
+                        }
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    visible: limitSpeed.checked && !appSettings.flingLinkedLimits && flingDownloadLimit.currentValue === -1
+                    label1.text: i18n("Custom download limit (KiB/s)")
+                    SpinBox
+                    {
+                        editable: true
+                        from: 1
+                        to: 2097151
+                        value: Math.max(1, appSettings.flingDownloadLimit / 1024)
+                        onValueModified: appSettings.flingDownloadLimit = value * 1024
+                    }
+                }
+
+            }
+        }
+    }
+
+    Component
+    {
+        id: flingAdvanced
+        Maui.SettingsPage
+        {
+            title: i18n("Advanced Settings")
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+
+                Maui.FlexSectionItem
+                {
+                    id: flingNetwork
+                    label1.text: i18n("Network")
+                    label2.text: storageNetwork.selected < 0 ? i18n("No network available.")
+                        : i18n("Fling and Storage Sharing use this network.")
+                    label2.wrapMode: Text.Wrap
+                    ComboBox
+                    {
+                        implicitWidth: (flingNetwork.availableWidth - flingNetwork.spacing) / 2
+                        visible: storageNetwork.selected >= 0
+                        enabled: !sharedStorage.enabled && !storageNetwork.starting
+                        model: storageNetwork.networks
+                        currentIndex: storageNetwork.selected
+                        onActivated: index => storageNetwork.selectNetwork(index)
+                    }
+                }
+
+                CheckBox
+                {
+                    text: i18n("Show VPNs and virtual networks")
+                    enabled: !sharedStorage.enabled && !storageNetwork.starting
+                    checked: storageNetwork.includeVirtual
+                    onToggled: storageNetwork.includeVirtual = checked
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Firewall timeout")
+                    label2.text: i18n("How long new local network rules last.")
+                    label1.wrapMode: Text.Wrap
+                    label2.wrapMode: Text.Wrap
+                    ComboBox
+                    {
+                        implicitContentWidthPolicy: ComboBox.WidestText
+                        implicitWidth: implicitContentWidth + leftPadding + rightPadding + implicitIndicatorWidth + spacing
+                        readonly property var minutes: [1, 5, 10, 15, 30, 60]
+                        model: [i18n("1 minute"), i18n("5 minutes"), i18n("10 minutes"), i18n("15 minutes"), i18n("30 minutes"), i18n("1 hour")]
+                        currentIndex: minutes.indexOf(flingFirewall.timeoutMinutes)
+                        enabled: !sharedStorage.enabled && !storageNetwork.starting
+                        onActivated: index => {
+                            flingFirewall.timeoutMinutes = minutes[index]
+                            storageFirewall.timeoutMinutes = minutes[index]
+                        }
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Fling STUN server")
+                    label2.text: appSettings.flingStunServer.length
+                        ? i18n("Optional. The server sees your IP address. Files go directly to the other device.")
+                        : i18n("Cloudflare or Google can see your IP address. Files go directly to the other device.")
+                    label2.wrapMode: Text.Wrap
+                    Switch
+                    {
+                        checked: appSettings.flingStunEnabled
+                        onToggled: appSettings.flingStunEnabled = checked
+                    }
+                }
+
+                CheckBox
+                {
+                    id: customServer
+                    visible: appSettings.flingStunEnabled
+                    text: i18n("Use a custom server")
+                    checked: !!appSettings.flingStunServer
+                    onToggled: if (!checked) appSettings.flingStunServer = ""
+                }
+                Maui.TextField
+                {
+                    Layout.fillWidth: true
+                    visible: customServer.visible && customServer.checked
+                    placeholderText: i18n("Automatic (Cloudflare, then Google)")
+                    Accessible.name: i18n("Fling STUN server")
+                    text: appSettings.flingStunServer
+                    onTextEdited: appSettings.flingStunServer = text.trim()
+                    onCleared: appSettings.flingStunServer = ""
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Connection diagnostics")
+                    label2.text: i18n("Show the last connection result.")
+                    label2.wrapMode: Text.Wrap
+                    ToolButton
+                    {
+                        icon.name: "go-next"
+                        Accessible.name: i18n("Connection diagnostics")
+                        onClicked: control.addPage(diagnosticsPage)
+                    }
+                }
+
+            }
+        }
+    }
+
+    Component
+    {
+        id: diagnosticsPage
+        Maui.SettingsPage
+        {
+            title: i18n("Connection diagnostics")
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Connection diagnostics")
+                    label2.text: control.flingDiagnostic || i18n("No recent Internet connection.")
+                    label2.wrapMode: Text.Wrap
+                }
+            }
+        }
+    }
+
+    Component
+    {
+        id: flingDevices
+        Maui.SettingsPage
+        {
+            id: flingDevicesPage
             title: i18n("Devices")
+            readonly property var identity: sharedStorage.deviceIdentity
+            property string error: ""
+            Component.onDestruction: {
+                if (pairDialog.ownsRequest)
+                    flingNearby.cancelPairing()
+            }
+
+            Connections
+            {
+                target: flingNearby
+                function onPairingChanged() {
+                    if (!flingNearby.pairing.target && pairDialog.ownsRequest)
+                        pairDialog.close()
+                }
+                function onPairingFinished(success) {
+                    flingDevicesPage.error = success ? "" : i18n("Pairing failed. Try again.")
+                }
+            }
 
             ColumnLayout
             {
@@ -940,15 +1242,15 @@ Maui.SettingsDialog
                     }
                 }
 
-                Maui.FlexSectionItem
-                {
-                    visible: sharedStorage.devices.length > 0
-                    label1.text: i18n("Authorized Devices")
-                }
-
                 Repeater
                 {
-                    model: sharedStorage.devices
+                    model: {
+                        const devices = sharedStorage.devices.slice()
+                        for (const peer of flingDevicesPage.identity.flingDevices)
+                            if (!devices.some(device => device.id === peer.id))
+                                devices.push(peer)
+                        return devices
+                    }
                     Maui.ListBrowserDelegate
                     {
                         id: deviceRow
@@ -957,42 +1259,166 @@ Maui.SettingsDialog
                         iconSource: "computer"
                         label1.text: modelData.name
                         label1.textFormat: Text.PlainText
-                        Accessible.description: root.sharedDeviceStatus(modelData)
-                        isCurrentItem: sharing.deviceId === modelData.id
-                        onClicked: sharing.deviceId = modelData.id
+                        Accessible.description: root.sharedDeviceStatus(peerStatus)
+                        readonly property var peerStatus: ({
+                            connected: modelData.connected, connecting: modelData.connecting,
+                            discovered: modelData.discovered || flingNearby.devices.some(peer => peer.deviceId === modelData.id)
+                        })
+                        onClicked: control.addPage(deviceAccess, {deviceId: modelData.id, deviceName: modelData.name})
 
                         Rectangle
                         {
                             implicitWidth: Maui.Style.iconSizes.small
                             implicitHeight: implicitWidth
                             radius: width / 2
-                            color: root.sharedDeviceColor(deviceRow.modelData)
-                            ToolTip.text: root.sharedDeviceStatus(deviceRow.modelData)
+                            color: root.sharedDeviceColor(deviceRow.peerStatus)
+                            ToolTip.text: root.sharedDeviceStatus(deviceRow.peerStatus)
                             ToolTip.visible: deviceRow.hovered || deviceRow.visualFocus
                         }
-
-                        ToolButton
-                        {
-                            icon.name: "list-remove"
-                            text: i18n("Revoke Device Access")
-                            display: ToolButton.IconOnly
-                            ToolTip.text: text
-                            ToolTip.visible: hovered || visualFocus
-                            onClicked: {
-                                const peer = deviceRow.modelData.id
-                                const ok = sharedStorage.revoke(peer)
-                                sharing.result(ok, i18n("Could not revoke access."))
-                                if (ok && sharing.deviceId === peer)
-                                    sharing.deviceId = ""
-                            }
-                        }
                     }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    Layout.fillWidth: true
+                    visible: !!flingDevicesPage.error || !sharedStorage.deviceId
+                    flat: false
+                    iconSource: "emblem-error"
+                    label1.text: flingDevicesPage.error || i18n("Device identity unavailable")
+                    label2.wrapMode: Text.Wrap
                 }
 
                 Button
                 {
                     Layout.fillWidth: true
-                    text: i18n("Add Device")
+                    text: i18n("Pair Device")
+                    enabled: !!sharedStorage.deviceId && !flingNearby.pairing.target
+                    onClicked: {
+                        flingDevicesPage.error = ""
+                        pairDialog.open()
+                    }
+                }
+
+                Maui.InfoDialog
+                {
+                    id: pairDialog
+                    title: i18n("Pair Device")
+                    padding: 0
+                    spacing: Maui.Style.space.small
+                    width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+                    height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+                    property bool ownsRequest: false
+                    readonly property var request: flingNearby.pairing
+                    readonly property string number: request.number || ""
+                    readonly property bool publicMode: flingNearby.visibility === Direct.NearbyDiscovery.EveryoneNearby
+                    property bool failed: false
+                    standardButtons: Dialog.Apply | Dialog.Cancel
+                    Binding
+                    {
+                        target: pairDialog.contentItem
+                        property: "rightPadding"
+                        value: Maui.Style.contentMargins + pairDialog.contentItem.effectiveScrollBarWidth
+                    }
+                    Binding
+                    {
+                        target: pairDialog.footer
+                        property: "padding"
+                        value: Maui.Style.contentMargins
+                    }
+                    Component.onCompleted: {
+                        const button = standardButton(Dialog.Apply)
+                        button.text = i18n("Pair Device")
+                        button.Maui.Controls.status = Maui.Controls.Positive
+                        button.enabled = Qt.binding(() => pairDialog.number.length === 6
+                            && !pairDialog.request.confirmed && !!pairName.text.trim())
+                    }
+                    onClosed: {
+                        if (ownsRequest)
+                            flingNearby.cancelPairing()
+                        ownsRequest = false
+                        pairName.clear()
+                        failed = false
+                    }
+                    function selectDevice(target, name) {
+                        pairName.text = name
+                        ownsRequest = flingNearby.beginPairing(target)
+                        failed = !ownsRequest
+                    }
+                    onApplied: failed = !flingNearby.confirmPairing(pairName.text.trim())
+
+                    Maui.FlexSectionItem
+                    {
+                        Layout.fillWidth: true
+                        flat: true
+                        iconSource: "computer"
+                        label1.text: pairDialog.request.target ? "Fling " + pairDialog.request.target.slice(0, 6)
+                            : pairDialog.publicMode ? i18n("This Device") + " · Fling " + flingNearby.temporaryId.slice(0, 6)
+                            : i18n("Everyone Nearby")
+                        label2.text: !pairDialog.publicMode ? i18n("Set visibility to Everyone Nearby on both devices.")
+                            : pairDialog.request.confirmed ? i18n("Waiting for the other device to confirm.")
+                            : pairDialog.number ? i18n("Pair only if both devices show the same number.")
+                            : i18n("Select each device on the other computer.")
+                        label2.wrapMode: Text.Wrap
+                    }
+
+                    Repeater
+                    {
+                        model: pairDialog.publicMode && !pairDialog.request.target
+                            ? flingNearby.devices.filter(device => !device.paired) : []
+                        Button
+                        {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            text: "Fling " + modelData.temporaryId.slice(0, 6)
+                            onClicked: {
+                                pairDialog.selectDevice(modelData.temporaryId, text)
+                            }
+                        }
+                    }
+
+                    Label
+                    {
+                        Layout.alignment: Qt.AlignHCenter
+                        visible: !!pairDialog.number
+                        font.pointSize: Maui.Style.fontSizes.huge
+                        text: pairDialog.number.slice(0, 3) + " " + pairDialog.number.slice(3)
+                    }
+
+                    Maui.FlexSectionItem
+                    {
+                        visible: !!pairDialog.number && !pairDialog.request.confirmed
+                        id: pairNameRow
+                        Layout.fillWidth: true
+                        wide: false
+                        flat: true
+                        leftPadding: 0
+                        rightPadding: 0
+                        label1.text: i18n("Other device’s name")
+                        label2.text: i18n("Choose a name for the share sheet.")
+                        label2.wrapMode: Text.WordWrap
+                        Maui.TextField
+                        {
+                            id: pairName
+                            Layout.fillWidth: true
+                            maximumLength: 128
+                            Accessible.name: pairNameRow.label1.text
+                            onTextEdited: pairDialog.failed = false
+                        }
+                    }
+
+                    Maui.FlexSectionItem
+                    {
+                        Layout.fillWidth: true
+                        visible: pairDialog.failed
+                        flat: false
+                        iconSource: "emblem-error"
+                        label1.text: i18n("Pairing failed. Try again.")
+                    }
+                }
+                Button
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Authorize by ID")
                     enabled: !!sharedStorage.deviceId
                     onClicked: addDeviceDialog.open()
                 }
@@ -1040,8 +1466,7 @@ Maui.SettingsDialog
                             failed = true
                             return
                         }
-                        sharing.deviceId = peer
-                        sharing.feedback = ""
+                        control.addPage(deviceAccess, {deviceId: peer, deviceName: deviceName.text.trim()})
                         close()
                     }
 
@@ -1103,6 +1528,67 @@ Maui.SettingsDialog
                     }
                 }
             }
+        }
+    }
+
+    Component
+    {
+        id: deviceAccess
+        Maui.SettingsPage
+        {
+            id: sharing
+            required property string deviceId
+            required property string deviceName
+            title: deviceName
+            readonly property var identity: sharedStorage.deviceIdentity
+            readonly property bool paired: identity.flingDevices.some(peer => peer.id === deviceId)
+            readonly property var device: sharedStorage.devices.find(entry => entry.id === deviceId)
+            property string feedback: ""
+
+            function result(ok, message)
+            {
+                feedback = ok ? "" : message
+            }
+
+            ColumnLayout
+            {
+                Layout.fillWidth: true
+                spacing: Maui.Style.space.small
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Allow File Transfers")
+                    label2.text: i18n("Pair on both devices. Folder access stays separate.")
+                    label2.wrapMode: Text.Wrap
+                    Switch
+                    {
+                        checked: sharing.paired
+                        onToggled: {
+                            const ok = checked ? sharing.identity.pairFling(sharing.deviceId, sharing.deviceName)
+                                               : sharing.identity.unpairFling(sharing.deviceId)
+                            sharing.result(ok, i18n("Could not update paired devices."))
+                            checked = Qt.binding(() => sharing.paired)
+                        }
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    label1.text: i18n("Storage Sharing")
+                    label2.text: i18n("Turning this off removes this device’s folder access.")
+                    label2.wrapMode: Text.Wrap
+                    Switch
+                    {
+                        checked: !!sharing.device
+                        onToggled: {
+                            const ok = checked ? sharedStorage.authorize(sharing.deviceId, sharing.deviceName)
+                                               : sharedStorage.revoke(sharing.deviceId)
+                            sharing.result(ok, i18n("Could not update paired devices."))
+                            checked = Qt.binding(() => !!sharing.device)
+                        }
+                    }
+                }
+            }
 
             Maui.SectionGroup
             {
@@ -1159,7 +1645,7 @@ Maui.SettingsDialog
                     Layout.fillWidth: true
                     text: i18n("Add Folder")
                     enabled: !!sharing.device
-                    onClicked: folderPicker.createObject(devicesPage, {peer: sharing.deviceId}).open()
+                    onClicked: folderPicker.createObject(sharing, {peer: sharing.deviceId}).open()
                 }
             }
 
@@ -1169,6 +1655,21 @@ Maui.SettingsDialog
                 visible: text.length > 0
                 text: sharing.feedback
                 wrapMode: Text.Wrap
+            }
+
+            Button
+            {
+                Layout.fillWidth: true
+                text: i18n("Forget Device")
+                Maui.Controls.status: Maui.Controls.Negative
+                onClicked: {
+                    if ((sharing.device && !sharedStorage.revoke(sharing.deviceId))
+                            || (sharing.paired && !sharing.identity.unpairFling(sharing.deviceId))) {
+                        sharing.feedback = i18n("Could not revoke access.")
+                        return
+                    }
+                    sharing.StackView.view.pop()
+                }
             }
 
             Component

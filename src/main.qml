@@ -14,6 +14,7 @@ import org.mauikit.controls as Maui
 import org.mauikit.filebrowsing as FB
 import org.mauikit.archiver as Arc
 import org.mauikit.share as Share
+import org.mauikit.share.direct as Direct
 import org.maui.index as Index
 
 import "widgets"
@@ -316,13 +317,23 @@ Maui.ApplicationWindow
     {
         id: _shareSheet
         storageSession: sharedStorage
+        discovery: flingNearby
+        canReceiveNearby: () => flingNearby.visibility !== Direct.NearbyDiscovery.Hidden && inx.receivesFling(root)
         Component.onCompleted: {
             if ("transferOperations" in direct && typeof FB.FileOperation.trackTransfer === "function")
                 direct.transferOperations = FB.FileOperation
+            if ("defaultDestination" in direct)
+                direct.defaultDestination = Qt.binding(() => appSettings.flingDestination)
+            if ("uploadLimit" in direct)
+                direct.uploadLimit = Qt.binding(() => appSettings.flingUploadLimit)
+            if ("downloadLimit" in direct)
+                direct.downloadLimit = Qt.binding(() => appSettings.flingDownloadLimit)
             if ("stunEnabled" in direct)
                 direct.stunEnabled = Qt.binding(() => appSettings.flingStunEnabled)
             if ("stunServer" in direct)
                 direct.stunServer = Qt.binding(() => appSettings.flingStunServer)
+            if ("localSendNotice" in _shareSheet)
+                localSendNotice = firewallNotice
             if ("localNetworkNotice" in direct)
                 direct.localNetworkNotice = firewallNotice
             if ("internetNetworkNotice" in direct)
@@ -332,6 +343,12 @@ Maui.ApplicationWindow
             Maui.FlexSectionItem {
                 property var access: null
                 Component.onCompleted: {
+                    if ("localSendDialog" in _shareSheet && _shareSheet.localSendDialog.visible) {
+                        access = localSendFirewall
+                        access.timeoutMinutes = flingFirewall.timeoutMinutes
+                        access.watch(true)
+                        return
+                    }
                     const listener = _shareSheet.direct.internet ? _shareSheet.direct.listener : null
                     access = listener ? flingFirewall.internetAccess(listener.port, listener.protocol,
                                                                    listener.family, listener.seconds) : flingFirewall
@@ -778,6 +795,12 @@ Maui.ApplicationWindow
         property bool deleteToTrash: true
         property bool replaceConflicts: false
         property var networkServers: []
+        property url flingDestination: ""
+        property bool flingLinkedLimits: false
+        property int flingSavedUpload: 0
+        property int flingSavedDownload: 0
+        property int flingUploadLimit: 0
+        property int flingDownloadLimit: 0
         property bool flingStunEnabled: true
         property string flingStunServer: ""
 
@@ -1025,6 +1048,7 @@ Maui.ApplicationWindow
         id: _configDialogComponent
         SettingsDialog
         {
+            flingDiagnostic: _shareSheet.direct.connectionDiagnostic
             onClosed:
             {
                 root.restoreBrowserFocus()
@@ -1738,6 +1762,15 @@ Maui.ApplicationWindow
                             text: i18n("Receive with Fling")
                             icon.name: "download"
                             onTriggered: _shareSheet.receiveDirect()
+                        }
+
+                        MenuItem
+                        {
+                            visible: "localSendDialog" in _shareSheet && _shareSheet.registry.localSendAvailable
+                            height: visible ? implicitHeight : 0
+                            text: i18n("Receive with LocalSend")
+                            icon.name: "download"
+                            onTriggered: _shareSheet.localSendDialog.start(true)
                         }
 
                         MenuItem

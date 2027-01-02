@@ -2,6 +2,7 @@
 #pragma once
 
 #include <storagesession.h>
+#include <nearbydiscovery.h>
 #include <QFutureWatcher>
 #include <QDBusMessage>
 #include <QTimer>
@@ -17,6 +18,8 @@ class StorageNetwork final : public QObject
     Q_PROPERTY(bool includeVirtual READ includeVirtual WRITE setIncludeVirtual NOTIFY changed)
 public:
     StorageNetwork(MauiKit::Share::StorageSession &session, SharingFirewall &firewall);
+    MauiKit::Share::NearbyDiscovery nearby;
+    Q_INVOKABLE bool setVisibility(int mode);
     QStringList networks() const;
     int selected() const;
     bool isStarting() const { return starting; }

@@ -1203,6 +1203,10 @@ msgstr "设置访问此文件的权限"
 msgid "Settings"
 msgstr "设置"
 
+#: src/main.qml
+msgid "Receive with LocalSend"
+msgstr "使用 LocalSend 接收"
+
 #: src/main.qml:1703
 msgid "Receive with Fling"
 msgstr "使用 Fling 接收"
@@ -2355,8 +2359,8 @@ msgid "Fling on %1 (%2) for up to 10 min."
 msgstr "允许 Fling 在 %1（%2）上访问最多 10 分钟。"
 
 #: src/controllers/sharingfirewall.cpp:131
-msgid "%1 (%2) while storage sharing is on."
-msgstr "存储共享开启期间允许访问 %1（%2）。"
+msgid "Allow local access while storage sharing is on."
+msgstr "共享存储时允许本地访问。"
 
 #: src/controllers/sharingfirewall.cpp:208
 msgid "Could not identify the local network. Check the firewall in Cinderward."
@@ -2379,8 +2383,8 @@ msgid "Allow"
 msgstr "允许"
 
 #: src/controllers/sharingfirewall.cpp:156
-msgid "Allow Internet connections on %1 port %2 until pairing ends?"
-msgstr "允许通过 %1 端口 %2 接收互联网连接，直至配对结束吗？"
+msgid "Allow incoming Internet transfers until pairing ends."
+msgstr "允许接收来自互联网的传输，直到配对结束。"
 
 #: src/widgets/views/SettingsDialog.qml:527
 msgid "Advanced"
@@ -2457,3 +2461,219 @@ msgstr "在另一台设备的侧边栏中，选择“共享”下的这台计算
 #: src/widgets/views/SettingsDialog.qml:1013
 msgid "Folder name on the other device (optional)"
 msgstr "在另一台设备上显示的文件夹名称（可选）"
+
+#: src/widgets/views/SettingsDialog.qml:942
+msgid "Choose a name for the share sheet."
+msgstr "选择在分享面板中显示的名称。"
+
+#: src/widgets/views/SettingsDialog.qml:863 src/widgets/views/SettingsDialog.qml:981
+msgid "Could not update paired devices."
+msgstr "无法更新已配对设备。"
+
+#: src/widgets/views/SettingsDialog.qml:790
+msgid "Enable discovery on both devices."
+msgstr "在两台设备上启用发现功能。"
+
+#: src/widgets/views/SettingsDialog.qml:797
+msgid "Everyone Nearby"
+msgstr "附近所有人"
+
+#: src/widgets/views/SettingsDialog.qml:771
+msgid "Fling and Storage Sharing use this network."
+msgstr "Fling 和存储共享使用此网络。"
+
+#: src/widgets/views/SettingsDialog.qml:797
+msgid "Hidden"
+msgstr "隐藏"
+
+#: src/widgets/views/SettingsDialog.qml:504
+msgid "Manage nearby visibility and paired devices."
+msgstr "管理附近可见性和已配对设备。"
+
+#: src/widgets/views/SettingsDialog.qml:797
+msgid "My Devices"
+msgstr "我的设备"
+
+#: src/widgets/views/SettingsDialog.qml:882 src/widgets/views/SettingsDialog.qml:890 src/widgets/views/SettingsDialog.qml:914
+msgid "Pair Device"
+msgstr "配对设备"
+
+#: src/widgets/views/SettingsDialog.qml:840
+msgid "Pair on both devices. Folder access stays separate."
+msgstr "在两台设备上完成配对。文件夹访问权限需单独授予。"
+
+#: src/widgets/views/SettingsDialog.qml:839
+msgid "Paired Devices"
+msgstr "已配对设备"
+
+#: src/widgets/views/SettingsDialog.qml:858
+msgid "Unpair"
+msgstr "取消配对"
+
+#: src/widgets/views/SettingsDialog.qml:963
+msgid "Verify the ID on the other device before pairing."
+msgstr "配对前请在另一台设备上核对 ID。"
+
+#: src/widgets/views/SettingsDialog.qml:787
+msgid "Visibility"
+msgstr "可见性"
+
+#: src/widgets/views/SettingsDialog.qml:789
+msgid "Visible as %1 for %2 s"
+msgstr "以 %1 显示，还剩 %2 秒"
+
+#: src/widgets/views/SettingsDialog.qml:16
+msgid "Unlimited"
+msgstr "无限制"
+
+#: src/widgets/views/SettingsDialog.qml:16
+msgid "%1/s"
+msgstr "%1/秒"
+
+#: src/widgets/views/SettingsDialog.qml:550
+msgid "Fling upload limit"
+msgstr "Fling 上传限速"
+
+#: src/widgets/views/SettingsDialog.qml:566
+msgid "Fling download limit"
+msgstr "Fling 下载限速"
+
+#: src/widgets/views/SettingsDialog.qml:551 src/widgets/views/SettingsDialog.qml:567
+msgid "Maximum speed per new transfer."
+msgstr "每次新传输的最高速度。"
+
+#: src/widgets/views/SettingsDialog.qml:810 src/widgets/views/SettingsDialog.qml:1051
+msgid "Pairing failed. Try again."
+msgstr "配对失败，请重试。"
+
+#: src/widgets/views/SettingsDialog.qml:993
+msgid "Set visibility to Everyone Nearby on both devices."
+msgstr "将两台设备的可见性设为附近所有人。"
+
+#: src/widgets/views/SettingsDialog.qml:994
+msgid "Waiting for the other device to confirm."
+msgstr "正在等待另一台设备确认。"
+
+#: src/widgets/views/SettingsDialog.qml:995
+msgid "Pair only if both devices show the same number."
+msgstr "仅在两台设备显示相同数字时配对。"
+
+#: src/widgets/views/SettingsDialog.qml:996
+msgid "Select each device on the other computer."
+msgstr "在每台电脑上选择另一台设备。"
+
+#: src/widgets/views/SettingsDialog.qml:742
+msgid "Allow incoming transfers"
+msgstr "允许接收传输"
+
+#: src/widgets/views/SettingsDialog.qml:743
+msgid "Show transfer requests from nearby devices."
+msgstr "显示附近设备的传输请求。"
+
+#: src/widgets/views/SettingsDialog.qml:874
+msgid "Configure the STUN server for Internet transfers."
+msgstr "配置用于互联网传输的 STUN 服务器。"
+
+#: src/widgets/views/SettingsDialog.qml:926
+msgid "Connection diagnostics"
+msgstr "连接诊断"
+
+#: src/widgets/views/SettingsDialog.qml:927
+msgid "No recent Internet connection."
+msgstr "最近没有互联网连接。"
+
+#: src/widgets/views/SettingsDialog.qml:17
+msgid "Custom"
+msgstr "自定义"
+
+#: src/widgets/views/SettingsDialog.qml:843 src/widgets/views/SettingsDialog.qml:882
+msgid "Shared across simultaneous transfers."
+msgstr "由同时进行的传输共享。"
+
+#: src/widgets/views/SettingsDialog.qml:868
+msgid "Custom upload limit (KiB/s)"
+msgstr "自定义上传限制 (KiB/s)"
+
+#: src/widgets/views/SettingsDialog.qml:907
+msgid "Custom download limit (KiB/s)"
+msgstr "自定义下载限制 (KiB/s)"
+
+#: src/widgets/views/SettingsDialog.qml:920
+msgid "Destination folder"
+msgstr "目标文件夹"
+
+#: src/widgets/views/SettingsDialog.qml:922 src/widgets/views/SettingsDialog.qml:929
+msgid "Ask every time"
+msgstr "每次询问"
+
+#: src/widgets/views/SettingsDialog.qml:934
+msgid "Choose"
+msgstr "选择"
+
+#: src/widgets/views/SettingsDialog.qml:959
+msgid "Firewall timeout, STUN and connection diagnostics."
+msgstr "防火墙超时、STUN 和连接诊断。"
+
+#: src/widgets/views/SettingsDialog.qml:986
+msgid "How long new local network rules last."
+msgstr "新建局域网规则的有效期。"
+
+#: src/controllers/sharingfirewall.cpp:199
+msgid "Allow local transfers for up to %1 min."
+msgstr "允许本地传输，最长 %1 分钟。"
+
+#: src/widgets/views/SettingsDialog.qml:513 src/widgets/views/SettingsDialog.qml:519 src/widgets/views/SettingsDialog.qml:724
+msgid "Sharing"
+msgstr "共享"
+
+#: src/widgets/views/SettingsDialog.qml:514
+msgid "Send files and share folders with Fling™."
+msgstr "使用 Fling™ 发送文件和共享文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:793
+msgid "Manage devices and shared folders."
+msgstr "管理设备和共享文件夹。"
+
+#: src/widgets/views/SettingsDialog.qml:911 src/widgets/views/SettingsDialog.qml:919 src/widgets/views/SettingsDialog.qml:946 src/widgets/views/SettingsDialog.qml:995
+msgid "Transfer Limits"
+msgstr "传输限制"
+
+#: src/widgets/views/SettingsDialog.qml:959
+msgid "Limit Transfer Speed"
+msgstr "限制传输速度"
+
+#: src/widgets/views/SettingsDialog.qml:983
+msgid "Use the same limit for both directions"
+msgstr "上传和下载使用相同限制"
+
+#: src/widgets/views/SettingsDialog.qml:1019
+msgid "Custom limit (KiB/s)"
+msgstr "自定义限制 (KiB/s)"
+
+#: src/widgets/views/SettingsDialog.qml:927
+msgid "Network, firewall and connection settings."
+msgstr "网络、防火墙和连接设置。"
+
+#: src/widgets/views/SettingsDialog.qml:1148
+msgid "Use a custom server"
+msgstr "使用自定义服务器"
+
+#: src/widgets/views/SettingsDialog.qml:1166
+msgid "Show the last connection result."
+msgstr "显示上次连接的结果。"
+
+#: src/widgets/views/SettingsDialog.qml:1560
+msgid "Allow File Transfers"
+msgstr "允许文件传输"
+
+#: src/widgets/views/SettingsDialog.qml:1421
+msgid "Authorize by ID"
+msgstr "通过 ID 授权"
+
+#: src/widgets/views/SettingsDialog.qml:1578
+msgid "Turning this off removes this device’s folder access."
+msgstr "关闭后，此设备将失去文件夹访问权限。"
+
+#: src/widgets/views/SettingsDialog.qml:1663
+msgid "Forget Device"
+msgstr "忘记设备"

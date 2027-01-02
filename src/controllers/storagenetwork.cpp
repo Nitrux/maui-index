@@ -85,12 +85,18 @@ StorageNetwork::StorageNetwork(MauiKit::Share::StorageSession &storage, SharingF
                 SLOT(propertiesChanged(QString,QVariantMap,QStringList,QDBusMessage)));
     auto *service = new QDBusServiceWatcher(manager, bus, QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(service, &QDBusServiceWatcher::serviceOwnerChanged, this, &StorageNetwork::invalidate);
+    connect(&nearby, &MauiKit::Share::NearbyDiscovery::visibilityChanged, this, [this] {
+        if (nearby.visibility() != MauiKit::Share::NearbyDiscovery::Hidden)
+            timer.start();
+        else if (!inspecting && !session.enabled())
+            timer.stop();
+    });
     timer.setInterval(3000);
     connect(&timer, &QTimer::timeout, this, &StorageNetwork::refresh);
     connect(&session, &MauiKit::Share::StorageSession::enabledChanged, this, [this] {
         if (!session.enabled()) {
             firewall.watch(false);
-            if (!inspecting)
+            if (!inspecting && nearby.visibility() == MauiKit::Share::NearbyDiscovery::Hidden)
                 timer.stop();
         }
     });
@@ -108,6 +114,7 @@ StorageNetwork::StorageNetwork(MauiKit::Share::StorageSession &storage, SharingF
         const bool replaced = !item || item->connection != previous.connection || item->device != previous.device
             || item->key != previous.key || item->wifi != previous.wifi;
         if (replaced) {
+            nearby.stop();
             session.stop();
             starting = false;
             selection = choices.isEmpty() ? QString() : choices.first().label;
@@ -146,6 +153,7 @@ void StorageNetwork::propertiesChanged(const QString &, const QVariantMap &value
 
 void StorageNetwork::invalidate()
 {
+    nearby.stop();
     session.stop();
     selection.clear();
     starting = false;
@@ -155,7 +163,7 @@ void StorageNetwork::invalidate()
 
 void StorageNetwork::refresh()
 {
-    if (pending || (!inspecting && !session.enabled() && !starting))
+    if (pending || (!inspecting && !session.enabled() && !starting && nearby.visibility() == MauiKit::Share::NearbyDiscovery::Hidden))
         return;
     pending = true;
     watcher.setFuture(QtConcurrent::run(&StorageNetwork::scan, virtualAllowed));
@@ -168,7 +176,7 @@ void StorageNetwork::inspect(bool visible)
         starting = false;
         Q_EMIT changed();
     }
-    if (visible || session.enabled()) {
+    if (visible || session.enabled() || nearby.visibility() != MauiKit::Share::NearbyDiscovery::Hidden) {
         timer.start();
         refresh();
     } else {
@@ -219,8 +227,23 @@ void StorageNetwork::selectNetwork(int index)
 {
     if (session.enabled() || starting || index == selected() || index < 0 || index >= choices.size())
         return;
+    nearby.stop();
     selection = choices.at(index).label;
     Q_EMIT changed();
+}
+
+bool StorageNetwork::setVisibility(int mode)
+{
+    using Discovery = MauiKit::Share::NearbyDiscovery;
+    if (mode == Discovery::Hidden) {
+        nearby.stop();
+        return true;
+    }
+    const auto *item = current();
+    if (!item || (mode != Discovery::MyDevices && mode != Discovery::EveryoneNearby))
+        return false;
+    return nearby.start(session.deviceIdentity(), item->name, item->address, item->prefix,
+                        static_cast<Discovery::Visibility>(mode));
 }
 
 void StorageNetwork::start()

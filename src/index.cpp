@@ -283,6 +283,11 @@ void Index::openNewWindow(const QUrl &url)
     createWindow(url.isEmpty() ? QStringList() : QStringList{url.toString()});
 }
 
+bool Index::receivesFling(QObject *window) const
+{
+    return m_qmlObject.data() == window;
+}
+
 bool Index::detachTabToNewWindow(const QUrl &url)
 {
     return createWindow({url.toString()});

@@ -32,3 +32,8 @@ target_include_directories(sharedfilestest PRIVATE ../src)
 target_link_libraries(sharedfilestest PRIVATE MauiKit::ShareStorage MauiKit4 MauiKit4::FileBrowsing KF6::I18n Qt6::Gui Qt6::Test)
 add_test(NAME sharedfilestest COMMAND sharedfilestest)
 set_tests_properties(sharedfilestest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(flingtest flingtest.cpp)
+target_link_libraries(flingtest PRIVATE MauiKit4::FileBrowsing Qt6::Quick Qt6::Network Qt6::Test)
+add_test(NAME flingtest COMMAND flingtest)
+set_tests_properties(flingtest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")

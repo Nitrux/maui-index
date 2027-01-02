@@ -36,6 +36,7 @@ public:
     QVariantList terminalShaders() const { return m_terminalShaders; }
     Q_INVOKABLE void refreshTerminalShaders();
     Q_INVOKABLE void openPaths(const QStringList &paths);
+    Q_INVOKABLE bool receivesFling(QObject *window) const;
     Q_INVOKABLE bool detachTabToNewWindow(const QUrl &url);
     void setQmlObject(QObject  *object);
     void setEngine(QQmlApplicationEngine *engine);
